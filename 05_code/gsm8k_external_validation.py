@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Frozen-model external validation on a seeded sample of the official GSM8K test split.
-
-No model fitting is performed here. The API is called only with --execute.
-The model request and expected response model are both fixed to deepseek-flash.
+"""Frozen-model holdout validation on unseen GSM8K_zh test questions.
+No fitting, no API calls without --execute; annotations frozen before calls.
 """
 import argparse
 import csv
@@ -16,21 +14,23 @@ import statistics
 import time
 import urllib.error
 import urllib.request
+import unicodedata
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-DATA_URL = "https://raw.githubusercontent.com/openai/grade-school-math/e4c2ff4942b9a78bd74f04141224c11e28d12dc9/grade_school_math/data/test.jsonl"
-DATA_COMMIT = "e4c2ff4942b9a78bd74f04141224c11e28d12dc9"
+DATA_SOURCE = "meta-math/GSM8K_zh (repository copy)"
+OLD_BANKS = (Path("07_rdag/D_B复核表_60题_已填.csv"), Path("04_templates/题库_候选60题.csv"))
+HISTORICAL_UIDS = {7634, 7768}  # both versions of P052
 DATA_COUNT = 1319
 MODEL = "deepseek-flash"
 DEFAULT_BASE_URL = "https://api.deepseek.com/v1"
 SYSTEM_PROMPT = "你是一名严谨的数学解题助手。请一步一步推理，最后单独一行输出「答案：<数值>」。"
 TEMPERATURE = 0.0
 MAX_TOKENS = 2048
-DEFAULT_SAMPLE = Path("06_results/gsm8k_external_validation/gsm8k_test_sample_200_seed20261208.csv")
-DEFAULT_DATA = Path("02_datasets/external_validation/gsm8k_test.jsonl")
-OUT_DIR = Path("06_results/gsm8k_external_validation")
+OUT_DIR = Path("06_results/gsm8k_zh_holdout")
+DEFAULT_SAMPLE = OUT_DIR / "sample_200_seed20261208.csv"
+DEFAULT_DATA = Path("02_datasets/gsm8k_zh/GSM8K_zh.json")
 
 # Frozen coefficients from the project's 59-question same-batch primary analysis.
 # Each model is ln(T_hat) = intercept + sum(beta_j * ln(x_j)).
@@ -108,51 +108,77 @@ def model_answer(text):
         matches.extend(pattern.findall(text or ""))
     if not matches:
         return None
-    return extract_decimal(matches[-1])
+    values = [extract_decimal(m) for m in matches]
+    return values[-1] if values and all(v == values[-1] for v in values) else None
 
+
+def normalize(text):
+    return "".join(c for c in unicodedata.normalize("NFKC", text).casefold()
+                   if c.isalnum())
 
 def load_dataset(root, dataset_path):
-    if not dataset_path.exists():
-        dataset_path.parent.mkdir(parents=True, exist_ok=True)
-        print("Downloading official GSM8K test split from:", DATA_URL)
-        request = urllib.request.Request(DATA_URL, headers={"User-Agent": "Math-Project-GSM8K-Validation/1.0"})
-        with urllib.request.urlopen(request, timeout=120) as response:
-            raw = response.read()
-        dataset_path.write_bytes(raw)
     raw = dataset_path.read_bytes()
-    actual_hash = sha256_bytes(raw)
-    rows = []
-    for line_no, line in enumerate(raw.decode("utf-8").splitlines(), 1):
-        if not line.strip():
+    data = json.loads(raw.decode("utf-8-sig"))
+    if not isinstance(data, list):
+        raise SystemExit("Expected the project's original GSM8K_zh JSON array.")
+    test = {i: d for i, d in enumerate(data) if d.get("split") == "test"}
+    if len(test) != DATA_COUNT:
+        raise SystemExit(f"Expected 1319 GSM8K test rows; found {len(test)}")
+    excluded = set(HISTORICAL_UIDS)
+    old_text = set()
+    for bank in OLD_BANKS:
+        rows = read_csv(root / bank)
+        if len(rows) != 60:
+            raise SystemExit(f"Expected 60 historical questions in {bank}")
+        for row in rows:
+            uid = int(row["uid"])
+            if uid not in test:
+                raise SystemExit(f"Historical UID {uid} missing from test split")
+            question = row["题目文本"]
+            old_text.add(normalize(question))
+            # UID is the original JSON array index (see build_pool.py).
+            # Verify its reference answer; manually corrected translations may differ.
+            answer = row.get("参考答案") or row.get("answer_only")
+            if extract_decimal(answer) != gold_answer(test[uid]["answer"]):
+                raise SystemExit(f"Historical UID/gold mismatch: {uid}; audit dataset version")
+            excluded.add(uid)
+    if not excluded <= set(test):
+        raise SystemExit("P052 historical UID missing: audit dataset version.")
+    # Exclude exact normalized duplicates of any old question in either language.
+    old_zh = old_text | {normalize(test[i]["question_zh"]) for i in excluded}
+    old_en = {normalize(test[i]["question"]) for i in excluded}
+    eligible = {}
+    seen_zh, seen_en = set(), set()
+    for uid, item in test.items():
+        zh, en = item.get("question_zh") or "", item.get("question") or ""
+        a, b = normalize(zh), normalize(en)
+        if uid in excluded or not a or not b or a in old_zh or b in old_en:
             continue
-        item = json.loads(line)
-        if not isinstance(item.get("question"), str) or not isinstance(item.get("answer"), str):
-            raise ValueError("Unexpected GSM8K schema at line " + str(line_no))
-        rows.append(item)
-    if len(rows) != DATA_COUNT:
-        raise SystemExit("Expected 1319 GSM8K test questions; found " + str(len(rows)))
-    return rows, actual_hash
+        if a in seen_zh or b in seen_en:
+            continue
+        gold_answer(item["answer"])
+        seen_zh.add(a)
+        seen_en.add(b)
+        eligible[uid] = item
+    print(f"Test: {len(test)} | known old UIDs: {len(excluded)} | eligible: {len(eligible)}")
+    return eligible, sha256_bytes(raw)
 
 
-def prepare(args):
-    root = args.root.resolve()
-    dataset_path = resolve(root, args.dataset_file, DEFAULT_DATA)
-    sample_path = resolve(root, args.sample_file, DEFAULT_SAMPLE)
+def sample_rows_for(root, dataset_path, size, seed):
     data, data_hash = load_dataset(root, dataset_path)
-    if args.sample_size < 1 or args.sample_size > len(data):
-        raise SystemExit("sample-size must be between 1 and 1319")
-    rng = random.Random(args.seed)
-    selected = rng.sample(list(enumerate(data, start=1)), args.sample_size)
+    if not 1 <= size <= len(data):
+        raise SystemExit(f"sample-size must be between 1 and {len(data)}")
+    chosen = random.Random(seed).sample(sorted(data), size)
     rows = []
-    for source_index, item in selected:
+    for uid in chosen:
+        item = data[uid]
         answer = item["answer"]
         gold = gold_answer(answer)
-        solution = GOLD_RE.split(answer)[0].strip()
         rows.append({
-            "qid": "GSM8K_test_" + str(source_index).zfill(4),
-            "source_index": source_index,
-            "question": item["question"],
-            "gold_solution": solution,
+            "qid": f"GSM8K_zh_{uid:04d}",
+            "source_index": uid,
+            "question": item["question_zh"].strip(),
+            "gold_solution": GOLD_RE.split(answer)[0].strip(),
             "gold_answer": str(gold),
             "D_actual": "",
             "N_actual": "",
@@ -160,17 +186,41 @@ def prepare(args):
             "annotator": "",
             "annotation_notes": "",
             "dataset_sha256": data_hash,
-            "sample_seed": args.seed,
+            "sample_seed": seed,
         })
-    fields = list(rows[0].keys())
-    write_csv_new(sample_path, rows, fields)
-    print("Dataset:", dataset_path)
-    print("Official test questions:", len(data))
-    print("Dataset SHA256:", data_hash)
-    print("Sample:", sample_path)
-    print("Sample size:", len(rows), "seed:", args.seed)
-    print("Next: manually annotate D_actual, N_actual and B using the project's existing DAG codebook.")
-    print("The API runner sends only the question; gold_solution and gold_answer are never sent.")
+    return rows
+
+
+def prepare(args):
+    root = args.root.resolve()
+    dataset_path = resolve(root, args.dataset_file, DEFAULT_DATA)
+    sample_path = resolve(root, args.sample_file, DEFAULT_SAMPLE)
+    rows = sample_rows_for(root, dataset_path, args.sample_size, args.seed)
+    write_csv_new(sample_path, rows, list(rows[0]))
+    print("Sample:", sample_path, "| questions:", len(rows), "| seed:", args.seed)
+    print("Before running, manually annotate D_actual, N_actual and B from the reference solution.")
+    print("Only the Chinese question is sent to the API, never the reference solution.")
+
+
+def check_sample_source(root, sample_rows, dataset_file=None):
+    if not sample_rows:
+        raise SystemExit("Sample is empty.")
+    try:
+        seeds = {int(r["sample_seed"]) for r in sample_rows}
+    except (KeyError, ValueError):
+        raise SystemExit("Missing/invalid sample_seed")
+    if len(seeds) != 1:
+        raise SystemExit("Mixed sample seeds")
+    expected = sample_rows_for(root, resolve(root, dataset_file, DEFAULT_DATA),
+                               len(sample_rows), seeds.pop())
+    by_id = {r["qid"]: r for r in expected}
+    if len({r["qid"] for r in sample_rows}) != len(sample_rows) or set(by_id) != {r["qid"] for r in sample_rows}:
+        raise SystemExit("Sample differs from the seeded holdout. Do not substitute or delete questions.")
+    for r in sample_rows:
+        for k in ("source_index", "question", "gold_solution", "gold_answer", "dataset_sha256"):
+            if str(r[k]) != str(by_id[r["qid"]][k]):
+                raise SystemExit(f"Sample source mismatch {r['qid']}: {k}")
+    return True
 
 
 def positive_int(row, key, required=True):
@@ -217,6 +267,7 @@ def validate_command(args):
     if not sample_path.is_file():
         raise SystemExit("Sample file not found. Run the prepare command first.")
     rows = read_csv(sample_path)
+    check_sample_source(root, rows, args.dataset_file)
     warnings = validate_annotations(rows, args.m8_only)
     if not args.m8_only:
         print("All nine frozen models can be evaluated where their variables are present.")
@@ -231,6 +282,7 @@ def run(args):
     if not sample_path.is_file():
         raise SystemExit("Sample file not found. Run prepare first.")
     rows = read_csv(sample_path)
+    check_sample_source(root, rows, args.dataset_file)
     validate_annotations(rows, args.m8_only)
     if args.repeats < 1:
         raise SystemExit("repeats must be >= 1")
@@ -258,7 +310,8 @@ def run(args):
         plan.append({"qid": row["qid"], "rep": rep, "payload": payload, "payload_sha256": payload_hash})
     config = {
         "dataset_sha256": rows[0].get("dataset_sha256", ""),
-        "dataset_commit": DATA_COMMIT,
+        "dataset_source": DATA_SOURCE,
+        "frozen_models_sha256": sha256_bytes(json.dumps(MODEL_SPECS, sort_keys=True).encode()),
         "sample_sha256": sha256_file(sample_path),
         "request_model": MODEL,
         "expected_response_model": MODEL,
@@ -368,8 +421,8 @@ def run(args):
                 raise SystemExit("Response model differs from deepseek-flash. Record saved; stop to avoid mixing models.")
             if choice.get("finish_reason") != "stop":
                 raise SystemExit("finish_reason is not stop. Record saved; inspect before continuing.")
-            if not isinstance(usage.get("prompt_tokens"), int) or not isinstance(usage.get("completion_tokens"), int):
-                raise SystemExit("Missing/invalid token usage. Record saved; inspect before continuing.")
+            if any(not isinstance(usage.get(k), int) or usage[k] <= 0 for k in ("prompt_tokens", "completion_tokens", "total_tokens")) or usage["prompt_tokens"] + usage["completion_tokens"] != usage["total_tokens"]:
+                raise SystemExit("Invalid token usage. Record saved; inspect before continuing.")
             if usage["completion_tokens"] <= 0:
                 raise SystemExit("completion_tokens <= 0. Record saved; inspect before continuing.")
             time.sleep(max(0.0, args.pause_seconds))
@@ -406,6 +459,9 @@ def metric_values(actual_log, pred_log):
         "external_R2_log": r2,
         "direct_exp_RMSE_tokens": rmse_tokens,
         "direct_exp_MAE_tokens": mae_tokens,
+        "actual_total_tokens": sum(actual_tokens),
+        "pred_total_tokens": sum(pred_tokens),
+        "total_relative_error": sum(pred_tokens) / sum(actual_tokens) - 1,
     }
 
 
@@ -418,6 +474,7 @@ def analyze(args):
     if not sample_path.is_file() or not input_path.is_file():
         raise SystemExit("Sample CSV or result JSONL missing. Run prepare, annotate, then run --execute.")
     sample_rows = read_csv(sample_path)
+    check_sample_source(root, sample_rows, args.dataset_file)
     result_rows = read_jsonl(input_path)
     if not result_rows:
         raise SystemExit("Result JSONL is empty.")
@@ -426,6 +483,8 @@ def analyze(args):
         raise SystemExit("Annotation CSV changed after API calls. Use the exact frozen CSV used for the run.")
     if config.get("request_model") != MODEL or config.get("expected_response_model") != MODEL:
         raise SystemExit("This analysis expects the frozen deepseek-flash model.")
+    if config.get("frozen_models_sha256") != sha256_bytes(json.dumps(MODEL_SPECS, sort_keys=True).encode()):
+        raise SystemExit("Frozen model coefficients differ from run configuration.")
     repeats = int(config.get("repeats", 0))
     if repeats < 1:
         raise SystemExit("Invalid repeats in batch config.")
@@ -437,6 +496,15 @@ def analyze(args):
             raise SystemExit("Mixed run configurations in JSONL.")
         if r.get("response_model") != MODEL:
             raise SystemExit("Mixed or unexpected response model in JSONL.")
+        sample = next((s for s in sample_rows if s["qid"] == r["qid"]), None)
+        if sample is None:
+            raise SystemExit("Unexpected qid in result.")
+        expected_payload = {"model": MODEL, "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": sample["question"]}], "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS}
+        if r.get("payload") != expected_payload or r.get("payload_sha256") != sha256_bytes(json.dumps(expected_payload, ensure_ascii=False, sort_keys=True).encode()):
+            raise SystemExit("Payload mismatch: " + r["qid"])
+        usage = r["response"].get("usage") or {}
+        if any(not isinstance(usage.get(k), int) or usage[k] <= 0 or usage[k] != r.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens")) or usage["prompt_tokens"] + usage["completion_tokens"] != usage["total_tokens"]:
+            raise SystemExit("Usage mismatch: " + r["qid"])
         ident = (r["qid"], int(r["rep"]))
         if ident in {(qid, rep) for qid, items in by_qid.items() for rep, _ in items}:
             raise SystemExit("Duplicate qid/rep in JSONL.")
@@ -484,6 +552,11 @@ def analyze(args):
         })
 
     models_to_run = MODEL_M8_ONLY if config.get("m8_only") else tuple(MODEL_SPECS.keys())
+    for p in predictions:
+        for model_name in models_to_run:
+            a, betas = MODEL_SPECS[model_name]
+            value = a + sum(beta * math.log(float(p["L_prompt_tokens_mean"] if v == "L" else p[v])) for v, beta in betas.items())
+            p[model_name + "_pred_tokens"] = math.exp(value)
     metric_rows = []
     for subset_name, subset in [
         ("all_questions", predictions),
@@ -494,7 +567,7 @@ def analyze(args):
         actual_log = [math.log(p["T_completion_tokens_mean"]) for p in subset]
         for model_name in models_to_run:
             intercept, betas = MODEL_SPECS[model_name]
-            missing = [v for v in betas if not all(str(p.get(v, "")).strip() for p in subset)]
+            missing = [v for v in betas if v != "L" and not all(str(p.get(v, "")).strip() for p in subset)]
             if missing:
                 continue
             pred_log = []
@@ -511,6 +584,8 @@ def analyze(args):
 
     if not metric_rows:
         raise SystemExit("No metrics calculated; check annotation columns.")
+    # The original geometric point predictions are not smearing-corrected mean estimates.
+    # Batch totals are therefore exploratory, not calibrated budgets.
     output_dir.mkdir(parents=True, exist_ok=True)
     pred_fields = list(predictions[0].keys())
     pred_path = output_dir / "gsm8k_external_predictions.csv"
@@ -532,14 +607,14 @@ def analyze(args):
         "",
         "## 实验配置",
         "",
-        "- 数据集：OpenAI GSM8K 官方 test split；抽样数：" + str(len(sample_rows)) + "；官方 test split 共 1,319 题。",
+        "- 数据集：仓库 GSM8K_zh test split（未参与原实验的同源保留题）；抽样数：" + str(len(sample_rows)) + "；官方 test split 共 1,319 题。",
         "- 数据集 SHA256：" + str(config.get("dataset_sha256")),
-        "- 抽样种子：" + str(config.get("seed")),
+        "- 抽样种子：" + str(sample_rows[0].get("sample_seed")) + "；调用顺序种子：" + str(config.get("seed")),
         "- 请求模型：" + str(config.get("request_model")),
         "- API 返回模型：" + ", ".join(response_models),
         "- 重复次数：" + str(repeats) + "；实际调用数：" + str(total_calls),
         "- Temperature：" + str(config.get("temperature")) + "；max_tokens：" + str(config.get("max_tokens")),
-        "- 系统提示词：沿用项目既有中文提示词；GSM8K 题面为英文。",
+        "- 系统提示词与原项目一致；题面为 GSM8K_zh 简体中文。",
         "- 模型系数：全部冻结自项目59题同批次主分析；本脚本未重新拟合任何参数。",
         "",
         "## 正确率与数据质量",
@@ -575,17 +650,17 @@ def analyze(args):
         "",
         "## 解释限制",
         "",
-        "1. 这是外部数据集上的冻结系数检验；没有用 GSM8K 重新拟合系数。若要调整参数，必须另设训练集并保留新的独立测试集。",
+        "1. 这是同源独立新题的冻结系数检验（holdout），并非跨数据集验证；没有重新拟合系数。若要调整参数，必须另设训练集并保留新的独立测试集。",
         "2. L 使用 API 返回的 prompt_tokens。该值在调用后获得，因此本实验验证的是基于实际输入 Token 数的外部预测关系，尚不是完全调用前的部署预测。要证明调用前可用，需要另行验证本地 tokenizer 对 deepseek-flash 的计数精度。",
         "3. D_actual、N_actual、B 必须由标注者按照项目既有 DAG 代码本人工标注；不得用模型输出的解题步骤数直接替代，也不得根据 Token 结果反向调整标注。",
-        "4. GSM8K 是英文小学数学题；项目原始题面主要为中文。提示词沿用项目中文版本，存在语言/题型分布差异，需在论文中披露。",
+        "4. 原始真实题也来自 GSM8K_zh。已排除历史60题、P052两个UID及已知标准化文本重复；仍不能保证不存在语义近重复。不得声称跨数据源或跨模型泛化。",
         "5. API 返回模型必须为 deepseek-flash。若返回字段不一致，脚本会停止，防止混合不同模型。",
         "6. 正确率必须与 Token 预测误差一起报告。错误或截断回答可能导致异常短输出。",
         "",
         "## 输出文件",
         "",
         "- " + pred_path.name + "：逐题预测与实际消耗。",
-        "- " + metric_path.name + "：模型外部验证指标。",
+        "- " + metric_path.name + "：模型留出验证指标（含总量相对偏差，未做均值校正）。",
         "- " + report_path.name + "：本报告。",
         "",
         "## 数据集引用",
@@ -608,7 +683,7 @@ def main():
     parser = argparse.ArgumentParser(description="GSM8K frozen-model external validation")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("prepare", help="Download official test split and create a seeded annotation CSV")
+    p = sub.add_parser("prepare", help="Sample unseen Chinese test questions from the existing repository dataset")
     p.add_argument("--root", type=Path, default=Path.cwd())
     p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
@@ -618,12 +693,14 @@ def main():
 
     p = sub.add_parser("validate", help="Check manual DAG annotations")
     p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--m8-only", action="store_true")
     p.set_defaults(func=validate_command)
 
     p = sub.add_parser("run", help="Run DeepSeek Flash; paid API calls require --execute")
     p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--output", type=Path, default=None)
     p.add_argument("--repeats", type=int, default=3)
@@ -635,6 +712,7 @@ def main():
 
     p = sub.add_parser("analyze", help="Evaluate frozen models on completed GSM8K calls")
     p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--input", type=Path, default=None)
     p.add_argument("--output-dir", type=Path, default=None)
