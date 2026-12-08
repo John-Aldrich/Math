@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="352">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="10" y="20" font-family="Microsoft YaHei" font-size="13" fill="#333">P054 (uid 8219)　D=3  B=4  N=7</text>
+<line x1="170" y1="62" x2="230" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="170" y1="140" x2="230" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="170" y1="218" x2="230" y2="140" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="170" y1="296" x2="230" y2="140" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="380" y1="62" x2="440" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="380" y1="140" x2="440" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="20" y="40" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="58" font-family="Microsoft YaHei" font-size="11" fill="#123">S1 26*2</text>
+<text x="26" y="74" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 52</text>
+<rect x="20" y="118" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="136" font-family="Microsoft YaHei" font-size="11" fill="#123">S2 12*2</text>
+<text x="26" y="152" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 24</text>
+<rect x="230" y="40" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="236" y="58" font-family="Microsoft YaHei" font-size="11" fill="#123">S3 52+24</text>
+<text x="236" y="74" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 76</text>
+<rect x="20" y="196" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="214" font-family="Microsoft YaHei" font-size="11" fill="#123">S4 14*2</text>
+<text x="26" y="230" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 28</text>
+<rect x="20" y="274" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="292" font-family="Microsoft YaHei" font-size="11" fill="#123">S5 10*2</text>
+<text x="26" y="308" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 20</text>
+<rect x="230" y="118" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="236" y="136" font-family="Microsoft YaHei" font-size="11" fill="#123">S6 28+20</text>
+<text x="236" y="152" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 48</text>
+<rect x="440" y="40" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="446" y="58" font-family="Microsoft YaHei" font-size="11" fill="#123">S7 76-48</text>
+<text x="446" y="74" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 28</text>
+</svg>

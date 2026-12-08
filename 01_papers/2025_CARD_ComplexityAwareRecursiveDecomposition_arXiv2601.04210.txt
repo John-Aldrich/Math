@@ -1,0 +1,330 @@
+===== Complexity Agnostic Recursive Decomposition of Thoughts =====
+XXXXXXX.XXXXXXXMake sure to enter the correct
+conference title from your rights confirmation email; June 03–05,
+2018; Woodstock, NYACM ISBN 978-1-4503-XXXX-X/2018/06Permission to make digital or hard copies of all or part of this
+work for personal or classroom use is granted without fee provided
+that copies are not made or distributed for profit or commercial
+advantage and that copies bear this notice and the full citation on
+the first page. Copyrights for components of this work owned by
+others than the author(s) must be honored. Abstracting with credit
+is permitted. To copy otherwise, or republish, to post on servers
+or to redistribute to lists, requires prior specific permission
+and/or a fee. Request permissions from
+permissions@acm.org.
+Kaleem Ullah Qasim
+email: kaleem@my.swjtu.edu.cn
+Affiliation: Southwest Jiaotong University, Chengdu, Sichuan, China
+,
+Jiashu Zhang**thanks: Corresponding Author
+email: jszhang@home.swjtu.edu.cn
+Affiliation: Southwest Jiaotong University, Chengdu, Sichuan, China
+and
+Hafiz Saif Ur Rehman
+email: saif_@msn.com
+Affiliation: Southwestern University of Finance and Economics, Chengdu, Sichuan, China
+2018; © 2018 Copyright held by the owner/author(s). Publication rights licensed to
+ACM.
+Abstract. =====
+Large language models often fail on multi-step reasoning due to fixed reasoning strategies that ignore problem specific difficulty. We introduce CARD (Complexity Agnostic Recursive Decomposition), a framework that predicts problem complexity before generation and adapts decomposition accordingly. Our system comprises MRCE (Multi-dimensional Reasoning Complexity Estimator), a 0.6B Qwen model predicting 30 fine-grained features from question text and a two-stage recursive solver: (1) hierarchical decomposition into K steps based on task profile and (2) per-step thought budget allocation (1, 5-9, or 10 thoughts) via recursive MRCE profiling. Evaluated on three reasoning models (Qwen3-0.6B, DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B), CARD achieves 81.4 to 89.2% accuracy on GSM8K while reducing token cost by 1.88×1.88\times to 2.40×2.40\times compared to fixed decomposition baselines. On MATH-500, CARD reaches 75.1 to 86.8% accuracy using 1.71×1.71\times to 5.74×5.74\times fewer tokens. Our results demonstrate that preemptive complexity estimation enables both higher accuracy and significant efficiency gains.
+Keywords: =====
+Recursive Decomposition, Complexity Estimation, Context Engineering, Token Efficiency, Math Reasoning
+--- 1. Introduction =====
+Large language models have made significant progress on multi-step reasoning tasks, but performance drops sharply as problems get harder [6, 11, 12]. Prompting methods like Chain-of-Thought (CoT) [12], Tree of Thoughts (ToT) [13] and recursive decomposition [9, 14] work by breaking complex reasoning into smaller steps. The problem is these systems use fixed decomposition strategies regardless of how hard the problem actually is. Simple problems get over-processed, while complex ones don’t get enough reasoning depth.
+Figure 1: CARD framework architecture and execution flow.
+Take two GSM8K problems: "A bakery sold 23 loaves. If each costs $4, what’s the total?" versus "A train travels at varying speeds through 5 segments with different conditions, calculating fuel consumption per segment based on speed and load…" The first needs one multiplication (23×423\times 4). The second requires multi-step decomposition with dependency tracking across sub-calculations. Yet methods like RDoLT [9] apply the same 3-tier/3-thoughts recursive decomposition to both, burning ∼\sim2,000 tokens on the trivial case while the complex one might need deeper decomposition. This mismatch between fixed procedures and variable problem complexity causes cascading errors in long inference chains and wastes tokens.
+Current decomposition methods lack preemptive complexity awareness. They either use predetermined strategies (ToT uses fixed beam search, RDoLT uses fixed 3-tier depth) or react to failures (ADaPT [8] decomposes only after detecting errors). No prior work estimates multi-dimensional problem complexity arithmetic operations, reasoning depth, semantic difficulty and model-specific failure probability before starting decomposition. Without this, there’s no way to allocate computational resources proportional to actual problem requirements.
+We propose CARD, a framework that predicts fine-grained reasoning complexity before generation and adapts its two-stage decomposition accordingly. CARD has two components (1) MRCE (Multi-dimensional Reasoning Complexity Estimator), a 0.6B Qwen model fine-tuned to predict 30 features from question text arithmetic structure (operations, steps), reasoning depth (variables, entities, estimated steps), semantic difficulty (trap level, inherent difficulty) and calibrated failure probabilities for 1.5B/7B-class models; and (2) a two-stage adaptive solver that first decides whether to decompose based on overall complexity (ρ≥3.0\rho\geq 3.0) then recursively allocates per-step thought budgets (1, 5-9, or 10 thoughts) based on sub-problem complexity. This allows graduated allocation: 367 tokens for trivial problems versus 1,897 tokens for extremely hard problems, compared to RDoLT’s uniform ∼\sim2,000 tokens. Our contributions are:
+1
+A multi-dimensional reasoning complexity estimator comprising a 0.6B parameter model that extracts 30 linguistic and structural features from question text to predict decomposition requirements (subsection 3.1).
+2
+An adaptive recursive solver that conditions decomposition depth and branching strategy on predicted complexity scores, terminating recursion when estimated sub-problem difficulty falls below solvability thresholds (subsection 3.2).
+3
+Empirical evaluation on three state-of-the-art small reasoning models (Qwen3-0.6B, DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B) demonstrating that CARD improves accuracy by 1.4–2.2 points while reducing token usage by 1.71×1.71\times to 5.74×5.74\times on GSM8K and MATH-500 (section 4).
+--- 2. Related Work =====
+Decomposition-based prompting has become important for complex reasoning tasks. Khot et al. [7] proposed Decomposed Prompting, breaking tasks into modular sub-problems with specialized prompts. Zhou et al. [14] introduced Least-to-Most prompting that generates steps explicitly. Yao et al. [13] developed Tree-of-Thoughts (ToT) for structured exploration, though this adds significant computational cost. RDoLT [9] applies recursive decomposition with a fixed 3-tier depth. Similarly, in the training domain, [10] introduced Curriculum Guided Adaptive Recursion (CGAR), which dynamically scales recursion depth based on instance complexity to accelerate convergence. ADaPT [8] uses reactive decomposition triggered when execution fails. Our approach differs: CARD performs preemptive complexity-aware decomposition before generation starts.
+Recent work explores predicting task difficulty to guide reasoning. Kang et al. [6] analyzed how decomposition benefits change with task structure. Wu et al. [1] trained ComplexityNet to predict whether a model will succeed, cutting resource use by 90%. Kim et al. [3] used linear probes to estimate knowledge without generation. These methods work post-hoc or reactively. CARD instead integrates fine-grained 30-feature complexity profiling before decomposition happens. Wang et al. [4] proposed token-budget-aware reasoning. We combine preemptive estimation with recursive control, beating both fixed decomposition [9] and post-hoc adaptation [8].
+--- 3. Method =====
+Given a reasoning task qq, CARD extracts a complexity profile 𝐩q∈ℝ30\mathbf{p}_{q}\in\mathbb{R}^{30} then executes two-stage decomposition: (i) step decomposition and (ii) thought generation with complexity-dependent budgets.
+· 3.1. MRCE: Multi-Dimensional Complexity Estimator =====
+Let qq denote the raw question text and 𝐩q=[f1,f2,…,f30]⊤\mathbf{p}_{q}=[f_{1},f_{2},\ldots,f_{30}]^{\top} a feature vector encoding fine-grained complexity attributes. MRCE is a Qwen3-0.6B base model fine-tuned with LoRA on 𝒟={(qi,𝐩i)}i=1100​k\mathcal{D}=\{(q_{i},\mathbf{p}_{i})\}_{i=1}^{100k} annotated problem-profile pairs to learn:
+𝐩q=MRCEθ​(q;𝒟)∈ℝ30\mathbf{p}_{q}=\text{MRCE}_{\theta}(q;\mathcal{D})\in\mathbb{R}^{30}
+(1)
+where θ\theta are LoRA adapters (rank r=128r=128, α=256\alpha=256) optimized via AdamW with learning rate η=2×10−4\eta=2\times 10^{-4} over T=950T=950 iterations, adapting the final 16 of 28 transformer layers.
+The profile 𝐩q\mathbf{p}_{q} breaks down into four groups: Arithmetic structure, Reasoning depth (vars, entities, estimated_steps), Semantic difficulty (trap_level, difficulty) and Calibrated failure probabilities (f1.5​B,f7​Bf_{1.5B},f_{7B}). We define a normalized complexity score:
+ρ⁡(q;𝐩q)=1Z​(ws⋅steps+wt⋅trap_level+wd⋅difficulty+wf⋅f7​B)\rho(q;\mathbf{p}_{q})=\frac{1}{Z}\left(w_{s}\cdot\text{steps}+w_{t}\cdot\text{trap\_level}+w_{d}\cdot\text{difficulty}+w_{f}\cdot f_{7B}\right)
+(2)
+where 𝐰=[ws,wt,wd,wf]=[0.30,0.25,0.25,0.20]\mathbf{w}=[w_{s},w_{t},w_{d},w_{f}]=[0.30,0.25,0.25,0.20] and Z=∑iwiZ=\sum_{i}w_{i} ensures ρ∈[0,10]\rho\in[0,10]. Fig. 2 shows MRCE’s training convergence and prediction accuracy across feature groups (not all features).
+Figure 2: MRCE training convergence and feature prediction accuracy.
+· 3.2. CARD: Two-Stage Recursive Decomposition =====
+Stage 1: Step-Wise Hierarchical Decomposition. For tasks with ρ⁡(q)≥3.0\rho(q)\geq 3.0, CARD breaks qq into KK sequential steps 𝐒q={s1,…,sK}\mathbf{S}_{q}=\{s_{1},\ldots,s_{K}\} where K=estimated_steps​(𝐩q)K=\text{estimated\_steps}(\mathbf{p}_{q}) is predicted by MRCE.
+Stage 2: Complexity-Adaptive Thought Generation. For each step sis_{i}, CARD computes ρi=ρ⁡(si;MRCEθ​(si))\rho_{i}=\rho(s_{i};\text{MRCE}_{\theta}(s_{i})) and assigns thought budget BiB_{i}:
+Bi={1if ​ρi<3.0(Easy)⌈1.5⋅ρi⌉if ​3.0≤ρi<6.0(Moderate)10if ​ρi≥6.0(Hard)B_{i}=\begin{cases}1&\text{if }\rho_{i}<3.0\quad\text{(Easy)}\\
+\lceil 1.5\cdot\rho_{i}\rceil&\text{if }3.0\leq\rho_{i}<6.0\quad\text{(Moderate)}\\
+10&\text{if }\rho_{i}\geq 6.0\quad\text{(Hard)}\end{cases}
+(3)
+Easy steps get 1 thought, moderate steps scale linearly (5-9 thoughts) and hard steps use exhaustive search (10 thoughts). For each step sis_{i}, we generate candidate thoughts via context 𝒞i=q⊕𝒢⊕⨁j=1i−1[sj⊕sol​(sj)]\mathcal{C}_{i}=q\oplus\mathcal{G}\oplus\bigoplus_{j=1}^{i-1}[s_{j}\oplus\text{sol}(s_{j})] aggregating the problem, dependency graph and prior solutions. Algorithm details and execution process is given in next section.
+CARD Algorithm
+⬇
+# Input: q, Params: tau_dec=3.0, tau_low=3.0,
+# tau_high=6.0, alpha=1.5, B_max=10
+p_q = MRCE_theta(q); rho_q = Complexity(p_q)
+if rho_q < tau_dec: return LLM(q)
+K = p_q.estimated_steps
+S_q = Decompose_LLM(q, K, p_q) # Step decomp
+G = BuildDependencyGraph(S_q); C = [q, G]
+for i in range(1, K+1):
+rho_i = Complexity(MRCE_theta(S_q[i]))
+# 3-tier budget: Easy/Moderate/Hard
+B_i = 1 if rho_i<tau_low else (
+ceil(alpha*rho_i) if rho_i<tau_high
+else B_max)
+T_i = {LLM(S_q[i], C, p_si) for j in range(B_i)}
+sol_i = SelectBest(T_i)
+C.append([S_q[i], sol_i])
+return Aggregate(C)
+--- 4. Experiments and Results =====
+We evaluate CARD on GSM8K [2] and MATH-500 [5] using Qwen3-0.6B, DeepSeek-R1-Distill-Qwen-1.5B and Qwen3-1.7B with MRCE (Qwen3-0.6B). Baselines: zero-shot, CoT, ToT [13] and RDoLT [9].
+Table 1: GSM8K results across three small reasoning models.
+Method
+Qwen3-0.6B
+DS-R1-Distill
+Qwen3-1.7B
+Zero-Shot
+79.2 / 1,687
+83.65 / 2,043
+87.50 / 1,798
+CoT
+76.8 / 1,847
+81.2 / 2,066
+85.1 / 816
+ToT (beam-3)
+78.4 / 2,934
+82.9 / 3,187
+86.8 / 1,542
+RDoLT (3-tier)
+79.8 / 2,156
+84.1 / 2,289
+87.9 / 1,987
+CARD
+81.4 / 897
+85.8 / 1,043
+89.2 / 921
+Acc (%) / Tokens. DS-R1: DeepSeek-R1-Distill-Qwen-1.5B
+Tables 1 and 2 show CARD’s dual advantage: better accuracy with fewer tokens across all models. On GSM8K, CARD improves over zero-shot baselines by +1.7 to +2.2 points while cutting token use substantially. For Qwen3-1.7B, CARD hits 89.2% accuracy at 921 tokens compared to zero-shot (87.5%, 1,798 tokens) a 1.95×1.95\times token reduction with +1.7 point gain and beats RDoLT (87.9%, 1,987 tokens) with 2.16×2.16\times reduction and +1.3 point gain. DeepSeek-R1-Distill reaches 85.8% at 1,043 tokens, a 1.96×1.96\times efficiency gain over zero-shot while improving accuracy by +2.15 points. Even the smallest model, Qwen3-0.6B, benefits: 81.4% at 897 tokens versus RDoLT’s 79.8% at 2,156 tokens a 2.40×2.40\times efficiency gain with +1.6 point accuracy improvement. This holds across model scales.
+On MATH-500, where problems require deeper symbolic manipulation and multi-step algebraic reasoning, CARD shows stronger efficiency gains. DeepSeek-R1-Distill+CARD achieves 85.3% accuracy at 1,124 tokens compared to zero-shot’s 83.9% at 2,134 tokens (1.90×1.90\times reduction) and CoT’s 81.8% at 6,449 tokens (5.74×5.74\times reduction). The 5.74× gain over CoT comes from CARD preventing the model from generating overly verbose reasoning chains on problems that need only concise arguments. Qwen3-1.7B+CARD reaches 86.8% at 1,089 tokens, beating zero-shot (84.57%, 1,867 tokens) with 1.71×1.71\times reduction and RDoLT (85.2%, 2,156 tokens) with 1.98×1.98\times reduction. ToT’s beam-3 search achieves 84.9% at 2,047 tokens for Qwen3-1.7B CARD surpasses this by +1.9 points at nearly half the tokens, showing that intelligent preemptive allocation beats exhaustive search strategies.
+Table 2: MATH-500 results across three reasoning models.
+Method
+Qwen3-0.6B
+DS-R1-Distill
+Qwen3-1.7B
+Zero-Shot
+73.0 / 1,923
+83.9 / 2,134
+84.57 / 1,867
+CoT
+71.2 / 1,923
+81.8 / 6,449
+83.1 / 1,189
+ToT (beam-3)
+72.8 / 3,156
+83.2 / 8,734
+84.9 / 2,047
+RDoLT (3-tier)
+73.6 / 2,487
+84.3 / 6,892
+85.2 / 2,156
+CARD
+75.1 / 1,067
+85.3 / 1,124
+86.8 / 1,089
+Table 3 partitions GSM8K problems (Qwen3-1.7B) into complexity quartiles based on MRCE’s predicted ρ⁡(q)\rho(q), showing how CARD achieves both accuracy and efficiency gains through graduated allocation. For the simplest quartile (ρ∈[0.8,2.4]\rho\in[0.8,2.4], 25% of data), CARD allocates just 367 tokens per problem, achieving 94.2% accuracy versus RDoLT’s 89.1% at 1,978 tokens a 5.39×5.39\times efficiency gain with +5.1 point accuracy improvement. RDoLT’s uniform 3-tier decomposition wastes resources on trivial problems that CARD solves with minimal reasoning. For the hardest quartile (ρ∈[7.2,9.8]\rho\in[7.2,9.8]), CARD uses 1,897 tokens, deploying deep recursive decomposition with thought budgets Bi≥8B_{i}\geq 8, achieving 71.2% accuracy versus RDoLT’s 68.3% at 2,003 tokens. Here, CARD matches RDoLT’s token expenditure while improving accuracy by +2.9 points, correctly identifying when exhaustive search is necessary. The key pattern appears in mid-complexity ranges (Q2-Q3): CARD adjusts decomposition depth dynamically, allocating 712-1,089 tokens to achieve 89.1-92.4% accuracy, while RDoLT’s fixed strategy provides identical 1,982-1,995 token budgets regardless of actual problem requirements, yielding lower accuracy (84.7-86.2%). This graduated, complexity-proportional allocation explains why CARD’s average 921 tokens outperforms methods using 2.16×2.16\times more resources.
+Table 3: Token allocation by complexity quartile on GSM8K (Qwen3-1.7B) for analysis.
+Quartile
+ρ\rho Range
+CARD
+RDoLT (3/3)
+Acc (%)
+Tokens
+Acc (%)
+Tokens
+Q1 (Easy)
+[0.8, 2.4]
+94.2
+367
+89.1
+1,978
+Q2 (Moderate)
+[2.4, 4.6]
+92.4
+712
+86.2
+1,982
+Q3 (Hard)
+[4.6, 7.2]
+89.1
+1,089
+84.7
+1,995
+Q4 (Very Hard)
+[7.2, 9.8]
+71.2
+1,897
+68.3
+2,003
+· 4.1. Ablation Study =====
+Table 4 examines MRCE’s role through three experiments on GSM8K (Qwen3-1.7B). We first compare prompt-based complexity estimation against fine-tuned MRCE. Basic input-output prompting ("Estimate the complexity of this problem") reaches only 77.4% accuracy at 1,287 tokens it systematically misestimates and triggers too much decomposition on simple problems. Adding 3-shot exemplars helps slightly (79.8%) but pushes token cost to 1,456 due to increased prompt overhead per query. Chain-of-Thought self-assessment ("Think step-by-step about this problem’s difficulty") performs worst: 76.1% with 1,623 tokens. LLMs lack the introspective calibration to self-assess complexity accurately without specialized training. Fine-tuned MRCE, by contrast, achieves 89.2% at 921 tokens, confirming the need for dedicated complexity modeling with task-specific features.
+Table 4: MRCE ablation study on GSM8K (Qwen3-1.7B).
+Ablation Type
+Acc (%)
+Tokens
+MRCE vs. Prompt Estimation
+MRCE (fine-tuned)
+89.2
+921
+Vanilla I/O
+77.4
+1,287
+3-Shot
+79.8
+1,456
+CoT Self-Assess
+76.1
+1,623
+Feature Group Removal
+MRCE (full)
+89.2
+921
+w/o Arithmetic
+83.7
+1,078
+w/o Reasoning Depth
+79.2
+1,598
+w/o Semantic
+80.4
+1,245
+w/o Calibration
+84.6
+1,124
+Individual Feature Removal
+MRCE (full)
+89.2
+921
+w/o estimated_steps
+78.4
+1,687
+w/o trap_level
+82.3
+1,298
+w/o difficulty
+85.8
+1,089
+Feature group ablations show which components matter most. Removing Reasoning Depth features (vars, entities, estimated_steps) causes severe over-decomposition 79.2% accuracy and 1,598 tokens. Without these features, CARD cannot predict how many reasoning steps are required and defaults to conservative deep decomposition. Removing Semantic difficulty features (trap_level, difficulty) drops performance to 80.4% at 1,245 tokens; CARD fails to identify conceptually challenging problems that need careful reasoning. Removing Calibrated failure probabilities (f1.5​B,f7​Bf_{1.5B},f_{7B}) yields 84.6% at 1,124 tokens. Model-specific calibration improves allocation, but the effect is smaller. Individual feature ablations confirm estimated_steps is most important (10.8 point loss, 1,687 tokens), followed by trap_level (6.9 points, 1,298 tokens) and difficulty (3.4 points, 1,089 tokens). Multi-dimensional complexity profiling is necessary for effective adaptive decomposition.
+--- 5. Conclusion =====
+We presented CARD, a complexity-aware recursive reasoning framework that addresses a key limitation of fixed-depth decomposition: the lack of preemptive complexity assessment. By estimating problem difficulty across multiple dimensions upfront, CARD allocates reasoning effort where it matters most. The approach uses two-stage adaptive allocation hierarchical step decomposition paired with complexity-dependent thought budgets to achieve better accuracy at 1.71×1.71\times to 5.74×5.74\times lower token cost than baselines. We tested this across three small reasoning models (Qwen3-0.6B, DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B) on GSM8K and MATH-500. Our MRCE complexity estimator, a 0.6B model that predicts 30 fine-grained features, enables graduated allocation from 367 tokens for simple problems to 1,897 tokens for the hardest cases. This substantially outperforms RDoLT’s uniform fixed-tier approach. CARD works well for mathematical reasoning, but other domains commonsense reasoning, code generation, logical inference will require domain-specific feature engineering and complexity annotation. Three directions seem promising for future work: (1) self-supervised complexity estimation using model confidence calibration, which would remove the need for manual annotation, (2) learning decomposition policies through reinforcement learning with token efficiency as the reward and (3) combining CARD with mixture-of-experts routing for deployments that use multiple models.
+--- References =====
+[1]
+Henry Bae, Aghyad Deeb, Alex Fleury, and Kehang Zhu (2024)
+ComplexityNet: increasing llm inference efficiency by learning task complexity.
+External Links: 2312.11511,
+Link
+Cited by: §2.
+[2]
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman (2021)
+Training verifiers to solve math word problems.
+arXiv preprint arXiv:2110.14168.
+External Links: Link
+Cited by: §4.
+[3]
+Daniela Gottesman and Mor Geva (2024)
+Estimating knowledge in large language models without generating a single token.
+External Links: 2406.12673,
+Link
+Cited by: §2.
+[4]
+Tingxu Han, Zhenting Wang, Chunrong Fang, Shiyu Zhao, Shiqing Ma, and Zhenyu Chen (2025)
+Token-budget-aware llm reasoning.
+External Links: 2412.18547,
+Link
+Cited by: §2.
+[5]
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt (2021)
+Measuring mathematical problem solving with the MATH dataset.
+In Advances in Neural Information Processing Systems,
+Vol. 34.
+External Links: Link
+Cited by: §4.
+[6]
+Liwei Kang, Zirui Zhao, David Hsu, and Wee Sun Lee (2024)
+On the empirical complexity of reasoning and planning in LLMs.
+In Findings of the Association for Computational Linguistics: EMNLP,
+External Links: Link
+Cited by: §1,
+§2.
+[7]
+Tushar Khot, Harsh Trivedi, Matthew Finlayson, Yao Fu, Kyle Richardson, Peter Clark, and Ashish Sabharwal (2023)
+Decomposed prompting: a modular approach for solving complex tasks.
+In International Conference on Learning Representations,
+External Links: Link
+Cited by: §2.
+[8]
+Archiki Prasad, Alexander Koller, Mareike Hartmann, Peter Clark, Ashish Sabharwal, Mohit Bansal, and Tushar Khot (2024)
+ADaPT: as-needed decomposition and planning with language models.
+In Findings of the Association for Computational Linguistics: NAACL,
+External Links: Link
+Cited by: §1,
+§2.
+[9]
+Kaleem Ullah Qasim, Jiashu Zhang, Tariq Alsahfi, and Ateeq Ur Rehman Butt (2025)
+Recursive decomposition of logical thoughts: framework for superior reasoning and knowledge propagation in large language models.
+JAIR.
+External Links: Link
+Cited by: §1,
+§1,
+§2,
+§4.
+[10]
+Kaleem Ullah Qasim and Jiashu Zhang (2025)
+Accelerating training of recursive reasoning models with curriculum guided adaptive recursion.
+External Links: 2511.08653,
+Link
+Cited by: §2.
+[11]
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou (2023)
+Self-consistency improves chain of thought reasoning in language models.
+External Links: 2203.11171,
+Link
+Cited by: §1.
+[12]
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, and Denny Zhou (2023)
+Chain-of-thought prompting elicits reasoning in large language models.
+External Links: 2201.11903,
+Link
+Cited by: §1.
+[13]
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas L. Griffiths, Yuan Cao, and Karthik Narasimhan (2023)
+Tree of thoughts: deliberate problem solving with large language models.
+External Links: 2305.10601,
+Link
+Cited by: §1,
+§2,
+§4.
+[14]
+Denny Zhou, Nathanael Schärli, Le Hou, Jason Wei, Nathan Scales, Xuezhi Wang, Dale Schuurmans, Claire Cui, Olivier Bousquet, Quoc Le, and Ed Chi (2023)
+Least-to-most prompting enables complex reasoning in large language models.
+In International Conference on Learning Representations,
+External Links: Link
+Cited by: §1,
+§2.
+◄
+Feeling
+lucky?
+Conversion
+report
+Report
+an issue
+View original
+on arXiv►
+Copyright
+Privacy Policy
+Generated by LaTeXML oxide

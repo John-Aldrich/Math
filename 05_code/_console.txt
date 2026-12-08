@@ -1,0 +1,1 @@
+isatty=False  console_cp=None  stdout_enc='utf-8'  writer=TextIOWrapper  probe: n/a (not a console)

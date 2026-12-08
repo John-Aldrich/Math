@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="352">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="10" y="20" font-family="Microsoft YaHei" font-size="13" fill="#333">P047 (uid 8502)　D=2  B=4  N=5</text>
+<line x1="170" y1="62" x2="230" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="170" y1="140" x2="230" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="170" y1="296" x2="230" y2="62" stroke="#888" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="20" y="40" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="58" font-family="Microsoft YaHei" font-size="11" fill="#123">S1 25+7+12</text>
+<text x="26" y="74" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 44</text>
+<rect x="20" y="118" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="136" font-family="Microsoft YaHei" font-size="11" fill="#123">S2 0.4*25</text>
+<text x="26" y="152" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 10</text>
+<rect x="20" y="196" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="214" font-family="Microsoft YaHei" font-size="11" fill="#123">S3 12-6</text>
+<text x="26" y="230" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 6</text>
+<rect x="20" y="274" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="26" y="292" font-family="Microsoft YaHei" font-size="11" fill="#123">S4 75*.01*8</text>
+<text x="26" y="308" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 6</text>
+<rect x="230" y="40" width="150" height="44" rx="6" fill="#eef5ff" stroke="#5b8def"/>
+<text x="236" y="58" font-family="Microsoft YaHei" font-size="11" fill="#123">S5 44-10-6+6</text>
+<text x="236" y="74" font-family="Microsoft YaHei" font-size="11" fill="#b33">= 34</text>
+</svg>

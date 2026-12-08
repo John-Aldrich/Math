@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>60 题 R-DAG 一览</title>
+<style>
+body{font-family:"Microsoft YaHei",system-ui,sans-serif;margin:24px;color:#222;background:#fafafa}
+h1{font-size:22px} .sub{color:#666;font-size:13px;line-height:1.7}
+table{border-collapse:collapse;margin-top:16px;background:#fff}
+th,td{border:1px solid #ddd;padding:4px 8px;font-size:13px;text-align:center}
+th{background:#f0f0f0;position:sticky;top:0}
+tr.diff td{background:#fff8e8}
+td.old{color:#999}
+.eq{color:#a60;font-size:11px;border:1px solid #e0b060;border-radius:3px;padding:0 3px}
+img{width:190px;display:block}
+a{color:#06c;text-decoration:none}
+</style>
+<h1>60 道真实题的 R-DAG 一览</h1>
+<p class="sub">
+每一行是一道题。<b>N</b>=总步数，<b>D</b>=深度（最长链条），<b>B</b>=广度（同一层最多几步）。<br>
+“旧列”是题库里原来的 N,D,B；标黄的行表示新旧不一致（<b>改</b>）。点图可放大。<br>
+“方程”表示这道题是列方程解的，参考解里没有逐行算式，暂时沿用了旧列的 D/B。
+</p>
+<table><thead><tr><th>题号</th><th>uid</th><th>N 步数</th><th>D 深度</th><th>B 广度</th><th>旧 N,D,B</th><th>对比</th><th>R-DAG 图</th></tr></thead>
+<tbody>
+<tr class="diff"><td>P001</td><td>7552</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P001.svg" target="_blank"><img src="svg/P001.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P002</td><td>7597</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P002.svg" target="_blank"><img src="svg/P002.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P003</td><td>7653</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P003.svg" target="_blank"><img src="svg/P003.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P004</td><td>7745</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P004.svg" target="_blank"><img src="svg/P004.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P005</td><td>7775</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P005.svg" target="_blank"><img src="svg/P005.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P006</td><td>7778</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P006.svg" target="_blank"><img src="svg/P006.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P007</td><td>7833</td><td>2</td><td>1</td><td>2</td><td class="old">2,1,2</td><td>同 <span class=eq>方程</span></td><td><a href="svg/P007.svg" target="_blank"><img src="svg/P007.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P008</td><td>7889</td><td>1</td><td>1</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P008.svg" target="_blank"><img src="svg/P008.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P009</td><td>7947</td><td>2</td><td>1</td><td>2</td><td class="old">2,1,2</td><td>同</td><td><a href="svg/P009.svg" target="_blank"><img src="svg/P009.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P010</td><td>8070</td><td>1</td><td>1</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P010.svg" target="_blank"><img src="svg/P010.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P011</td><td>8136</td><td>2</td><td>2</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P011.svg" target="_blank"><img src="svg/P011.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P012</td><td>8155</td><td>1</td><td>1</td><td>1</td><td class="old">2,1,2</td><td><b>改</b></td><td><a href="svg/P012.svg" target="_blank"><img src="svg/P012.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P013</td><td>7488</td><td>2</td><td>1</td><td>2</td><td class="old">3,2,2</td><td><b>改</b></td><td><a href="svg/P013.svg" target="_blank"><img src="svg/P013.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P014</td><td>7495</td><td>3</td><td>2</td><td>2</td><td class="old">3,2,2</td><td>同</td><td><a href="svg/P014.svg" target="_blank"><img src="svg/P014.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P015</td><td>7525</td><td>2</td><td>2</td><td>1</td><td class="old">3,2,2</td><td><b>改</b></td><td><a href="svg/P015.svg" target="_blank"><img src="svg/P015.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P016</td><td>7526</td><td>3</td><td>2</td><td>2</td><td class="old">3,2,2</td><td>同</td><td><a href="svg/P016.svg" target="_blank"><img src="svg/P016.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P017</td><td>7531</td><td>2</td><td>2</td><td>1</td><td class="old">3,2,2</td><td><b>改</b></td><td><a href="svg/P017.svg" target="_blank"><img src="svg/P017.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P018</td><td>7717</td><td>3</td><td>2</td><td>2</td><td class="old">3,1,3</td><td><b>改</b></td><td><a href="svg/P018.svg" target="_blank"><img src="svg/P018.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P019</td><td>8014</td><td>3</td><td>1</td><td>3</td><td class="old">3,1,3</td><td>同 <span class=eq>方程</span></td><td><a href="svg/P019.svg" target="_blank"><img src="svg/P019.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P020</td><td>8199</td><td>1</td><td>1</td><td>1</td><td class="old">3,1,3</td><td><b>改</b></td><td><a href="svg/P020.svg" target="_blank"><img src="svg/P020.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P021</td><td>8210</td><td>3</td><td>1</td><td>3</td><td class="old">3,1,3</td><td>同</td><td><a href="svg/P021.svg" target="_blank"><img src="svg/P021.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P022</td><td>8298</td><td>3</td><td>1</td><td>3</td><td class="old">3,1,3</td><td>同 <span class=eq>方程</span></td><td><a href="svg/P022.svg" target="_blank"><img src="svg/P022.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P023</td><td>8423</td><td>1</td><td>1</td><td>1</td><td class="old">3,1,3</td><td><b>改</b></td><td><a href="svg/P023.svg" target="_blank"><img src="svg/P023.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P024</td><td>8518</td><td>2</td><td>1</td><td>2</td><td class="old">3,1,3</td><td><b>改</b></td><td><a href="svg/P024.svg" target="_blank"><img src="svg/P024.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P025</td><td>7484</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P025.svg" target="_blank"><img src="svg/P025.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P026</td><td>7510</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P026.svg" target="_blank"><img src="svg/P026.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P027</td><td>7547</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P027.svg" target="_blank"><img src="svg/P027.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P028</td><td>7644</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P028.svg" target="_blank"><img src="svg/P028.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P029</td><td>7677</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P029.svg" target="_blank"><img src="svg/P029.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P030</td><td>7702</td><td>4</td><td>4</td><td>1</td><td class="old">4,2,2</td><td><b>改</b></td><td><a href="svg/P030.svg" target="_blank"><img src="svg/P030.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P031</td><td>7783</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P031.svg" target="_blank"><img src="svg/P031.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P032</td><td>7827</td><td>4</td><td>2</td><td>3</td><td class="old">4,2,3</td><td>同</td><td><a href="svg/P032.svg" target="_blank"><img src="svg/P032.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P033</td><td>7864</td><td>4</td><td>4</td><td>1</td><td class="old">4,2,2</td><td><b>改</b></td><td><a href="svg/P033.svg" target="_blank"><img src="svg/P033.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P034</td><td>7894</td><td>4</td><td>4</td><td>1</td><td class="old">4,2,2</td><td><b>改</b></td><td><a href="svg/P034.svg" target="_blank"><img src="svg/P034.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P035</td><td>8160</td><td>1</td><td>1</td><td>1</td><td class="old">4,1,4</td><td><b>改</b></td><td><a href="svg/P035.svg" target="_blank"><img src="svg/P035.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P036</td><td>8779</td><td>4</td><td>3</td><td>2</td><td class="old">4,1,4</td><td><b>改</b></td><td><a href="svg/P036.svg" target="_blank"><img src="svg/P036.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P037</td><td>7611</td><td>5</td><td>3</td><td>2</td><td class="old">5,2,4</td><td><b>改</b></td><td><a href="svg/P037.svg" target="_blank"><img src="svg/P037.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P038</td><td>7640</td><td>2</td><td>1</td><td>2</td><td class="old">5,1,5</td><td><b>改</b></td><td><a href="svg/P038.svg" target="_blank"><img src="svg/P038.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P039</td><td>7648</td><td>4</td><td>4</td><td>1</td><td class="old">5,2,3</td><td><b>改</b></td><td><a href="svg/P039.svg" target="_blank"><img src="svg/P039.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P040</td><td>7684</td><td>5</td><td>1</td><td>5</td><td class="old">5,1,5</td><td>同 <span class=eq>方程</span></td><td><a href="svg/P040.svg" target="_blank"><img src="svg/P040.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P041</td><td>7752</td><td>2</td><td>2</td><td>1</td><td class="old">5,2,3</td><td><b>改</b></td><td><a href="svg/P041.svg" target="_blank"><img src="svg/P041.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P042</td><td>8058</td><td>5</td><td>2</td><td>4</td><td class="old">5,2,4</td><td>同</td><td><a href="svg/P042.svg" target="_blank"><img src="svg/P042.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P043</td><td>8133</td><td>2</td><td>2</td><td>1</td><td class="old">5,2,4</td><td><b>改</b></td><td><a href="svg/P043.svg" target="_blank"><img src="svg/P043.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P044</td><td>8204</td><td>5</td><td>3</td><td>3</td><td class="old">5,2,3</td><td><b>改</b></td><td><a href="svg/P044.svg" target="_blank"><img src="svg/P044.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P045</td><td>8487</td><td>5</td><td>2</td><td>4</td><td class="old">5,2,4</td><td>同</td><td><a href="svg/P045.svg" target="_blank"><img src="svg/P045.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P046</td><td>8497</td><td>4</td><td>2</td><td>3</td><td class="old">5,2,3</td><td><b>改</b></td><td><a href="svg/P046.svg" target="_blank"><img src="svg/P046.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P047</td><td>8502</td><td>5</td><td>2</td><td>4</td><td class="old">5,2,4</td><td>同</td><td><a href="svg/P047.svg" target="_blank"><img src="svg/P047.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P048</td><td>8718</td><td>5</td><td>1</td><td>5</td><td class="old">5,1,5</td><td>同 <span class=eq>方程</span></td><td><a href="svg/P048.svg" target="_blank"><img src="svg/P048.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P049</td><td>8770</td><td>6</td><td>4</td><td>3</td><td class="old">6,2,4</td><td><b>改</b></td><td><a href="svg/P049.svg" target="_blank"><img src="svg/P049.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P050</td><td>7481</td><td>7</td><td>5</td><td>3</td><td class="old">7,4,3</td><td><b>改</b></td><td><a href="svg/P050.svg" target="_blank"><img src="svg/P050.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P051</td><td>7512</td><td>7</td><td>5</td><td>2</td><td class="old">7,4,3</td><td><b>改</b></td><td><a href="svg/P051.svg" target="_blank"><img src="svg/P051.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P052</td><td>7768</td><td>6</td><td>3</td><td>4</td><td class="old">6,3,4</td><td>同</td><td><a href="svg/P052.svg" target="_blank"><img src="svg/P052.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P053</td><td>7687</td><td>1</td><td>1</td><td>1</td><td class="old">7,3,3</td><td><b>改</b></td><td><a href="svg/P053.svg" target="_blank"><img src="svg/P053.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P054</td><td>8219</td><td>7</td><td>3</td><td>4</td><td class="old">7,3,4</td><td>同</td><td><a href="svg/P054.svg" target="_blank"><img src="svg/P054.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P055</td><td>8285</td><td>7</td><td>3</td><td>5</td><td class="old">7,3,5</td><td>同</td><td><a href="svg/P055.svg" target="_blank"><img src="svg/P055.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P056</td><td>8227</td><td>5</td><td>3</td><td>3</td><td class="old">8,3,4</td><td><b>改</b></td><td><a href="svg/P056.svg" target="_blank"><img src="svg/P056.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P057</td><td>8250</td><td>8</td><td>6</td><td>2</td><td class="old">8,4,3</td><td><b>改</b></td><td><a href="svg/P057.svg" target="_blank"><img src="svg/P057.svg" loading="lazy"></a></td></tr>
+<tr class="diff"><td>P058</td><td>8399</td><td>6</td><td>4</td><td>2</td><td class="old">8,3,4</td><td><b>改</b></td><td><a href="svg/P058.svg" target="_blank"><img src="svg/P058.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P059</td><td>8559</td><td>8</td><td>4</td><td>3</td><td class="old">8,4,3</td><td>同</td><td><a href="svg/P059.svg" target="_blank"><img src="svg/P059.svg" loading="lazy"></a></td></tr>
+<tr class="same"><td>P060</td><td>8629</td><td>8</td><td>4</td><td>3</td><td class="old">8,4,3</td><td>同</td><td><a href="svg/P060.svg" target="_blank"><img src="svg/P060.svg" loading="lazy"></a></td></tr>
+</tbody></table>
+<p class="sub">图怎么读：每个方框是一步计算（上面是算式，下面是结果）；箭头表示“这一步用到了上一步的结果”；方框越往右越靠后，同一竖列的数可以同时算。</p>
+</html>

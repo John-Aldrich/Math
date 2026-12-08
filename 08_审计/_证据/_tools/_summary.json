@@ -1,0 +1,230 @@
+{
+ "n_rows": 75,
+ "n_steps_eq_formula": 75,
+ "n_steps_eq_core": 25,
+ "n_steps_eq_actual": 66,
+ "mismatch": [
+  {
+   "题号": "S032",
+   "D": 3,
+   "B": 1,
+   "n_steps": 3,
+   "actual": 2,
+   "per_branch": "2",
+   "dead": 1,
+   "reason": "op_div 在 q=139 下无解",
+   "finals": "139"
+  },
+  {
+   "题号": "S038",
+   "D": 3,
+   "B": 2,
+   "n_steps": 7,
+   "actual": 6,
+   "per_branch": "2/3",
+   "dead": 1,
+   "reason": "op_div 在 q=209 下无解",
+   "finals": "209,168"
+  },
+  {
+   "题号": "S041",
+   "D": 3,
+   "B": 3,
+   "n_steps": 10,
+   "actual": 9,
+   "per_branch": "3/2/3",
+   "dead": 1,
+   "reason": "op_div 在 q=283 下无解",
+   "finals": "1242,283,110"
+  },
+  {
+   "题号": "S048",
+   "D": 4,
+   "B": 1,
+   "n_steps": 4,
+   "actual": 3,
+   "per_branch": "3",
+   "dead": 1,
+   "reason": "op_div 在 q=67 下无解",
+   "finals": "63"
+  },
+  {
+   "题号": "S056",
+   "D": 4,
+   "B": 3,
+   "n_steps": 13,
+   "actual": 11,
+   "per_branch": "4/4/2",
+   "dead": 2,
+   "reason": "op_div 在 q=77 下无解 ×2",
+   "finals": "98,96,231"
+  },
+  {
+   "题号": "S063",
+   "D": 5,
+   "B": 1,
+   "n_steps": 5,
+   "actual": 4,
+   "per_branch": "4",
+   "dead": 1,
+   "reason": "op_div 在 q=113 下无解",
+   "finals": "113"
+  },
+  {
+   "题号": "S064",
+   "D": 5,
+   "B": 1,
+   "n_steps": 5,
+   "actual": 4,
+   "per_branch": "4",
+   "dead": 1,
+   "reason": "op_div 在 q=7 下无解",
+   "finals": "10"
+  },
+  {
+   "题号": "S070",
+   "D": 5,
+   "B": 2,
+   "n_steps": 11,
+   "actual": 10,
+   "per_branch": "5/4",
+   "dead": 1,
+   "reason": "op_div 在 q=83 下无解",
+   "finals": "33,83"
+  },
+  {
+   "题号": "S074",
+   "D": 5,
+   "B": 3,
+   "n_steps": 16,
+   "actual": 15,
+   "per_branch": "5/4/5",
+   "dead": 1,
+   "reason": "op_div 在 q=53 下无解",
+   "finals": "161,95,742"
+  }
+ ],
+ "holes": [
+  {
+   "题号": "S032",
+   "dead": 1,
+   "per_branch": "2",
+   "D": 3,
+   "B": 1
+  },
+  {
+   "题号": "S038",
+   "dead": 1,
+   "per_branch": "2/3",
+   "D": 3,
+   "B": 2
+  },
+  {
+   "题号": "S041",
+   "dead": 1,
+   "per_branch": "3/2/3",
+   "D": 3,
+   "B": 3
+  },
+  {
+   "题号": "S048",
+   "dead": 1,
+   "per_branch": "3",
+   "D": 4,
+   "B": 1
+  },
+  {
+   "题号": "S056",
+   "dead": 2,
+   "per_branch": "4/4/2",
+   "D": 4,
+   "B": 3
+  },
+  {
+   "题号": "S063",
+   "dead": 1,
+   "per_branch": "4",
+   "D": 5,
+   "B": 1
+  },
+  {
+   "题号": "S064",
+   "dead": 1,
+   "per_branch": "4",
+   "D": 5,
+   "B": 1
+  },
+  {
+   "题号": "S070",
+   "dead": 1,
+   "per_branch": "5/4",
+   "D": 5,
+   "B": 2
+  },
+  {
+   "题号": "S074",
+   "dead": 1,
+   "per_branch": "5/4/5",
+   "D": 5,
+   "B": 3
+  }
+ ],
+ "gen_text_mismatch": [],
+ "gen_feat_mismatch": [],
+ "strict_regen": {
+  "n": 75,
+  "bad": [],
+  "dead": [],
+  "form": [],
+  "exp": [],
+  "first_changed": "S032",
+  "keep_head": true,
+  "dist_same": true
+ },
+ "strict_changed_rows": [
+  "S032",
+  "S033",
+  "S034",
+  "S035",
+  "S036",
+  "S037",
+  "S038",
+  "S039",
+  "S040",
+  "S041",
+  "S042",
+  "S043",
+  "S044",
+  "S045",
+  "S046",
+  "S047",
+  "S048",
+  "S049",
+  "S050",
+  "S051",
+  "S052",
+  "S053",
+  "S054",
+  "S055",
+  "S056",
+  "S057",
+  "S058",
+  "S059",
+  "S060",
+  "S061",
+  "S062",
+  "S063",
+  "S064",
+  "S065",
+  "S066",
+  "S067",
+  "S068",
+  "S069",
+  "S070",
+  "S071",
+  "S072",
+  "S073",
+  "S074",
+  "S075"
+ ]
+}

@@ -1,0 +1,10 @@
+digraph "P029 uid=7677" {
+  rankdir=LR; node [shape=box, fontsize=10];
+  S1 [label="S1 L1\n22+10\n= 32"];
+  S2 [label="S2 L1\n6*9\n= 54"];
+  S3 [label="S3 L1\n2*6\n= 12"];
+  S4 [label="S4 L2\n32+54+12\n= 98"];
+  S1 -> S4;
+  S2 -> S4;
+  S3 -> S4;
+}

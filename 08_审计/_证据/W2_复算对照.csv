@@ -1,0 +1,349 @@
+﻿序号,报告文件,位置,指标,报告值,复算值,差(复算-报告),判定,原因/口径说明,复算命令
+1,06_results\token_analysis_report.txt,"表1 格(1,1)",mean,74.1,74.1333,+0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+2,06_results\token_analysis_report.txt,"表1 格(1,1)",median,74.0,74.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+3,06_results\token_analysis_report.txt,"表1 格(1,1)",sd,11.0,11.0121,+0.0121,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+4,06_results\token_analysis_report.txt,"表1 格(1,1)",per_step,74.1,74.1333,+0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+5,06_results\token_analysis_report.txt,"表1 格(1,2)",mean,112.5,112.4667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+6,06_results\token_analysis_report.txt,"表1 格(1,2)",median,111.0,111.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+7,06_results\token_analysis_report.txt,"表1 格(1,2)",sd,9.6,9.6278,+0.0278,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+8,06_results\token_analysis_report.txt,"表1 格(1,2)",per_step,37.5,37.4889,-0.0111,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+9,06_results\token_analysis_report.txt,"表1 格(1,3)",mean,163.6,163.6000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+10,06_results\token_analysis_report.txt,"表1 格(1,3)",median,165.0,165.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+11,06_results\token_analysis_report.txt,"表1 格(1,3)",sd,24.7,24.7294,+0.0294,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+12,06_results\token_analysis_report.txt,"表1 格(1,3)",per_step,40.9,40.9000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+13,06_results\token_analysis_report.txt,"表1 格(2,1)",mean,94.8,94.8000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+14,06_results\token_analysis_report.txt,"表1 格(2,1)",median,86.0,86.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+15,06_results\token_analysis_report.txt,"表1 格(2,1)",sd,26.8,26.8094,+0.0094,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+16,06_results\token_analysis_report.txt,"表1 格(2,1)",per_step,47.4,47.4000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+17,06_results\token_analysis_report.txt,"表1 格(2,2)",mean,193.8,193.8000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+18,06_results\token_analysis_report.txt,"表1 格(2,2)",median,178.0,178.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+19,06_results\token_analysis_report.txt,"表1 格(2,2)",sd,42.5,42.4957,-0.0043,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+20,06_results\token_analysis_report.txt,"表1 格(2,2)",per_step,38.8,38.7600,-0.0400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+21,06_results\token_analysis_report.txt,"表1 格(2,3)",mean,240.1,240.1333,+0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+22,06_results\token_analysis_report.txt,"表1 格(2,3)",median,257.0,257.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+23,06_results\token_analysis_report.txt,"表1 格(2,3)",sd,31.5,31.4708,-0.0292,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+24,06_results\token_analysis_report.txt,"表1 格(2,3)",per_step,34.3,34.3048,+0.0048,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+25,06_results\token_analysis_report.txt,"表1 格(3,1)",mean,107.1,107.0667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+26,06_results\token_analysis_report.txt,"表1 格(3,1)",median,113.0,113.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+27,06_results\token_analysis_report.txt,"表1 格(3,1)",sd,16.6,16.5851,-0.0149,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+28,06_results\token_analysis_report.txt,"表1 格(3,1)",per_step,35.7,35.6889,-0.0111,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+29,06_results\token_analysis_report.txt,"表1 格(3,2)",mean,211.1,211.0667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+30,06_results\token_analysis_report.txt,"表1 格(3,2)",median,214.0,214.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+31,06_results\token_analysis_report.txt,"表1 格(3,2)",sd,22.3,22.2854,-0.0146,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+32,06_results\token_analysis_report.txt,"表1 格(3,2)",per_step,30.2,30.1524,-0.0476,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+33,06_results\token_analysis_report.txt,"表1 格(3,3)",mean,299.7,299.6667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+34,06_results\token_analysis_report.txt,"表1 格(3,3)",median,306.0,306.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+35,06_results\token_analysis_report.txt,"表1 格(3,3)",sd,15.9,15.9314,+0.0314,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+36,06_results\token_analysis_report.txt,"表1 格(3,3)",per_step,30.0,29.9667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+37,06_results\token_analysis_report.txt,"表1 格(4,1)",mean,124.4,124.4000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+38,06_results\token_analysis_report.txt,"表1 格(4,1)",median,129.0,129.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+39,06_results\token_analysis_report.txt,"表1 格(4,1)",sd,13.4,13.3727,-0.0273,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+40,06_results\token_analysis_report.txt,"表1 格(4,1)",per_step,31.1,31.1000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+41,06_results\token_analysis_report.txt,"表1 格(4,2)",mean,263.1,263.0667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+42,06_results\token_analysis_report.txt,"表1 格(4,2)",median,264.0,264.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+43,06_results\token_analysis_report.txt,"表1 格(4,2)",sd,3.3,3.3267,+0.0267,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+44,06_results\token_analysis_report.txt,"表1 格(4,2)",per_step,29.2,29.2296,+0.0296,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+45,06_results\token_analysis_report.txt,"表1 格(4,3)",mean,332.7,332.7333,+0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+46,06_results\token_analysis_report.txt,"表1 格(4,3)",median,354.0,354.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+47,06_results\token_analysis_report.txt,"表1 格(4,3)",sd,60.1,60.0850,-0.0150,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+48,06_results\token_analysis_report.txt,"表1 格(4,3)",per_step,25.6,25.5949,-0.0051,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+49,06_results\token_analysis_report.txt,"表1 格(5,1)",mean,148.7,148.7333,+0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+50,06_results\token_analysis_report.txt,"表1 格(5,1)",median,150.0,150.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+51,06_results\token_analysis_report.txt,"表1 格(5,1)",sd,17.7,17.6573,-0.0427,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+52,06_results\token_analysis_report.txt,"表1 格(5,1)",per_step,29.7,29.7467,+0.0467,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+53,06_results\token_analysis_report.txt,"表1 格(5,2)",mean,297.6,297.6000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+54,06_results\token_analysis_report.txt,"表1 格(5,2)",median,299.0,299.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+55,06_results\token_analysis_report.txt,"表1 格(5,2)",sd,10.0,9.9986,-0.0014,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+56,06_results\token_analysis_report.txt,"表1 格(5,2)",per_step,27.1,27.0545,-0.0455,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+57,06_results\token_analysis_report.txt,"表1 格(5,3)",mean,433.1,433.0667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.mean
+58,06_results\token_analysis_report.txt,"表1 格(5,3)",median,428.0,428.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.median
+59,06_results\token_analysis_report.txt,"表1 格(5,3)",sd,48.9,48.9015,+0.0015,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.sd
+60,06_results\token_analysis_report.txt,"表1 格(5,3)",per_step,27.1,27.0667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table1.per_step
+61,06_results\token_analysis_report.txt,表2 N=3,Δ%,5.0%,5.0%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.diffpct
+62,06_results\token_analysis_report.txt,表2 N=3,Welch t,-1.09,-1.0906,-0.0006,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.t
+63,06_results\token_analysis_report.txt,表2 N=3,p,.287,0.2870,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.p
+64,06_results\token_analysis_report.txt,表2 N=4,Δ%,31.5%,31.5%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.diffpct
+65,06_results\token_analysis_report.txt,表2 N=4,Welch t,-5.4,-5.4003,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.t
+66,06_results\token_analysis_report.txt,表2 N=4,p,<.001,<0.0001,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.p
+67,06_results\token_analysis_report.txt,表2 N=5,Δ%,30.3%,30.3%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.diffpct
+68,06_results\token_analysis_report.txt,表2 N=5,Welch t,-3.79,-3.7929,-0.0029,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.t
+69,06_results\token_analysis_report.txt,表2 N=5,p,.001,0.0013,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.p
+70,06_results\token_analysis_report.txt,表2 N=7,Δ%,13.8%,13.8%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.diffpct
+71,06_results\token_analysis_report.txt,表2 N=7,Welch t,-2.92,-2.9193,+0.0007,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.t
+72,06_results\token_analysis_report.txt,表2 N=7,p,.007,0.0073,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table2.p
+73,06_results\token_analysis_report.txt,表3 N=1,per_step,74.1,74.1333,+0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+74,06_results\token_analysis_report.txt,表3 N=2,per_step,47.4,47.4000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+75,06_results\token_analysis_report.txt,表3 N=3,per_step,36.6,36.5889,-0.0111,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+76,06_results\token_analysis_report.txt,表3 N=4,per_step,36.0,36.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+77,06_results\token_analysis_report.txt,表3 N=5,per_step,34.3,34.2533,-0.0467,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+78,06_results\token_analysis_report.txt,表3 N=7,per_step,32.2,32.2286,+0.0286,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+79,06_results\token_analysis_report.txt,表3 N=9,per_step,29.2,29.2296,+0.0296,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+80,06_results\token_analysis_report.txt,表3 N=10,per_step,30.0,29.9667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+81,06_results\token_analysis_report.txt,表3 N=11,per_step,27.1,27.0545,-0.0455,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+82,06_results\token_analysis_report.txt,表3 N=13,per_step,25.6,25.5949,-0.0051,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+83,06_results\token_analysis_report.txt,表3 N=16,per_step,27.1,27.0667,-0.0333,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.rows
+84,06_results\token_analysis_report.txt,表3 拟合,slope,-0.323,-0.3226,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.slope
+85,06_results\token_analysis_report.txt,表3 拟合,t,-19.96,-19.9635,-0.0035,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.t
+86,06_results\token_analysis_report.txt,表3 拟合,R²,.641,0.6412,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table3.r2
+87,06_results\token_analysis_report.txt,表4 逐调用,a est,4.166,4.1665,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+88,06_results\token_analysis_report.txt,表4 逐调用,a se,0.024,0.0240,-0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+89,06_results\token_analysis_report.txt,表4 逐调用,a t,173.95,173.9494,-0.0006,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+90,06_results\token_analysis_report.txt,表4 逐调用,b1 est,0.526,0.5258,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+91,06_results\token_analysis_report.txt,表4 逐调用,b1 se,0.018,0.0179,-0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+92,06_results\token_analysis_report.txt,表4 逐调用,b1 t,29.45,29.4525,+0.0025,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+93,06_results\token_analysis_report.txt,表4 逐调用,b2 est,0.886,0.8861,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+94,06_results\token_analysis_report.txt,表4 逐调用,b2 se,0.022,0.0224,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+95,06_results\token_analysis_report.txt,表4 逐调用,b2 t,39.61,39.6104,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef
+96,06_results\token_analysis_report.txt,表4 逐调用,R²,.916,0.9165,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.r2
+97,06_results\token_analysis_report.txt,表4 逐调用,resid sd,.152,0.1522,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.resid_sd
+98,06_results\token_analysis_report.txt,表4 逐调用,df,222,222.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.dof
+99,06_results\token_analysis_report.txt,表4 逐调用,b1-b2 diff,-0.36,-0.3603,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.b12.diff
+100,06_results\token_analysis_report.txt,表4 逐调用,diff se,0.029,0.0286,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.b12.se
+101,06_results\token_analysis_report.txt,表4 逐调用,diff t,-12.59,-12.5896,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.b12.t
+102,06_results\token_analysis_report.txt,表4 聚类SE,a cluster se,0.048,0.0484,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[*].se_cluster
+103,06_results\token_analysis_report.txt,表4 聚类SE,a cluster t,86.03,86.0261,-0.0039,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[*].t_cluster
+104,06_results\token_analysis_report.txt,表4 聚类SE,b1 cluster se,0.029,0.0288,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[*].se_cluster
+105,06_results\token_analysis_report.txt,表4 聚类SE,b1 cluster t,18.29,18.2853,-0.0047,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[*].t_cluster
+106,06_results\token_analysis_report.txt,表4 聚类SE,b2 cluster se,0.041,0.0412,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[*].se_cluster
+107,06_results\token_analysis_report.txt,表4 聚类SE,b2 cluster t,21.51,21.5051,-0.0049,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[*].t_cluster
+108,06_results\token_analysis_report.txt,表4 聚类SE,b1=b2 cluster t,-7.88,-7.8845,-0.0045,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.b12_cluster.t
+109,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,a est,4.165,4.1651,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.coef
+110,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,a se,0.043,0.0435,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.coef
+111,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,b1 est,0.531,0.5311,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.coef
+112,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,b1 se,0.032,0.0324,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.coef
+113,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,b2 est,0.887,0.8874,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.coef
+114,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,b2 se,0.041,0.0406,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.coef
+115,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,R²,.912,0.9121,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.r2
+116,06_results\token_analysis_report.txt,表4 稳健性2 题中位数,diff t,-6.86,-6.8620,-0.0020,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_median_q.b12.t
+117,06_results\token_analysis_report.txt,表5,overall acc,1.0,1.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table5.overall
+118,06_results\token_analysis_report.txt,表5,judged,225,225.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.table5.judged
+119,06_results\token_analysis_report.txt,ANOVA 逐调用,D F,259.96,259.9620,+0.0020,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+120,06_results\token_analysis_report.txt,ANOVA 逐调用,D df1,4,4.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+121,06_results\token_analysis_report.txt,ANOVA 逐调用,D df2,210,210.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+122,06_results\token_analysis_report.txt,ANOVA 逐调用,D p,<.001,<0.0001,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+123,06_results\token_analysis_report.txt,ANOVA 逐调用,B F,933.82,933.8188,-0.0012,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+124,06_results\token_analysis_report.txt,ANOVA 逐调用,B df1,2,2.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+125,06_results\token_analysis_report.txt,ANOVA 逐调用,B df2,210,210.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+126,06_results\token_analysis_report.txt,ANOVA 逐调用,B p,<.001,<0.0001,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+127,06_results\token_analysis_report.txt,ANOVA 逐调用,D×B F,4.58,4.5816,+0.0016,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+128,06_results\token_analysis_report.txt,ANOVA 逐调用,D×B df1,8,8.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+129,06_results\token_analysis_report.txt,ANOVA 逐调用,D×B df2,210,210.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+130,06_results\token_analysis_report.txt,ANOVA 逐调用,D×B p,<.001,<0.0001,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_row
+131,06_results\p04_report.txt,ANOVA 题级(75),D F,81.53,81.5304,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+132,06_results\p04_report.txt,ANOVA 题级(75),D df2,60,60.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+133,06_results\p04_report.txt,ANOVA 题级(75),D p,<.001,<0.0001,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+134,06_results\p04_report.txt,ANOVA 题级(75),B F,293.82,293.8190,-0.0010,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+135,06_results\p04_report.txt,ANOVA 题级(75),B df2,60,60.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+136,06_results\p04_report.txt,ANOVA 题级(75),B p,<.001,<0.0001,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+137,06_results\p04_report.txt,ANOVA 题级(75),D×B F,1.44,1.4419,+0.0019,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+138,06_results\p04_report.txt,ANOVA 题级(75),D×B df2,60,60.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+139,06_results\p04_report.txt,ANOVA 题级(75),D×B p,.198,0.1981,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.anova_q_lnmean
+140,06_results\token_analysis_report.txt,预测,A=64.5,64.5,64.4870,-0.0130,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.A
+141,06_results\token_analysis_report.txt,预测,N=4 T,134,133.6715,-0.3285,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+142,06_results\token_analysis_report.txt,预测,N=6 T,165,165.4355,+0.4355,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+143,06_results\token_analysis_report.txt,预测,N=8 T,192,192.4519,+0.4519,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+144,06_results\token_analysis_report.txt,预测,N=9 T,205,204.7475,-0.2525,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+145,06_results\token_analysis_report.txt,预测,N=10 T,216,216.4104,+0.4104,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+146,06_results\token_analysis_report.txt,预测,N=12 T,238,238.1837,+0.1837,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+147,06_results\token_analysis_report.txt,预测,N=15 T,268,267.8354,-0.1646,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+148,06_results\token_analysis_report.txt,预测,N=20 T,312,311.5742,-0.4258,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+149,06_results\token_analysis_report.txt,预测,N=24 T,343,342.9221,-0.0779,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.prediction.rows
+150,06_results\p04_report.txt,主表 原始 全部行 225,b1,.526,0.5258,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row
+151,06_results\p04_report.txt,主表 原始 全部行 225,b1 se,.018,0.0179,-0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row
+152,06_results\p04_report.txt,主表 原始 全部行 225,b2,.886,0.8861,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row
+153,06_results\p04_report.txt,主表 原始 全部行 225,b2 se,.022,0.0224,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row
+154,06_results\p04_report.txt,主表 原始 全部行 225,R²,.916,0.9165,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row
+155,06_results\p04_report.txt,主表 原始 全部行 225,n,225,225.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row
+156,06_results\p04_report.txt,主表 原始 题均 75,b1,.526,0.5255,-0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_q.lnmean
+157,06_results\p04_report.txt,主表 原始 题均 75,b1 se,.030,0.0302,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_q.lnmean
+158,06_results\p04_report.txt,主表 原始 题均 75,b2,.887,0.8872,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_q.lnmean
+159,06_results\p04_report.txt,主表 原始 题均 75,b2 se,.038,0.0379,-0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_q.lnmean
+160,06_results\p04_report.txt,主表 原始 题均 75,R²,.922,0.9221,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_q.lnmean
+161,06_results\p04_report.txt,主表 原始 题均 75,n,75,75.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_q.lnmean
+162,06_results\p04_report.txt,主表 等长 题均 75,b1,.578,0.5781,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_q.lnmean
+163,06_results\p04_report.txt,主表 等长 题均 75,b1 se,.035,0.0352,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_q.lnmean
+164,06_results\p04_report.txt,主表 等长 题均 75,b2,.923,0.9231,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_q.lnmean
+165,06_results\p04_report.txt,主表 等长 题均 75,b2 se,.044,0.0441,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_q.lnmean
+166,06_results\p04_report.txt,主表 等长 题均 75,R²,.908,0.9075,-0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_q.lnmean
+167,06_results\p04_report.txt,主表 等长 题均 75,n,75,75.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_q.lnmean
+168,06_results\p04_report.txt,主表 等长 全部行 375,b1,.578,0.5782,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_row
+169,06_results\p04_report.txt,主表 等长 全部行 375,b1 se,.016,0.0163,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_row
+170,06_results\p04_report.txt,主表 等长 全部行 375,b2,.923,0.9231,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_row
+171,06_results\p04_report.txt,主表 等长 全部行 375,b2 se,.020,0.0204,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_row
+172,06_results\p04_report.txt,主表 等长 全部行 375,R²,.899,0.8986,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_row
+173,06_results\p04_report.txt,主表 等长 全部行 375,n,375,375.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.fit_row
+174,06_results\p04_report.txt,"等长15格 (1,1)",mean,64.3,64.3200,+0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+175,06_results\p04_report.txt,"等长15格 (1,2)",mean,103.6,103.6400,+0.0400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+176,06_results\p04_report.txt,"等长15格 (1,3)",mean,165.2,165.2400,+0.0400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+177,06_results\p04_report.txt,"等长15格 (2,1)",mean,89.4,89.4000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+178,06_results\p04_report.txt,"等长15格 (2,2)",mean,193.6,193.6400,+0.0400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+179,06_results\p04_report.txt,"等长15格 (2,3)",mean,241.2,241.2400,+0.0400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+180,06_results\p04_report.txt,"等长15格 (3,1)",mean,108.1,108.0800,-0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+181,06_results\p04_report.txt,"等长15格 (3,2)",mean,213.9,213.8800,-0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+182,06_results\p04_report.txt,"等长15格 (3,3)",mean,305.0,305.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+183,06_results\p04_report.txt,"等长15格 (4,1)",mean,123.2,123.2000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+184,06_results\p04_report.txt,"等长15格 (4,2)",mean,262.7,262.7200,+0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+185,06_results\p04_report.txt,"等长15格 (4,3)",mean,344.9,344.8800,-0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+186,06_results\p04_report.txt,"等长15格 (5,1)",mean,156.3,156.3200,+0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+187,06_results\p04_report.txt,"等长15格 (5,2)",mean,301.8,301.7600,-0.0400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+188,06_results\p04_report.txt,"等长15格 (5,3)",mean,402.7,402.7200,+0.0200,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cell_means
+189,06_results\p04_report.txt,检验0b,γ(组别) est,-0.09,-0.0902,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+190,06_results\p04_report.txt,检验0b,γ(组别) se,0.062,0.0623,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+191,06_results\p04_report.txt,检验0b,γ(组别) t,-1.45,-1.4483,+0.0017,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+192,06_results\p04_report.txt,检验0b,γ(组别) p,.150,0.1497,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+193,06_results\p04_report.txt,检验0b,δ1(×lnD) est,0.0526,0.0526,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+194,06_results\p04_report.txt,检验0b,δ1(×lnD) se,0.046,0.0464,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+195,06_results\p04_report.txt,检验0b,δ1(×lnD) t,1.13,1.1336,+0.0036,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+196,06_results\p04_report.txt,检验0b,δ1(×lnD) p,.259,0.2588,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+197,06_results\p04_report.txt,检验0b,δ2(×lnB) est,0.0359,0.0359,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+198,06_results\p04_report.txt,检验0b,δ2(×lnB) se,0.058,0.0581,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+199,06_results\p04_report.txt,检验0b,δ2(×lnB) t,0.62,0.6176,-0.0024,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+200,06_results\p04_report.txt,检验0b,δ2(×lnB) p,.538,0.5378,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.coef
+201,06_results\p04_report.txt,检验0b,"联合 F(2,144)",0.83,0.8333,+0.0033,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.F_joint
+202,06_results\p04_report.txt,检验0b,联合 p,0.437,0.4367,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.pooled0b.p_joint
+203,06_results\p04_report.txt,检验1,ΔlnPT mean,0.84,0.8405,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dlnPT.mean
+204,06_results\p04_report.txt,检验1,ΔlnPT sd,0.413,0.4127,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dlnPT.sd
+205,06_results\p04_report.txt,检验1,ΔlnPT 5% 分位,0.118,0.1761,+0.0581,不一致（分位数定义不同）,报告用次序统计量（第 int(0.05n)+1 个值=0.1178）；复算用线性插值（0.1761）。均值/SD 一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dlnPT.q05
+206,06_results\p04_report.txt,检验1,ΔlnPT 95% 分位,1.458,1.4583,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dlnPT.q95
+207,06_results\p04_report.txt,检验1,ΔlnT mean,-0.018,-0.0184,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dlnPT.mean_dlnT
+208,06_results\p04_report.txt,检验1,c,-0.073,-0.0727,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.c
+209,06_results\p04_report.txt,检验1,c se,0.028,0.0285,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.se
+210,06_results\p04_report.txt,检验1,c t,-2.56,-2.5552,+0.0048,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.t
+211,06_results\p04_report.txt,检验1,c p,0.013,0.0127,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.p
+212,06_results\p04_report.txt,检验1,c vs 1 的 t,-37.68,-37.6792,+0.0008,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.t_vs1
+213,06_results\p04_report.txt,检验1,截距,0.043,0.0428,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.intercept
+214,06_results\p04_report.txt,检验1,截距 se,0.027,0.0266,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.int_se
+215,06_results\p04_report.txt,检验1,截距 t,1.61,1.6073,-0.0027,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.int_t
+216,06_results\p04_report.txt,检验1,截距 p,0.112,0.1123,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.c_test.int_p
+217,06_results\p04_report.txt,检验2,lnD est,0.0526,0.0526,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+218,06_results\p04_report.txt,检验2,lnD se,0.02,0.0204,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+219,06_results\p04_report.txt,检验2,lnD t,2.58,2.5797,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+220,06_results\p04_report.txt,检验2,lnD p,.012,0.0119,-0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+221,06_results\p04_report.txt,检验2,lnB est,0.0359,0.0359,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+222,06_results\p04_report.txt,检验2,lnB se,0.026,0.0256,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+223,06_results\p04_report.txt,检验2,lnB t,1.41,1.4055,-0.0045,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+224,06_results\p04_report.txt,检验2,lnB p,.164,0.1642,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.coef
+225,06_results\p04_report.txt,检验2,"联合 F(2,72)",4.32,4.3152,-0.0048,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.F_joint
+226,06_results\p04_report.txt,检验2,联合 p,0.017,0.0170,-0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.delta_structure.p_joint
+227,06_results\p04_report.txt,检验3,∂lnPT/∂lnB,0.6981,0.6981,-0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.mediation.dlnPT_dlnB
+228,06_results\p04_report.txt,检验3,c·∂,-0.051,-0.0508,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.mediation.c_x
+229,06_results\p04_report.txt,检验3,b2 残余,0.938,0.9380,-0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.mediation
+230,06_results\p04_report.txt,检验4,回声 (hit/总),0/375,0/375,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.echo
+231,06_results\p04_report.txt,检验4,回声 涉及题数,0/75,0/75,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.echo
+232,06_results\p04_report.txt,检验4,输出长度 原始,206.4,206.4222,+0.0222,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.outlen.ctrl_tok
+233,06_results\p04_report.txt,检验4,输出长度 等长,205.1,205.0693,-0.0307,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.outlen.pad_tok
+234,06_results\p04_report.txt,"检验5 3,1 vs 1,2",原始 %,5.0%,5.0%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+235,06_results\p04_report.txt,"检验5 3,1 vs 1,2",等长 %,-4.1%,-4.1%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+236,06_results\p04_report.txt,"检验5 3,1 vs 1,2",Δlog,-0.091,-0.0912,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN (Δlog=dlog-dlog/retention)
+237,06_results\p04_report.txt,"检验5 3,1 vs 1,2",保留率,-0.85,-0.8525,-0.0025,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN.retention
+238,06_results\p04_report.txt,"检验5 4,1 vs 1,3",原始 %,31.5%,31.5%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+239,06_results\p04_report.txt,"检验5 4,1 vs 1,3",等长 %,34.1%,34.1%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+240,06_results\p04_report.txt,"检验5 4,1 vs 1,3",Δlog,0.02,0.0197,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN (Δlog=dlog-dlog/retention)
+241,06_results\p04_report.txt,"检验5 4,1 vs 1,3",保留率,1.07,1.0718,+0.0018,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN.retention
+242,06_results\p04_report.txt,"检验5 5,1 vs 2,2",原始 %,30.3%,30.3%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+243,06_results\p04_report.txt,"检验5 5,1 vs 2,2",等长 %,23.9%,23.9%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+244,06_results\p04_report.txt,"检验5 5,1 vs 2,2",Δlog,-0.051,-0.0506,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN (Δlog=dlog-dlog/retention)
+245,06_results\p04_report.txt,"检验5 5,1 vs 2,2",保留率,0.81,0.8089,-0.0011,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN.retention
+246,06_results\p04_report.txt,"检验5 3,2 vs 2,3",原始 %,13.8%,13.8%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+247,06_results\p04_report.txt,"检验5 3,2 vs 2,3",等长 %,12.8%,12.8%,—,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN
+248,06_results\p04_report.txt,"检验5 3,2 vs 2,3",Δlog,-0.009,-0.0086,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN (Δlog=dlog-dlog/retention)
+249,06_results\p04_report.txt,"检验5 3,2 vs 2,3",保留率,0.93,0.9330,+0.0030,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.sameN.retention
+250,06_results\p04_report.txt,检验6,截距,0.0374,0.0374,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dose.intercept
+251,06_results\p04_report.txt,检验6,斜率,-0.000232,-0.0002,-0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dose.slope
+252,06_results\p04_report.txt,检验6,r,-0.187,-0.1865,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dose.r
+253,06_results\p04_report.txt,检验6,t,-1.62,-1.6222,-0.0022,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dose.t
+254,06_results\p04_report.txt,检验6,p,0.109,0.1091,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.dose.p
+255,06_results\p04_report.txt,检验4 前置,题面长度 CV 原始,42.8%,42.8%,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cv.ctrl_cv
+256,06_results\p04_report.txt,检验4 前置,题面长度 CV 等长,2.0%,2.0%,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cv.pad_cv
+257,06_results\p04_report.txt,检验1 描述,prompt 均值 原始,138,137.5600,-0.4400,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cv.ctrl_pt_mean
+258,06_results\p04_report.txt,检验1 描述,prompt 均值 等长,292,291.5867,-0.4133,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cv.pad_pt_mean
+259,06_results\p04_report.txt,检验1 描述,每段增加 prompt token,154,154.0267,+0.0267,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.cv
+260,06_results\p04_report.txt,元信息,等长有效行,375/375,375/375,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.meta
+261,06_results\p04_report.txt,元信息,等长每格重复,5.0,5.0,—,一致,当前 raw_padded.csv=5 次重复/题；p04 报告同时给出 375 行=5 次，一致；用户任务书写的 225 行是旧 3 次版本,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.meta.reps_count
+262,06_results\p04_report.txt,元信息,等长 acc,100%,100%,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > padded.echo / ctrl acc
+263,06_results\real_baseline_report.txt,基线,a,4.166,4.1665,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[a]
+264,06_results\real_baseline_report.txt,基线,b1,0.526,0.5258,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[b1]
+265,06_results\real_baseline_report.txt,基线,b2,0.886,0.8861,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.coef[b2]
+266,06_results\real_baseline_report.txt,基线,R²,0.916,0.9165,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > controlled.fit_row.r2
+267,06_results\real_baseline_report.txt,R-DAG row,b1 est,0.089,0.0895,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row.coef
+268,06_results\real_baseline_report.txt,R-DAG row,b1 t(cluster),0.99,0.9932,+0.0032,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row.coef[*].t_cluster
+269,06_results\real_baseline_report.txt,R-DAG row,b2 est,0.182,0.1816,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row.coef
+270,06_results\real_baseline_report.txt,R-DAG row,b2 t(cluster),2.3,2.3043,+0.0043,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row.coef[*].t_cluster
+271,06_results\real_baseline_report.txt,R-DAG q,b1 est,0.089,0.0895,+0.0005,一致,报告“题均”行=每题 mean(ln) 后再回归；ln(题均) 口径为 0.090/0.181,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.q.meanlog.coef
+272,06_results\real_baseline_report.txt,R-DAG q,b1 t,0.93,0.9264,-0.0036,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.q.meanlog.coef
+273,06_results\real_baseline_report.txt,R-DAG q,b2 est,0.182,0.1816,-0.0004,一致,报告“题均”行=每题 mean(ln) 后再回归；ln(题均) 口径为 0.090/0.181,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.q.meanlog.coef
+274,06_results\real_baseline_report.txt,R-DAG q,b2 t,2.0,2.0032,+0.0032,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.q.meanlog.coef
+275,06_results\real_baseline_report.txt,旧启发式 row,b1 est,0.207,0.2067,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.row.coef
+276,06_results\real_baseline_report.txt,旧启发式 row,b1 t(cluster),2.28,2.2778,-0.0022,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.row.coef[*].t_cluster
+277,06_results\real_baseline_report.txt,旧启发式 row,b2 est,0.606,0.6062,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.row.coef
+278,06_results\real_baseline_report.txt,旧启发式 row,b2 t(cluster),4.64,4.6413,+0.0013,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.row.coef[*].t_cluster
+279,06_results\real_baseline_report.txt,旧启发式 q,b1 est,0.207,0.2067,-0.0003,一致,报告“题均”行=每题 mean(ln) 后再回归；ln(题均) 口径为 0.207/0.610,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.q.meanlog.coef
+280,06_results\real_baseline_report.txt,旧启发式 q,b1 t,2.18,2.1790,-0.0010,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.q.meanlog.coef
+281,06_results\real_baseline_report.txt,旧启发式 q,b2 est,0.606,0.6062,+0.0002,一致,报告“题均”行=每题 mean(ln) 后再回归；ln(题均) 口径为 0.207/0.610,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.q.meanlog.coef
+282,06_results\real_baseline_report.txt,旧启发式 q,b2 t,4.05,4.0469,-0.0031,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.old.q.meanlog.coef
+283,06_results\real_baseline_report.txt,R-DAG row,R²,0.079,0.0785,-0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.*
+284,06_results\real_baseline_report.txt,R-DAG q,R²,0.085,0.0853,+0.0003,一致,报告“题均”行=每题 mean(ln) 再回归（R² 0.085/0.325）；ln(题均) 口径为 0.0816/0.3173,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.*
+285,06_results\real_baseline_report.txt,旧启发式 row,R²,0.299,0.2993,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.*
+286,06_results\real_baseline_report.txt,旧启发式 q,R²,0.325,0.3253,+0.0003,一致,报告“题均”行=每题 mean(ln) 再回归（R² 0.085/0.325）；ln(题均) 口径为 0.0816/0.3173,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.*
+287,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,b1 est,-0.063,-0.0632,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.coef
+288,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,b1 t(cluster),-0.69,-0.6942,-0.0042,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.coef[*].t_cluster
+289,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,b2 est,0.012,0.0125,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.coef
+290,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,b2 t(cluster),0.15,0.1531,+0.0031,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.coef[*].t_cluster
+291,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,lnPT est,0.814,0.8139,-0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.coef
+292,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,lnPT t(cluster),3.78,3.7789,-0.0011,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.coef[*].t_cluster
+293,06_results\real_baseline_report.txt,R-DAG +lnPT 池化,R²,0.227,0.2273,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real.sources.rdag.row_lnPT.r2
+294,06_results\real_baseline_report.txt,§2 膨胀,平均 Δ,0.133,0.1331,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.delta_mean
+295,06_results\real_baseline_report.txt,§2 膨胀,倍数,1.14×,1.14×,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.delta_exp
+296,06_results\real_baseline_report.txt,§2 膨胀,中位 Δ,0.134,0.1343,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.delta_median
+297,06_results\real_baseline_report.txt,§2 膨胀,sd,0.605,0.6055,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.delta_sd
+298,06_results\real_baseline_report.txt,§2 膨胀,Δ>0 题数,34/60,34/60,—,一致,一致,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.delta_pos
+299,06_results\real_baseline_report.txt,§2 膨胀,预测均值,195,194.5247,-0.4753,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.pred_mean
+300,06_results\real_baseline_report.txt,§2 膨胀,实测均值,205,205.4126,+0.4126,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.ct_mean
+301,06_results\real_baseline_report.txt,§2 膨胀,回归截距,3.133,3.1325,-0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.reg.intercept
+302,06_results\real_baseline_report.txt,§2 膨胀,回归斜率,-0.68,-0.6802,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.reg.slope
+303,06_results\real_baseline_report.txt,§2 膨胀,回归 t,-2.25,-2.2464,+0.0036,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.reg.t
+304,06_results\real_baseline_report.txt,§2 膨胀,回归 R²,0.08,0.0800,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.reg.r2
+305,06_results\real_baseline_report.txt,§2 Spearman,chars,-0.296,-0.2963,-0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+306,06_results\real_baseline_report.txt,§2 Spearman,ndigits,-0.502,-0.5016,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+307,06_results\real_baseline_report.txt,§2 Spearman,pct,-0.16,-0.1600,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+308,06_results\real_baseline_report.txt,§2 Spearman,per,-0.463,-0.4632,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+309,06_results\real_baseline_report.txt,§2 Spearman,cmp,-0.205,-0.2048,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+310,06_results\real_baseline_report.txt,§2 Spearman,cond,-0.02,-0.0199,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+311,06_results\real_baseline_report.txt,§2 Spearman,frac,-0.266,-0.2665,-0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.spearman
+312,06_results\real_baseline_report.txt,"§2 极端格 1,1",n,7,7.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+313,06_results\real_baseline_report.txt,"§2 极端格 1,1",mean Δ,1.179,1.1788,-0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+314,06_results\real_baseline_report.txt,"§2 极端格 1,2",n,5,5.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+315,06_results\real_baseline_report.txt,"§2 极端格 1,2",mean Δ,0.355,0.3554,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+316,06_results\real_baseline_report.txt,"§2 极端格 2,1",n,11,11.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+317,06_results\real_baseline_report.txt,"§2 极端格 2,1",mean Δ,0.37,0.3705,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+318,06_results\real_baseline_report.txt,"§2 极端格 3,3",n,2,2.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+319,06_results\real_baseline_report.txt,"§2 极端格 3,3",mean Δ,0.218,0.2184,+0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+320,06_results\real_baseline_report.txt,"§2 极端格 4,3",n,3,3.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+321,06_results\real_baseline_report.txt,"§2 极端格 4,3",mean Δ,-0.682,-0.6817,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.cells
+322,06_results\real_baseline_report.txt,§3 探针 ctrl,n,225,225.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.probe
+323,06_results\real_baseline_report.txt,§3 探针 ctrl,parse_rate 中位,0.38,0.3750,-0.0050,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.probe
+324,06_results\real_baseline_report.txt,§3 探针 pad,n,225,375.0000,+150.0000,不一致,等长库已从 3 次扩到 5 次（225→375 行），报告 n=225 是旧跑数,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.probe
+325,06_results\real_baseline_report.txt,§3 探针 pad,parse_rate 中位,0.38,0.3704,-0.0096,不一致,等长库已由 225 行扩到 375 行；旧 225 行子集=0.375（打印 2 位即 0.38），现行 375 行=0.370,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.probe
+326,06_results\real_baseline_report.txt,§3 探针 real,n,180,180.0000,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.probe
+327,06_results\real_baseline_report.txt,§3 探针 real,parse_rate 中位,0.29,0.2917,+0.0017,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_compute.py > real_inflation.probe
+328,06_results\复核60题_一致性报告.md,§4 主表 人工(聚类),b1,0.6,0.6003,+0.0003,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.row.b1
+329,06_results\复核60题_一致性报告.md,§4 主表 人工(聚类),b1 t,4.77,4.7676,-0.0024,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.row.b1_clt
+330,06_results\复核60题_一致性报告.md,§4 主表 人工(聚类),b2,0.226,0.2262,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.row.b2
+331,06_results\复核60题_一致性报告.md,§4 主表 人工(聚类),b2 t,2.9,2.9016,+0.0016,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.row.b2_clt
+332,06_results\复核60题_一致性报告.md,§4 主表 人工(聚类),R²,0.291,0.2910,+0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.row.r2
+333,06_results\复核60题_一致性报告.md,§4 主表 人工题均,b1,0.602,0.6022,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.qln.b1
+334,06_results\复核60题_一致性报告.md,§4 主表 人工题均,b2,0.225,0.2251,+0.0001,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.qln.b2
+335,06_results\复核60题_一致性报告.md,§4 主表 人工题均,R²,0.305,0.3055,+0.0005,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.qln.r2
+336,06_results\复核60题_一致性报告.md,§4 主表 人工题均,b1 t,4.71,4.7100,-0.0000,一致（但 SE 口径不同）,报告的题均 t 用 HC1 稳健 SE（se=0.1279/0.0807）；普通 OLS se=0.151/0.085 → t=4.00/2.64。用户口径要求普通 OLS,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_qln_hc1_t
+337,06_results\复核60题_一致性报告.md,§4 主表 人工题均,b2 t,2.79,2.7889,-0.0011,一致（但 SE 口径不同）,同上,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_qln_hc1_t
+338,06_results\复核60题_一致性报告.md,§4 去P056,b1,0.595,0.5952,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_noP056
+339,06_results\复核60题_一致性报告.md,§4 去P056,b2,0.193,0.1926,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_noP056
+340,06_results\复核60题_一致性报告.md,§4 去P056,R²,0.332,0.3322,+0.0002,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_noP056
+341,06_results\复核60题_一致性报告.md,§4 只用 lnN,b,0.537,0.5366,-0.0004,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.lnN
+342,06_results\复核60题_一致性报告.md,§4 只用 lnN,R²,0.291,0.2910,-0.0000,一致,,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotB_report.lnN
+343,06_results\复核60题_一致性报告.md,§1 人工B分布,B=2 题数,18,17.0000,-1.0000,不一致,报告快照 P012 的 B=2；现行已填表 P012 已改为 B=1（N 同步改为 2）→ B=1 由 19 变 20、B=2 由 18 变 17,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > 当前已填表
+344,06_results\复核60题_一致性报告.md,§1 人工B分布,B=1 题数,19,20.0000,+1.0000,不一致,同上（P012 B=2→1）,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > 当前已填表
+345,06_results\复核60题_一致性报告.md,§6 未改 P012,人工步数N,3,2.0000,-1.0000,不一致,报告 §6 列的“P012 N=3（建议2）”已在新版已填表中修复为 N=2；该修复同时把回归结果从 .600/.226/.291 变为 .591/.216/.286,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > 当前已填表
+346,06_results\复核60题_一致性报告.md,§4 现行已填表(应替换),b1,0.6,0.5914,-0.0086,不一致（现行数据）,现行 已填.csv（P012 B=1）的结果；论文若用现行人工标注，应改为此值,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotA_current.row.b1
+347,06_results\复核60题_一致性报告.md,§4 现行已填表(应替换),b2,0.226,0.2162,-0.0098,不一致（现行数据）,同上,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotA_current.row.b2
+348,06_results\复核60题_一致性报告.md,§4 现行已填表(应替换),R²,0.291,0.2856,-0.0054,不一致（现行数据）,同上,runtime\python.exe 08_审计\_证据\_tmp\w2_human_detail.py > snapshotA_current.row.r2

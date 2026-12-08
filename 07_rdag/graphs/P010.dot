@@ -1,0 +1,4 @@
+digraph "P010 uid=8070" {
+  rankdir=LR; node [shape=box, fontsize=10];
+  S1 [label="S1 L1\n3*30\n= 90"];
+}

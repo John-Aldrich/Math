@@ -1,0 +1,19 @@
+digraph "P060 uid=8629" {
+  rankdir=LR; node [shape=box, fontsize=10];
+  S1 [label="S1 L1\n2*20\n= 40"];
+  S2 [label="S2 L1\n4*20\n= 80"];
+  S3 [label="S3 L2\n80+40\n= 120"];
+  S4 [label="S4 L1\n20*2\n= 40"];
+  S5 [label="S5 L2\n40*2\n= 80"];
+  S6 [label="S6 L2\n40*4\n= 160"];
+  S7 [label="S7 L3\n160+80\n= 240"];
+  S8 [label="S8 L4\n240-120\n= 120"];
+  S1 -> S3;
+  S2 -> S3;
+  S4 -> S5;
+  S4 -> S6;
+  S5 -> S7;
+  S6 -> S7;
+  S3 -> S8;
+  S7 -> S8;
+}

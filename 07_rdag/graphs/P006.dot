@@ -1,0 +1,6 @@
+digraph "P006 uid=7778" {
+  rankdir=LR; node [shape=box, fontsize=10];
+  S1 [label="S1 L1\n20*.8\n= 16"];
+  S2 [label="S2 L2\n20-16\n= 4"];
+  S1 -> S2;
+}

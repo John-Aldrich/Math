@@ -1,0 +1,113 @@
+==================================================
+ 问题结构对 token 消耗的影响 —— 分析报告
+ 数据：raw_real60_clean2.csv
+ 样本：174 行 / 58 道题 / D∈[1 2 3 4] / B∈[2 3 4 5]
+ 生成时间：2026-11-27 18:56:22
+==================================================
+
+---------- 表1 每种结构下 token 的分布 ----------
+   D    B     n      mean    median        sd     acc  per_step
+   1    2    33     144.3     120.0      66.5    1.00      48.1
+   1    3    21     216.7     218.0      43.9    1.00      54.2
+   1    4     6     260.8     250.5      58.4    1.00      52.2
+   1    5     9     223.7     227.0      32.7    1.00      37.3
+   2    2    24     169.7     176.0      46.2    1.00      33.9
+   2    3    33     174.7     175.0      37.7    1.00      25.0
+   2    4    18     223.6     215.0      61.0    1.00      24.8
+   3    3     3     359.7     356.0       6.4    1.00      36.0
+   3    4     9     447.9     338.0     388.5    1.00      34.5
+   3    5     3     237.7     254.0      28.3    1.00      14.9
+   4    3    15     266.4     235.0      75.3    1.00      20.5
+
+---------- 表2 总步数相同、拆法不同，token 差多少 ----------
+     N     split(D,B)     mean   per_step      diff%        t        p
+     3            2,2    168.3       56.1         -        -      -
+     3            1,3    216.7       72.2      28.8%    -2.72    0.012
+     4            2,3    171.2       42.8         -        -      -
+     4            2,2    172.0       43.0       0.5%    -0.07    0.941
+     4            1,4    260.8       65.2      52.4%    -3.49    0.011
+     5            2,3    180.8       36.2         -        -      -
+     5            1,5    223.7       44.7      23.7%    -3.33    0.005
+     5            2,4    239.7       47.9      32.5%    -3.82    0.001
+     7            3,4    163.0       23.3         -        -      -
+     7            3,5    237.7       34.0      45.8%    -4.55    0.043
+     7            4,3    304.8       43.5      87.0%    -4.37    0.007
+     7            3,3    359.7       51.4     120.7%   -48.50   <0.001
+     8            4,3    240.8       30.1         -        -      -
+     8            3,4    590.3       73.8     145.2%    -2.07    0.092
+
+---------- 表3 规模经济：每步成本 vs 总步数 ----------
+       N   per_step        n
+       2       72.1       33
+       3       65.5       36
+       4       46.6       36
+       5       43.2       36
+       6       23.8        3
+       7       39.1       15
+       8       47.6       15
+
+per_step = C * N^(-0.489)  (t=-8.20, p=<0.001, R2=0.281)
+slope -0.489 < 0: doubling N cuts per-step cost to 71% -> economies of scale.
+
+---------- 表4 power-law model ln(T) = a + b1 ln(D) + b2 ln(B) ----------
+                  coef        est        se         t         p
+               a  (截距)      4.511     0.098     45.95    <0.001
+             b1 (深度 D)      0.209     0.058      3.60    <0.001
+             b2 (广度 B)      0.603     0.092      6.58    <0.001
+R2 = 0.291   resid sd = 0.345   df = 171
+reading: depth x2 -> tokens x1.16 ; width x2 -> tokens x1.52
+  test b1=b2: diff = -0.394 +- 0.119, t = -3.32, p = 0.001
+  => significantly different; going wider costs more.
+
+robustness 1: cluster-robust SE (clustered by question)
+                  coef         se se_cluster t_cluster
+               a  (截距)      0.098      0.164     27.45
+             b1 (深度 D)      0.058      0.093      2.26
+             b2 (广度 B)      0.092      0.134      4.49
+  b1=b2 cluster t = -2.77 (plain t = -3.32)
+
+robustness 2: median per question, then refit
+                  coef        est        se         t
+               a  (截距)      4.529     0.166     27.31
+             b1 (深度 D)      0.210     0.098      2.14
+             b2 (广度 B)      0.592     0.155      3.83
+  R2 = 0.304 ; b1 = 0.210, b2 = 0.592 ; diff = -0.382 (t = -1.91)
+
+---------- 表5 accuracy by structure ----------
+   D      acc   judged
+   1    1.000       69
+   2    1.000       75
+   3    1.000       15
+   4    1.000       15
+overall acc 1.000 (174 judged)
+
+---------- optional: two-way ANOVA on ln(T) ----------
+  D_depth              not estimable (empty cell)
+  B_branch             not estimable (empty cell)
+  D_depth:B_branch     not estimable (empty cell)
+  (note: singular terms -> unbalanced design; trust the regression instead)
+
+---------- application: predictions from the fitted model ----------
+prediction: T = 91.0 * D^0.21 * B^0.60
+
+     N         cheapest split     pred T
+     4                D=4,B=1        122
+     6                D=6,B=1        132
+     8                D=8,B=1        141
+     9                D=9,B=1        144
+    10               D=10,B=1        147
+    12               D=12,B=1        153
+    15               D=15,B=1        160
+    20               D=20,B=1        170
+    24               D=24,B=1        177
+(both exponents positive -> prefer depth when the problem allows either shape)
+
+---------- 结论速览 / key findings ----------
+1) ln T = 4.51 + 0.21 lnD + 0.60 lnB, R2 = 0.29
+   depth x2 -> x1.16 ; width x2 -> x1.52
+2) b1 != b2 (diff -0.39, t -3.32, p 0.001): width costs more
+3) at fixed N=8, cost gap = 145% (D=3,B=4 vs D=4,B=3)
+4) per-step cost ~ N^-0.49 ; doubling N -> 71% per step
+   fixed overhead diluted by more steps
+5) overall accuracy 100.0%
+

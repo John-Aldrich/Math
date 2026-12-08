@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380" font-family="'Microsoft YaHei',sans-serif">
+<rect width="700" height="380" fill="#fff"/>
+<text x="80" y="28" font-size="17" font-weight="bold" fill="#111">同样的总步数：串行（深）比并行（宽）省 token</text>
+<text x="80" y="47" font-size="12" fill="#666">柱高 = 均值，误差棒 = ±1 标准差（每格 15 次调用）</text>
+<line x1="80" y1="310" x2="670" y2="310" stroke="#eee"/>
+<text x="70" y="314" font-size="11" fill="#888" text-anchor="end">0</text>
+<line x1="80" y1="270" x2="670" y2="270" stroke="#eee"/>
+<text x="70" y="274" font-size="11" fill="#888" text-anchor="end">50</text>
+<line x1="80" y1="230.00000000000003" x2="670" y2="230.00000000000003" stroke="#eee"/>
+<text x="70" y="234.00000000000003" font-size="11" fill="#888" text-anchor="end">100</text>
+<line x1="80" y1="190" x2="670" y2="190" stroke="#eee"/>
+<text x="70" y="194" font-size="11" fill="#888" text-anchor="end">150</text>
+<line x1="80" y1="150" x2="670" y2="150" stroke="#eee"/>
+<text x="70" y="154" font-size="11" fill="#888" text-anchor="end">200</text>
+<line x1="80" y1="110" x2="670" y2="110" stroke="#eee"/>
+<text x="70" y="114" font-size="11" fill="#888" text-anchor="end">250</text>
+<line x1="80" y1="70" x2="670" y2="70" stroke="#eee"/>
+<text x="70" y="74" font-size="11" fill="#888" text-anchor="end">300</text>
+<rect x="101.75" y="236.24" width="46" height="73.75999999999999" fill="#1f6feb" opacity="0.75" rx="3"/>
+<line x1="124.75" y1="259.0328810941361" x2="124.75" y2="213.44711890586387" stroke="#333" stroke-width="1.4"/>
+<line x1="116.75" y1="259.0328810941361" x2="132.75" y2="259.0328810941361" stroke="#333" stroke-width="1.4"/>
+<line x1="116.75" y1="213.44711890586387" x2="132.75" y2="213.44711890586387" stroke="#333" stroke-width="1.4"/>
+<text x="124.75" y="228.24" font-size="11" fill="#222" text-anchor="middle">92</text>
+<text x="124.75" y="328" font-size="11" fill="#1f6feb" text-anchor="middle">D=2,B=1</text>
+<rect x="159.75" y="216.29333333333332" width="46" height="93.70666666666668" fill="#e8710a" opacity="0.75" rx="3"/>
+<line x1="182.75" y1="225.51872273019944" x2="182.75" y2="207.06794393646723" stroke="#333" stroke-width="1.4"/>
+<line x1="174.75" y1="225.51872273019944" x2="190.75" y2="225.51872273019944" stroke="#333" stroke-width="1.4"/>
+<line x1="174.75" y1="207.06794393646723" x2="190.75" y2="207.06794393646723" stroke="#333" stroke-width="1.4"/>
+<text x="182.75" y="208.29333333333332" font-size="11" fill="#222" text-anchor="middle">117</text>
+<text x="182.75" y="328" font-size="11" fill="#e8710a" text-anchor="middle">D=1,B=2</text>
+<text x="153.75" y="348" font-size="12" font-weight="bold" fill="#d93025" text-anchor="middle">省 21%</text>
+<text x="153.75" y="366" font-size="11" fill="#666" text-anchor="middle">N=2</text>
+<rect x="249.25" y="214.16" width="46" height="95.84" fill="#1f6feb" opacity="0.75" rx="3"/>
+<line x1="272.25" y1="235.87440601470436" x2="272.25" y2="192.4455939852956" stroke="#333" stroke-width="1.4"/>
+<line x1="264.25" y1="235.87440601470436" x2="280.25" y2="235.87440601470436" stroke="#333" stroke-width="1.4"/>
+<line x1="264.25" y1="192.4455939852956" x2="280.25" y2="192.4455939852956" stroke="#333" stroke-width="1.4"/>
+<text x="272.25" y="206.16" font-size="11" fill="#222" text-anchor="middle">120</text>
+<text x="272.25" y="328" font-size="11" fill="#1f6feb" text-anchor="middle">D=3,B=1</text>
+<rect x="307.25" y="180.02666666666667" width="46" height="129.97333333333333" fill="#e8710a" opacity="0.75" rx="3"/>
+<line x1="330.25" y1="198.45116381687663" x2="330.25" y2="161.6021695164567" stroke="#333" stroke-width="1.4"/>
+<line x1="322.25" y1="198.45116381687663" x2="338.25" y2="198.45116381687663" stroke="#333" stroke-width="1.4"/>
+<line x1="322.25" y1="161.6021695164567" x2="338.25" y2="161.6021695164567" stroke="#333" stroke-width="1.4"/>
+<text x="330.25" y="172.02666666666667" font-size="11" fill="#222" text-anchor="middle">162</text>
+<text x="330.25" y="328" font-size="11" fill="#e8710a" text-anchor="middle">D=1,B=3</text>
+<text x="301.25" y="348" font-size="12" font-weight="bold" fill="#d93025" text-anchor="middle">省 26%</text>
+<text x="301.25" y="366" font-size="11" fill="#666" text-anchor="middle">N=3</text>
+<rect x="396.75" y="201.68" width="46" height="108.32" fill="#1f6feb" opacity="0.75" rx="3"/>
+<line x1="419.75" y1="222.36716648414802" x2="419.75" y2="180.99283351585197" stroke="#333" stroke-width="1.4"/>
+<line x1="411.75" y1="222.36716648414802" x2="427.75" y2="222.36716648414802" stroke="#333" stroke-width="1.4"/>
+<line x1="411.75" y1="180.99283351585197" x2="427.75" y2="180.99283351585197" stroke="#333" stroke-width="1.4"/>
+<text x="419.75" y="193.68" font-size="11" fill="#222" text-anchor="middle">135</text>
+<text x="419.75" y="328" font-size="11" fill="#1f6feb" text-anchor="middle">D=4,B=1</text>
+<rect x="454.75" y="153.89333333333335" width="46" height="156.10666666666665" fill="#e8710a" opacity="0.75" rx="3"/>
+<line x1="477.75" y1="190.12984740934448" x2="477.75" y2="117.65681925732223" stroke="#333" stroke-width="1.4"/>
+<line x1="469.75" y1="190.12984740934448" x2="485.75" y2="190.12984740934448" stroke="#333" stroke-width="1.4"/>
+<line x1="469.75" y1="117.65681925732223" x2="485.75" y2="117.65681925732223" stroke="#333" stroke-width="1.4"/>
+<text x="477.75" y="145.89333333333335" font-size="11" fill="#222" text-anchor="middle">195</text>
+<text x="477.75" y="328" font-size="11" fill="#e8710a" text-anchor="middle">D=2,B=2</text>
+<text x="448.75" y="348" font-size="12" font-weight="bold" fill="#d93025" text-anchor="middle">省 31%</text>
+<text x="448.75" y="366" font-size="11" fill="#666" text-anchor="middle">N=4</text>
+<rect x="544.25" y="128.18666666666664" width="46" height="181.81333333333336" fill="#1f6feb" opacity="0.75" rx="3"/>
+<line x1="567.25" y1="165.56163664595067" x2="567.25" y2="90.81169668738266" stroke="#333" stroke-width="1.4"/>
+<line x1="559.25" y1="165.56163664595067" x2="575.25" y2="165.56163664595067" stroke="#333" stroke-width="1.4"/>
+<line x1="559.25" y1="90.81169668738266" x2="575.25" y2="90.81169668738266" stroke="#333" stroke-width="1.4"/>
+<text x="567.25" y="120.18666666666664" font-size="11" fill="#222" text-anchor="middle">227</text>
+<text x="567.25" y="328" font-size="11" fill="#1f6feb" text-anchor="middle">D=3,B=2</text>
+<rect x="602.25" y="117.89333333333335" width="46" height="192.10666666666665" fill="#e8710a" opacity="0.75" rx="3"/>
+<line x1="625.25" y1="136.30542046056996" x2="625.25" y2="99.48124620609676" stroke="#333" stroke-width="1.4"/>
+<line x1="617.25" y1="136.30542046056996" x2="633.25" y2="136.30542046056996" stroke="#333" stroke-width="1.4"/>
+<line x1="617.25" y1="99.48124620609676" x2="633.25" y2="99.48124620609676" stroke="#333" stroke-width="1.4"/>
+<text x="625.25" y="109.89333333333335" font-size="11" fill="#222" text-anchor="middle">240</text>
+<text x="625.25" y="328" font-size="11" fill="#e8710a" text-anchor="middle">D=2,B=3</text>
+<text x="596.25" y="348" font-size="12" font-weight="bold" fill="#d93025" text-anchor="middle">省 5%</text>
+<text x="596.25" y="366" font-size="11" fill="#666" text-anchor="middle">N=6</text>
+</svg>
