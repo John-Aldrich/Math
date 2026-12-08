@@ -1,0 +1,702 @@
+﻿qid,source_index,question,gold_solution,gold_answer,D_actual,N_actual,B,annotator,annotation_notes,dataset_sha256,sample_seed
+GSM8K_zh_8576,8576,一个水母缸里有许多水母。五分之一的水母是大的，三分之一的大水母在紫外线下会从绿色变成蓝色。其他的水母是小的，总是保持蓝色。当打开紫外线灯时，有6只水母变色。水母缸里总共有多少只水母？,"A third of the large jellyfish change color, so there are 6 * 3 = <<6*3=18>>18 large jellyfish.
+A fifth of the jellyfish are large, so there are 18 * 5 = <<18*5=90>>90 jellyfish in the tank.",90,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7846,7846,一家公司从零售商那里购买了价值40万美元的设备，但有40%的设备是有缺陷的。如果他们将有缺陷的设备退还给卖家，计算出用于功能正常设备的总金额。,"If 40% worth of the pieces of equipment bought were faulty and were returned, the amount of money they were bought for is 40/100*$400000 = $<<40/100*400000=160000>>160000
+Since the faulty pieces of equipment were worth $400000, the functioning equipment was worth $400000-$160000 = $<<400000-160000=240000>>240000",240000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7546,7546,Shiela以每台150美元的价格分3个月分期付款买了五部手机。每台手机将收取2%的利息。Shiela每个月要支付多少钱？,"A $150 x 2/100 = $<<150*2/100=3>>3 interest will be charged for each unit.
+So, each cell phone costs $150 + $3 = $<<150+3=153>>153.
+The total amount to be paid for 5 cell phones is $153 x 5 = $<<153*5=765>>765.
+Thus, Shiela will pay $765/3 = $<<765/3=255>>255 each month.",255,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8627,8627,Mason喜欢吃胡萝卜。如果他在工作日每天吃4根胡萝卜，在周六和周日每天吃5根胡萝卜，他一周吃多少根胡萝卜？,"He would eat 4 x 5 =<<4*5=20>>20 on weekdays.
+He would eat 5 x 2= <<5*2=10>>10 over weekends.
+So he would eat	 20 + 10	= <<20+10=30>>30 a week",30,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8268,8268,Mike需要一条新牛仔裤。当他到达商场时，他看到他最喜欢的牛仔裤打了25%的折扣。牛仔裤的原价是40美元。如果他用一张50.00美元的钞票支付，Mike还会剩下多少钱？,"The jeans cost $40 and are sale for 25% off so 40 * .25 = $<<40*.25=10.00>>10.00 discount
+Take the original cost of the jeans and subtract the discount so 40-10 = $<<40-10=30.00>>30.00
+Mike pays with a $50 bill and the final cost of the jeans is $30 so 50-30 = $<<50-30=20.00>>20.00 left",20,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8163,8163,荣每个月在他的存钱罐里存20枚硬币。Neil每个月在他的存钱罐里存的硬币是荣的2/5倍多。他们开始存钱十年后，他们一共有多少枚硬币？,"Neil has been saving 2/5 times more coins in his piggy bank per month than Rong, a total of 2/5*20 = <<2/5*20=8>>8 more coins.
+The total number of coins that Neil has been saving in his piggy month per month is 20+8 = <<20+8=28>>28 coins.
+If Rong has been saving 20 coins every month for ten years, the total number of months he's been saving for is 12*10 = <<12*10=120>>120 months.
+Saving 20 coins every month for ten years, Rong has 20*120 = <<20*120=2400>>2400 coins in his piggy bank.
+If Neil has also been saving for ten years, he has saved 120*28 = <<120*28=3360>>3360 coins in his piggy bank.
+The total number of coins they both have in their piggy banks after ten years of saving is 3360+2400 = <<3360+2400=5760>>5760",5760,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7736,7736,Chris的院子里有6棵树。Ferdinand的树木数量是Chris的一半。Harry的树木数量是Ferdinand的两倍再加5棵。Harry的院子里比Ferdinand的院子多了多少棵树？,"Ferdinand:6/2=<<6/2=3>>3 trees
+Harry:5+2(3)=5+6=11 trees
+11-3=<<11-3=8>>8 trees",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8442,8442,约翰决定为他自己、他的2个孩子和他的妻子买新手机。前两部手机后的每部手机都是半价。如果手机的价格是600美元，他总共付了多少钱？,"He bought 1+2+1=<<1+2+1=4>>4 phones
+2 of the phones cost 600 so their cost is 2*600=$<<2*600=1200>>1200
+The other two phones cost 600/2=$<<600/2=300>>300
+So they cost 300*2=$<<300*2=600>>600
+So the total cost is 1200+600=$<<1200+600=1800>>1800",1800,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7987,7987,"一栋房子和一块地的成本是120,000美元。如果房子的成本是地块的三倍，那么房子的成本是多少？","Since the house costs 3 times as much as the lot, the ratio of lot price to the house price is 1 : 3. This also means 1/4 of the cost is for the lot and 3/4 of the cost is for the house.
+The cost of the house is 3/4 of the total cost, which is $120,000. 3/4 * $120,000 = $<<3/4*120000=90000>>90,000.",90000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8762,8762,奥克塔维亚想为她的妹妹制作一床被子。她打算用家人不再穿的小号、中号和大号T恤来制作。一件小号T恤是3平方英尺的布料。一件中号的是4平方英尺。一件大号的是6平方英尺。如果她使用了11件小号T恤，8件中号和6件大号T恤，那么这床被子有多少平方英尺？,"The quilt has 33 square feet from small shirts because 11 x 3 = <<11*3=33>>33
+The quilt has 32 square feet from medium shirts because 8 x 4 = <<8*4=32>>32
+The quilt has 36 square feet from large shirts because 6 x 6 = <<6*6=36>>36
+The quilt is 101 square feet because 33 + 32 + 36 = <<33+32+36=101>>101",101,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8591,8591,在Tate的花园池塘里，有4条雄性孔雀鱼，7条雌性孔雀鱼，3条雄性金鱼和5条雌性金鱼。他又买了2条雄性孔雀鱼，1条雌性孔雀鱼，2条雄性金鱼和3条雌性金鱼。Tate的雌性鱼比雄性鱼多多少条？,"Tate has a total of 4 + 3 = <<4+3=7>>7 male fishes.
+He has a total of 7 + 5 = <<7+5=12>>12 female fishes.
+After the purchases, he has 7 + 2 + 2 = <<7+2+2=11>>11 male fishes.
+After the purchases, he has 12 + 1 + 3 = <<12+1+3=16>>16 female fishes.
+In his pond, there are this many more female fishes than male fishes 16 - 11 = <<16-11=5>>5 fishes.",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8610,8610,唐尼只有在水至少达到40度时才能喝。他有两个水杯。一个水杯是33度。另一个是未知温度。如果他从33度的水杯里倒出4盎司水到他的水瓶里，再从另一个瓶子里倒出1盎司，他现在就能喝这水了。第二个瓶子里的水至少有多少度？,"There are 5 total ounces of water because 4 + 1 = <<4+1=5>>5
+The total temperatures is >=200 because 200 / 5 =<<200/5=40>>40
+The 33 degree water contributes 132 points towards this because 4 x 33 = <<4*33=132>>132
+The unknown temperature is at least 68 because 200 - 132 = <<200-132=68>>68",68,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8759,8759,詹姆斯喜欢检查自动售货机的找零口以获取零钱。有一天他找到了一个25美分硬币，两个5美分硬币和7个10美分硬币。詹姆斯有多少钱（单位：美分）？,"First figure out how much the nickels are worth: 2 * 5 cents = <<2*5=10>>10 cents
+Then figure out how much the dimes are worth: 7 * 10 cents = <<7*10=70>>70 cents
+Finally, add the value of the nickels, dimes and quarter: 25 cents + 10 cents + 70 cents = <<25+10+70=105>>105 cents",105,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8050,8050,Mack想要数数，决定在接下来的一周内数数看天空中有多少只鸟。在第一天和第二天，Mack总共看到了50只鸟。第三天他一只也没看到。第四天和第五天，他看到了120只鸟。第六天他看到了20只，第七天他看到了90只。平均每天Mack看到了多少只鸟？,"On days one to three, Mack saw 50+0=<<50+0=50>>50 birds.
+On days four to seven, he saw 120+20+90=<<120+20+90=230>>230 birds.
+For the whole week he saw 230+50=<<230+50=280>>280 birds.
+On average Mack saw 280/7=<<280/7=40>>40 birds a day.",40,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8699,8699,基础美甲起价35美元，而美足起价40美元。如果你同时做两者，某个沙龙会提供20%的折扣。假设Karen选择同时做两者，并且想在每个指甲上加做美甲艺术，每个指甲的费用是3美元。她总共需要支付多少钱？,"The cost for both manicure and pedicure is $35+$40=$<<35+40=75>>75.
+The discount is $75*0.2=$<<75*0.2=15>>15.
+So, Karen would only pay $75-$15=$<<75-15=60>>60 for both services.
+The cost of the nail art for 10 fingers is $3*$10=$<<3*10=30>>30.
+Therefore, Karen would pay a total of $60+$30=$<<60+30=90>>90.",90,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8420,8420,Jasmine的老师给贴纸作为奖励。她因为参与课堂活动被给了15张贴纸，但是在游戏时间她丢失了7张贴纸。然而，她的老师又给了她5张贴纸作为帮助同学的奖励。最后她有多少张贴纸？,"Jasmine had 15 stickers - 7 stickers = <<15-7=8>>8 stickers after losing 7.
+Then, she now has 8 stickers + 5 stickers = <<8+5=13>>13 stickers at the end.",13,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8747,8747,一个家庭，包括父母和一个孩子去看电影。成人票的费用是12美元，儿童票是8美元。然后他们买了两个爆米花，每个3美元。他们总共支付了多少美元？,"Adult tickets cost 12*2=$<<12*2=24>>24
+Popcorns cost 2*3=$<<2*3=6>>6
+They pay 24+8+6=$<<24+8+6=38>>38 in total.",38,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8326,8326,KozyInn Motel有90个房间。客房服务需要20分钟来打扫每个房间。打扫一半房间需要多少小时？,"90 * 20 = <<90*20=1800>>1800 minutes
+1800/2 = <<1800/2=900>>900 minutes
+900 minutes = <<900/60=15>>15 hours
+It would take 15 hours to clean 45 rooms at the KozyInn Motel.",15,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8278,8278,詹姆斯为他的未婚妻买了一枚戒指。钻石花了600美元，黄金花了300美元。他为制作支付了30%的额外费用。他一共支付了多少钱？,"The material cost 600+300=$<<600+300=900>>900
+The premium came out to 900*.3=$<<900*.3=270>>270
+So the total cost was 900+270=$<<900+270=1170>>1170",1170,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7622,7622,查理的Facebook朋友是多萝西的三倍。詹姆斯在Facebook上的朋友是多萝西的四倍。如果查理在Facebook上有12个朋友，那么詹姆斯有多少个Facebook朋友？,"Dorothy has 12 / 3 = <<12/3=4>>4 Facebook friends.
+James has 4 * 4 = <<4*4=16>>16 Facebook friends.",16,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7602,7602,一家医院每天接待500人。每个病人平均被看24分钟。医生向医院收费每小时150美元，医院向病人收费每小时200美元。医院从这些就诊中赚取多少利润？,"The hospital sees patients for 500*24=<<500*24=12000>>12000 minutes a day
+That means they see patients for 12000/60=<<12000/60=200>>200 hours a day
+They profit 200-150=$<<200-150=50>>50 per hour
+So they make a profit of 200 hours * $50/hour = $<<200*50=10000>>10000 a day from patient visits",10000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8590,8590,灯塔上的灯在5分钟内闪烁255次。灯闪烁459次需要多长时间？,"The lighthouse blinks 255 / 5 = <<255/5=51>>51 times per minute.
+It takes 459 / 51 = <<459/51=9>>9 minutes for the lighthouse to blink 459 times.",9,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7929,7929,在一副魔术师的牌中，有15张红色的牌，绿色的牌比红色的多60%。黄色的牌数量和红色及绿色牌的总和一样多。所有提到的颜色的牌共有多少张？,"There are 60/100 * 15 = <<60/100*15=9>>9 more green cards than red cards.
+Which means there are 15 + 9 = <<15+9=24>>24 green cards.
+Yellow cards make up to 15 + 24 = <<15+24=39>>39 cards.
+So in total, there are 39 + 39 = <<39+39=78>>78 cards of different colors.",78,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8506,8506,Melissa被召集参加陪审团。她花了3天时间，每天6小时听审一个法庭案件。如果Melissa每天被支付15美元，但每天也要支付3美元的停车费，那么扣除费用后，她的每小时陪审费是多少？,"First find Melissa's net daily pay by subtracting the parking expense from her $15 gross pay: $15/day - $3/day = $<<15-3=12>>12/day
+Then divide this number by the number of hours Melissa spends in court each day to find her hourly pay: $12/day / 6 hours/day = $<<12/6=2>>2/hour",2,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7761,7761,一家园林公司正在向客户的院子里运送石板。每块石板重75磅。如果运货卡车的总载重量为2000磅，那么一次运输80块石板需要多少辆卡车？,"The 80 flagstones weight 75 * 80 = <<75*80=6000>>6000 pounds.
+Thus, the landscaping company will need 6000 / 2000 = <<6000/2000=3>>3 trucks to transport the flagstones in one trip.",3,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8190,8190,一支铅笔的价格是0.50美元，一块橡皮的价格是0.25美元。如果你买了6支铅笔和8块橡皮，付了10美元，你会找回多少钱？,"6 pencils cost 6 x $0.50 = $<<6*0.5=3>>3.
+8 erasers cost 8 x $0.25 = $<<8*0.25=2>>2.
+Thus, you spent $3 + $2 = $<<3+2=5>>5.
+Therefore, you would get $10 - $5 = $<<10-5=5>>5 change.",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7679,7679,Micheal酷爱骑自行车。他每周至少骑5次，每次25公里。他这样做了四周，然后他决定每周只骑2次，但每次60公里，他这样做了3周。Micheal总共骑了多少公里？,"In the first part, Micheal did 5 * 25 = <<5*25=125>>125 kilometers every week.
+He did that for four weeks, which means he made during that time 125 * 4 = <<125*4=500>>500 kilometers.
+After that, he made 2 * 60 = <<2*60=120>>120 kilometers a week.
+And Micheal did that for three weeks, so he rode 120 * 3 = <<120*3=360>>360 kilometers during that time.
+In total Micheal did 500 + 360 = <<500+360=860>>860 kilometers.",860,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7629,7629,动物园管理员喂养动物园里的所有猿类。他每两个月从当地农场订购所有的香蕉。如果猴子每个月需要200根香蕉，大猩猩需要400根香蕉，而狒狒需要100根香蕉，那么他需要订购多少根香蕉才能够用两个月？,"The total number of bananas the prime apes need every month is 200+400+100= <<200+400+100=700>>700.
+Therefore in 2 months, the total number of bananas they need is 700x2= <<700*2=1400>>1400.",1400,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8439,8439,Greta想在她的生日吃布朗尼。她自己做了一批；一打奶油芝士漩涡布朗尼。在她的办公室，他们为她举办了一个派对，并送她半打布朗尼回家。当她到家时，她的朋友们在那里为她举办了一个惊喜派对，并准备了4打布朗尼。在派对期间，吃掉了1又1/2打布朗尼。Greta在整个一天结束后还剩下多少个单独的布朗尼？,"Her office sent her home with a 1/2 dozen brownies so she had 12/2 = <<12/2=6>>6 individual brownies
+Her friends had 4 dozen brownies and 1 1/2 dozen were eaten so 4-1.5 = <<4-1.5=2.5>>2.5 dozen brownies left
+She made 1 dozen brownies and had 2.5 dozen left from the party so 1+2.5 = <<1+2.5=3.5>>3.5 dozen brownies
+Every dozen is 12 and she has 3.5 dozen so she has 12*3.5 = <<12*3.5=42>>42 individuals brownies
+She has 42 individual brownies plus the 6 individual brownies sent home from work so she has a total of 42+6 = <<42+6=48>>48 individual brownies",48,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8165,8165,某公司从事销售新鲜水果的业务。这样一个水果箱包含5根香蕉、12个苹果和7个橙子。这样一个水果箱的价格取决于其单个水果的价格。一个苹果的成本是0.5美元，一根香蕉的价格是苹果的两倍。橙子是最贵的，每个的价格是香蕉的三倍。这样一个水果箱的价格是多少？,"The price for apples in the crate would be 12 * 0.5 = $<<12*0.5=6>>6.
+Cost of banana is 0.5 * 2 = $<<0.5*2=1>>1.
+So the bananas in this crate cost 5 * 1 = $<<5*1=5>>5.
+One orange is three times more expensive than a banana, so it costs 1 * 3 = $<<1*3=3>>3.
+So for the oranges in the crate, one needs to pay 7 * 3 = $<<7*3=21>>21.
+So the whole crate costs 6 + 5 + 21 = $<<6+5+21=32>>32.",32,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7820,7820,Davos在商场买了两件每件30美元的衬衫。如果他以40%的折扣购买，那么Davos买这两件衬衫一共付了多少钱？,"The total price of the 2 shirts is $30 x 2 = $<<30*2=60>>60.
+The total discount on the 2 shirts is $60 x 0.40 = $<<60*0.40=24>>24.
+Therefore, the total amount Davos paid for the 2 shirts is $60 - $24 = $<<60-24=36>>36.",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7599,7599,Dylan在派对上需要鸡肉香肠和鱼肉香肠来制作香肠包。他买了38根鸡肉香肠，比鸡肉香肠多买了6根鱼肉香肠。Dylan总共买了多少根香肠？,"He bought 38 + 6 = <<38+6=44>>44 fish sausages.
+Dylan bought 38 + 44 = <<38+44=82>>82 sausages in all.",82,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7860,7860,橡皮擦一个2美元，铅笔一个3美元。6个橡皮擦和8支铅笔一共多少钱？,"Six erasers cost $2/eraser x 6 erasers = $<<2*6=12>>12.
+Eight pencils cost $3/pencil x 8 pencils = $<<3*8=24>>24.
+So, 6 erasers and 8 pencils cost $12 + $24 = $36.",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7541,7541,在Wertz博士的学校里，男孩的数量是女孩的两倍。如果有60个女孩，每位老师带5个学生，那么有多少位老师？,"There are twice as many boys as girls, so if there are 60 girls, there are 2*60 = <<2*60=120>>120 boys
+There are 120 + 60 = <<120+60=180>>180 students in total
+If there are 5 students to each teacher, then 180 students would need 180/5 = <<180/5=36>>36 teachers",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7856,7856,Millie决定开一个柠檬水摊。她花了18美元买足够的材料来制作3壶柠檬水。每壶可以装12杯柠檬水。她每杯柠檬水卖1美元。她的柠檬水摊开放时平均每小时卖出4杯。如果Millie卖掉了所有的柠檬水，她每小时经营柠檬水摊的利润是多少？,"She has enough supplies to make 3 * 12 = <<3*12=36>>36 cups of lemonade.
+She sells all of the lemonade for 36 * $1 = $<<36*1=36>>36.
+Her total profit for selling the lemonade is $36 - $18 = $<<36-18=18>>18.
+It will take Millie 36 / 4 = <<36/4=9>>9 hours of work to sell all of the lemonade.
+Her hourly profit is $18 / 9 hours = $<<18/9=2>>2 per hour.",2,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8212,8212,塞西莉亚去牛奶店发现一加仑的罐子比半加仑的罐子贵2美元。如果一加仑的罐子售价为5美元，计算她购买10个一加仑罐子和16个半加仑罐子总共花费了多少钱。,"If a full gallon costs $2 more than a half-gallon jar, then the cost of a half-gallon jar is $5 - $2 = $3
+If he bought 10 full gallon jars, she spent 10 jars * $5/jar = $<<10*5=50>>50
+For the half-gallon jars, she spent $3/jar * 16 jars = $<<3*16=48>>48
+The total amount she spent at the store is $48 + $50 = $<<48+50=98>>98",98,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7951,7951,一家公司决定带员工去参观一个古代遗址。员工被分成3组，每组200名员工。每组分配了7名导游。这次旅行总共有多少人？,"The number of employees is 3 groups * 200 employees/group = <<3*200=600>>600 employees.
+The number of tour guides is 3 groups * 7 guides/group = <<3*7=21>>21 guides.
+The total number of people going on this tour is 600 employees + 21 guides = <<600+21=621>>621 people.",621,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7815,7815,Laurel的朋友给了她24套她孩子不再需要的婴儿服装。在她的婴儿洗礼上，Laurel收到了两倍数量的新婴儿服装。然后，Laurel的妈妈又送给她15套婴儿服装。她总共有多少套婴儿服装？,"Her friend gave her 24 outfits and she received twice as many at the baby shower so she received 2*24 = 48 baby outfits
+Her friend gave her 24 outfits, she received 48 at the baby shower and her mom gave her another 15 for a total of 24+48+15 = <<24+48+15=87>>87 baby outfits",87,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7890,7890,汤姆进行了为期两周的欧洲之旅。在最初的4天里，他每天旅行200公里，接下来的两天，他总共只走了最初四天距离的30%。第七天，他一点都没有旅行。在第二周，他每天行驶300公里。汤姆在为期两周的旅行中总共行驶了多少公里？,"In the first four days, Tom made 4 * 200 = <<4*200=800>>800 kilometers.
+For the next two days, he made only 30/100 * 800 = <<30/100*800=240>>240 kilometers.
+During the second week, Tom made 300 kilometers every day, which means 7 * 300 = <<7*300=2100>>2100 kilometers during the whole week.
+During his whole trip, Tom made 800 + 240 + 2100 = <<800+240+2100=3140>>3140 kilometers.",3140,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7667,7667,Violetta想买新蜡笔。她需要5种不同颜色的蜡笔，并为此准备了20美元。一支蜡笔的成本是2美元。她会得到多少零钱？,"Violetta is going to pay 5 * 2 = $<<5*2=10>>10 for the crayons she wants.
+If she pays $20, she will get 20 - 10 = $<<20-10=10>>10 of change.",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7853,7853,Karan借了3650美元，借期五个月，利率为10%。她每个月必须支付相同的金额。她每个月要支付多少钱？,"Karan's interest is $3,650 × 0.1 = $<<3650*0.1=365>>365.
+In total Karan has to pay $3650 + $365 = $<<3650+365=4015>>4015.
+Every month she has to pay $4015 / 5 = $<<4015/5=803>>803.",803,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7544,7544,Kelian有两个烹饪食谱，一个有20个步骤，另一个有第一个食谱步骤的两倍。Kelian准备这两道菜需要阅读多少个步骤？,"The second recipe has 2 * 20 instructions = <<2*20=40>>40 instructions.
+The total for the two dishes is 40 instructions + 20 instructions = <<40+20=60>>60 instructions.",60,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8365,8365,艾伦正在节食。她每天吃两根胡萝卜、一个沙拉和一个酸奶。沙拉花了她6美元，而酸奶的价格是沙拉的一半。当她总共支付11美元购买这些食品时，艾伦每天为一根胡萝卜支付多少钱？,"Ellen's yogurt cost is half the price of the salad, so it's $6 / 2 = $<<6/2=3>>3.
+For the two carrots Ellen needs to pay $11 - $6 - $3 = $<<11-6-3=2>>2.
+So one carrot costs $2 / $2 = $<<2/2=1>>1.",1,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8031,8031,蒂莫西的储物柜是24立方英寸。扎克的储物柜是蒂莫西储物柜的一半大。彼得的储物柜是扎克储物柜的1/4大。彼得的储物柜有多大（单位：立方英寸）？,"Zack's locker is 24/2=<<24/2=12>>12 cubic inches.
+Peter's locker is 12/4=<<12/4=3>>3 cubic inches.",3,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8012,8012,我的妻子想要平均分担账单，但希望我在我们50美元的晚餐费用上再支付额外的20%小费。我最终支付了多少钱？,"If the total bill is $50, the total tip of 20% would be $50*20% = $<<50*20*.01=10>>10
+Similarly, if the bill was $50 an even split (1/2) would be $50 * 1/2 = $<<50*1/2=25>>25 to be paid by each person
+That means I paid $25 for the bill + $10 for the tip = $<<25+10=35>>35",35,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7489,7489,两列火车同时从San Rafael出发。它们开始向西行驶，每列行驶了80英里。第二天，它们向北行驶，行驶了150英里。这两天每列火车行驶的距离是多少？,"On the first day, the trains covered 2 trains * 80 miles/train = <<2*80=160>>160 miles together.
+They also covered 150 miles/train * 2 trains = <<150*2=300>>300 miles together on the second day.
+The combined distance the two trains covered in the two days is 300 miles + 160 miles = <<300+160=460>>460 miles
+The average distance for the two days is 460 miles / 2 trains = <<460/2=230>>230 miles/train",230,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8064,8064,兽医诊所的等候室里，四只狗排成一行坐着。第一只狗是猴脸梗，它只有10磅重。在它旁边坐着一只腊肠狗，它的重量是猴脸梗的两倍。在腊肠狗旁边坐着一只巴比龙犬，它的重量是腊肠狗的四分之一。在队伍的最后坐着一只马士提夫犬，它的重量是巴比龙犬的44倍。马士提夫犬的重量是多少磅？,"The Affenpinscher weighed 10 pounds, and the Dachshund weighed twice as much as the Affenpinscher, or 2*10=20 pounds.
+The Papillon weighed one-fourth as much as the Dachshund, or 20/4=<<20/4=5>>5 pounds.
+And the Mastiff weighed 44 times the weight of the Papillon, or 5*44=<<44*5=220>>220 pounds.",220,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8176,8176,Larry为一群朋友做了饺子。其中包括Larry在内的8位男性和6位女性。每位男性比每位女性多吃了1个饺子。如果每位女性吃了3个饺子，而且没有剩余，Larry做了多少个饺子？,"So each male ate 3 + 1 = <<3+1=4>>4 dumplings.
+Hence, the 8 males ate a total of 8 x 4 = <<8*4=32>>32 dumplings.
+The 6 females ate a total of 6 x 3 = <<6*3=18>>18 dumplings.
+So, the total number of dumplings Larry cooked is 18 + 32 = <<18+32=50>>50.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8361,8361,Lani烤了55块饼干。她吃了5块饼干，然后将剩下的平均分到五个罐子里。每个罐子里有多少块饼干？,"There were 55 - 5 = <<55-5=50>>50 cookies left after she ate five cookies.
+Therefore, there were 50/5 = <<50/5=10>>10 cookies in each jar.",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8185,8185,Ginger和Amy都开始时有100块万圣节糖果。Ginger每天吃4块糖果，Amy每天吃3块糖果。两周后Amy多了多少糖果？,"First find the the difference in the number of pieces of candy the two people each per day: 4 pieces/day - 3 pieces/day = <<4-3=1>>1 piece/day
+Then find the number of days in 2 weeks: 2 weeks * 7 days/week = <<2*7=14>>14 days
+Then multiply the difference per day by the number of days to find the total difference after 14 days: 1 piece/day * 14 days = <<1*14=14>>14 pieces",14,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8121,8121,Howie想为他班上的每个人买纸杯蛋糕作为特别的款待。他不确定人们是想要香草味还是巧克力味的纸杯蛋糕，所以他决定为每个人准备一种每种口味的。如果他为自己、老师和他的25个同学每人准备相同数量的2个纸杯蛋糕，Howie应该买多少个纸杯蛋糕？,"Howie wants to get cupcakes for his 25 classmates + his 1 teacher + 1 himself = <<25+1+1=27>>27 people.
+He wants to get 2 cupcakes for everyone, so 27 people x 2 cupcakes each = <<27*2=54>>54 cupcakes that Howie should buy.",54,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8525,8525,罗密欧乘坐一列火车，车上有120人。在第一站，又有20人上了火车。在第二站，有50人下了火车，而两倍于此数的人上了火车。如果在第三站有80人下车，请计算最后一站火车上的总人数。,"After the first stop, 120+20 = <<120+20=140>>140 were on the train.
+At the second stop, 140 - 50 = <<140-50=90>>90 people remain when 50 descended.
+However, 50*2 = <<50*2=100>>100 more people boarded the train.
+After the second stop, the total number of people was 90+100 =<<90+100=190>>190
+At the third stop, the number of people on the train decreased to 190-80 = <<190-80=110>>110 who reached the final stop.",110,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7799,7799,有些人在终点站上了公交车。在第一个车站，又有5个人上车。然后在第二个车站，有7个人下车，又有8个人上车。如果一共有20个人前往第三站，那么有多少人在终点站上了公交车？,"There were 20 - 8 = <<20-8=12>>12 people on the bus before 8 people got in at the second stop.
+There were a total of 12 + 7 =<<12+7=19>>19 people at the second stop before 7 people went down.
+So, 19 - 5 = <<19-5=14>>14 people got on the bus at the terminal.",14,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8290,8290,保罗周六需要为一个生日派对准备63个纸杯蛋糕。他已经有了8个巧克力纸杯蛋糕和40个太妃纸杯蛋糕。保罗还应该买多少个纸杯蛋糕？,"The total number of chocolate and toffee cupcakes is 8 + 40 = <<8+40=48>>48.
+Paul should buy 63 − 48 = <<63-48=15>>15 more cupcakes.",15,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8082,8082,胡安想在他的面包店菜单上增加羊角面包。制作一打羊角面包需要1/4磅的黄油。他想从每天制作4打开始，连续一个星期。他需要多少磅的黄油来制作这些羊角面包？,"1/4 pound of butter makes 1 dozen croissants and he wants to make 4 dozen so that’s 4*.25 = <<4*.25=1>>1 pound of butter
+He wants to add 4 dozen croissants a day to the menu for a total of 7 days so he needs 1*7 = 7 pounds of butter",7,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7608,7608,布莱恩的朋友鲍比的电子游戏比布莱恩少5个，但是是布莱恩的3倍。如果布莱恩有20个电子游戏，但在比较之前丢失了5个，鲍比有多少个电子游戏？,"If Brian previously had 20 video games but lost 5, that means he now has 20-5=<<20-5=15>>15 video games
+Brian has 15 video games, so if Bobby has 5 fewer than 3 times as many as Brian does we must first perform 15*3=45
+We then subtract 5 from the previous total for 45-5=40 games in total.",40,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7516,7516,根据其营养信息，一包薯片每份含有250卡路里。如果一个300克的包装有5份，那么如果你的每日卡路里目标是2000卡，并且你已经消耗了1800卡，你可以吃多少克？,"If the total calorie target is 2000 and I have consumed 1800 calories then I have 2000-1800 = <<2000-1800=200>>200 calories left to eat
+If each serving of chips has 250 calories and I only have 200 calories left to eat, then I can only eat 200/250 of a serving = 4/5 of a serving
+We also know that a 300g bag of chips has 5 servings, hence each serving has 300g/5 = <<300/5=60>>60 grams
+If I can only eat 4/5 of a serving, then I can eat only 60g * 4/5 = 240g/5 = 48 grams",48,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8154,8154,卡塔琳娜的饼干比马克斯少5块。马克斯的饼干比饼干怪兽多12块，而萨默的饼干比马克斯多23块。如果卡塔琳娜有68块饼干，他们总共有多少块饼干？,"Max’s has a total of 68+5 = <<68+5=73>>73 cookies.
+Cookie Monster’s total amount of cookies is 73-12 = <<73-12=61>>61.
+Summer’s total cookie amount is 73+23 = <<73+23=96>>96.
+Total amount of cookies 68+73+61+96 = <<68+73+61+96=298>>298.",298,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8032,8032,作为健康的坚持者，Octavia喝的咖啡量是每日推荐量的一半。相比之下，Octavia的丈夫Juan喝的咖啡量是她的10倍。Juan的医生要求他将咖啡摄入量减少到每日推荐的4杯。Juan每天需要减少多少杯咖啡摄入量？,"Since the daily recommendation is 4 cups of coffee, Octavia drinks 4/2 = <<4/2=2>>2 cups
+Juan drinks 10 times the amount of coffee Octavia drinks, which translates to 10 * 2 = <<10*2=20>>20 cups
+Subtracting the daily recommended amount from Juan’s current coffee intake gives 20 - 4 = <<20-4=16>>16 cups
+Juan must therefore reduce his daily coffee intake by 16 cups",16,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7924,7924,某一天，充满20个氦气球的总费用是900美元。两天后，每个气球的充气费用增加了20美元。如果Bentley在价格上涨后去充气170个气球，他需要支付多少钱？,"If the total cost of filling up 20 helium balloons was $900 before the price increase, the cost of filling one balloon was $900/20=$<<900/20=45>>45
+Two days later, the cost of filling each balloon was increased by $20 to $45+$20=$<<45+20=65>>65
+If Bentley had 170 balloons that he wanted to fill, after the price increase, Bentley paid 170*$65=$<<170*65=11050>>11050 to fill 170 balloons.",11050,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7641,7641,吉米的钱是埃塞尔的两倍还多2美元。如果埃塞尔有8美元，那么吉米有多少钱？,"The total amount of money jimmy has 2*$8 = $<<2*8=16>>16 more than Ethel.
+If Jimmy has $2 more than twice the money Ethel has, he has 2+16 = $<<2+16=18>>18",18,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7844,7844,一家鞋店在周末对一款流行的网球鞋进行促销。周五，商店卖出了14双网球鞋。第二天他们卖出了双倍数量的鞋子。在促销的最后一天，他们卖出了前一天一半的数量，但有六个人因为不合脚退回了他们的鞋子。到促销结束时，共卖出了多少双网球鞋？,"On Saturday 14*2=<<14*2=28>>28 shoes were sold
+On Sunday 28/2=<<28/2=14>>14 shoes were sold
+Before the returns were made 14+28+14=<<14+28+14=56>>56 pairs of shoes were sold
+After the returns were made 56-6=<<56-6=50>>50 pairs of shoe were sold",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8370,8370,约瑟夫的笔记本是玛莎的3倍。玛莎决定她需要更多的笔记本，然后又买了5本，总共有了7本笔记本。现在她比约瑟夫多了多少本笔记本？,"Since she bought 5 more to have 7, she originally had 7-5 = <<7-5=2>>2 notebooks
+Joseph had 3 times Martha's number of notebooks which is 3*2 = <<3*2=6>>6 notebooks
+Martha has 7 notebooks now which is 7-6 = <<7-6=1>>1 more than Joseph",1,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8063,8063,亚历克斯正准备参加她主办的一个活动，并希望确保为每个人准备了足够的座位。她通过电子邮件邀请了100人，每个被邀请的人说他们还会邀请他们的2个朋友。然后她打电话给她的10个朋友也邀请他们，其中8个人说他们会带上他们的配偶。亚历克斯需要准备多少个座位？,"Each of the people that were emailed are bringing 2 friends, which means that they will be in groups of 1 +2 = <<1+2=3>>3 people.
+Since 100 people were emailed, this creates a total of 3 * 100 = <<3*100=300>>300 people.
+Out of her friends, 8 people said that they will be bringing their spouse, so this is a total of 10 + 8 = <<10+8=18>>18 people.
+Including her own seat, Alex is going to need a total of 300 + 18 +1 = <<300+18+1=319>>319 seats.",319,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7758,7758,如果安妮9岁，她哥哥的年龄是她的两倍，那么她哥哥在三年后会多大岁数？,"Ann's brother is 9 * 2 = <<9*2=18>>18 years old now.
+This means, in 3 years, her brother will be 18 + 3 = <<18+3=21>>21 years old.",21,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8379,8379,蒂姆有一个盒子，里面有7个蓝色鞋盒和9个红色鞋盒。如果他用去了3个蓝色鞋盒和1/3的红色鞋盒去钓鱼，蒂姆的盒子里还剩下多少个红色和蓝色鞋盒？,"If Tim uses 3 blue shoeboxes, he remains with 7-3=<<7-3=4>>4 blue shoe boxes in the box.
+Tim also uses 1/3 of the red shoeboxes, a total of 1/3*9=<<1/3*9=3>>3 red shoe boxes.
+Tim remains with 9-3=<<9-3=6>>6 red shoeboxes.
+The total number of red and blue shoe boxes left in Tim's box is 6+4=<<6+4=10>>10",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8706,8706,沃尔特从商店买了60个苹果。他吃掉了2/5，然后又给了他妹妹剩下的25%。如果他随后以每个3美元的价格把剩下的苹果卖给了他的叔叔，他收到了多少钱？,"From the 60 apples that Walter bought, he ate 2/5*60=<<2/5*60=24>>24 apples
+The number of apples remaining was 60-24=<<60-24=36>>36
+Walter gave 25/100*36=<<25/100*36=9>>9 apples to his sister.
+He remained with 36-9=<<36-9=27>>27 apples.
+He then sold the apples for 27*$3=$<<27*3=81>>81 to his uncle.",81,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7965,7965,Sally以8美元买了一个小披萨，又买了一个家庭尺寸的披萨，其价格是小披萨的3倍。她总共花了多少钱？,"The cost of the family-size pizza is 3 x $8 = $<<3*8=24>>24.
+Therefore, Sally spends $8 + $24 = $<<8+24=32>>32 in all.",32,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7876,7876,Mel每天使用一台900瓦的空调8小时。这意味着空调每小时使用900瓦的能量。如果他每天减少使用空调5小时，那么在30天内他将节省多少千瓦时的电能？,"An air conditioner uses 900 x 8 = <<900*8=7200>>7200 watts for 8 hours a day.
+An air conditioner uses 900 x 5 = <<900*5=4500>>4500 watts for 5 hours a day.
+So, Mel saves 7200 - 4500 = <<7200-4500=2700>>2700 watts per day.
+That is 2700/1000 = <<2700/1000=2.7>>2.7 kilowatts per day since 1 kilowatt is equal to 1000 watts.
+Hence, in 30 days he will have 2.7 x 30 = <<2.7*30=81>>81 kilowatts of electric energy saved.",81,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8720,8720,布兰登有一个装有10个弹珠的袋子。他携带它时绊倒了一块小石头，掉落了一半的弹珠。他急忙寻找，但只找回了3个。当他回到家时，他进一步检查了弹珠。他捡起的其中一个不是弹珠，而是一个珠子，所以他把它扔掉了。布兰登最终剩下了多少个弹珠？,"Brendan dropped his marbles and was left with 10/2=<<10/2=5>>5 marbles.
+He searched and found some of his lost marbles, getting him back to 5+3=<<5+3=8>>8 marbles.
+He went home and removed a bead, leaving him with 8-1=<<8-1=7>>7 marbles.",7,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8514,8514,Molly为她妹妹的生日派对提供餐饮服务，邀请了16人。有10人想要鸡肉沙拉，每人6.50美元，另外6人想要意大利面沙拉，每人6美元。Molly为餐饮服务总共要支付多少钱？,"Multiply the number of people who want chicken salad by the cost per person, so the cost is 10 x $6.50 = $<<10*6.5=65>>65.
+Multiply the amount of people who want pasta salad by the cost per person, so the cost is 6 x $6.00 = $<<6*6=36>>36.
+The total cost of chicken salad and pasta salad is $65 + $36 = $<<65+36=101>>101.",101,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8224,8224,大猩猩冈瑟在蕨类植物的枝条下藏了48根香蕉。当冈瑟不注意时，黑猩猩阿诺德从堆里偷走了一半的香蕉。第二天，冈瑟又往他的堆里加了25根香蕉，但那天晚上，阿诺德又偷走了12根香蕉。第三天，冈瑟又往堆里加了6根香蕉，并开始数香蕉。冈瑟发现堆里有多少根香蕉？,"Half of 48 bananas is 48/2=<<48/2=24>>24 bananas.
+Arnold's first act of thievery removes 24 bananas, leaving 48-24=24 bananas.
+Starting with the remaining 24 bananas, adding 25 bananas to the pile brings the total to 24+25=<<24+25=49>>49 bananas.
+Arnold's second act of thievery resulted in 49-12=<<49-12=37>>37 bananas remaining.
+Gunther adds another 6 bananas, resulting in the final number of 37+6=<<37+6=43>>43 bananas.",43,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8261,8261,约翰正在为学校旅行筹款。他已经向学校申请了帮助，学校决定承担旅行费用的一半。如果他有50美元，而旅行费用是300美元，那么约翰还缺多少钱？,"John's school has decided to pay 300 / 2 = $<<300/2=150>>150 for his trip.
+In total John has covered 150 + 50 = $<<150+50=200>>200 for his trip
+Therefore, John needs 300 - 200 = $<<300-200=100>>100 more for the trip.",100,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7801,7801,手机以每3分钟充电1个百分点的速度充电。现在，手机已经充了60%的电。完全充满电需要多长时间（单位：小时）？,"100-60=<<100-60=40>>40 percentage points.
+Then 40*3=<<40*3=120>>120 minutes to fully charge.
+And 120/60=<<120/60=2>>2 hours.",2,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8363,8363,史密斯太太的花园里有100株植物。她的植物中有四分之一是室内植物。剩余的三分之二是室外植物，其余的是开花植物。开花植物占植物的百分比是多少？,"There are 100 x 1/4 = <<100*1/4=25>>25 indoor plants.
+So, 100 - 25 = <<100-25=75>>75 plants are not indoor plants.
+There are 75 x 2/3 = <<75*2/3=50>>50 outdoor plants.
+And 75 - 50 = <<75-50=25>>25 flowering plants.
+Thus, 25/100 x 100% = 25% of the plants are flowering plants.",25,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8462,8462,艾米丽每分钟可以剥6只虾，10分钟内可以炒30只虾。她剥和煮90只虾需要多长时间？,"First find how long it takes Emily to peel the shrimp: 90 shrimp / 6 shrimp/minute = <<90/6=15>>15 minutes
+Then find how many batches of shrimp she needs to cook: 90 shrimp / 30 shrimp/batch = <<90/30=3>>3 batches
+Then multiply the number of batches by the time per batch to find the total cook time: 3 batches * 10 minutes/batch = <<3*10=30>>30 minutes
+Then add the peeling time to find the total time Emily spends: 30 minutes + 15 minutes = <<30+15=45>>45 minutes",45,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8737,8737,加勒特正在为零食爆米花。随着锅中的玉米粒加热，玉米粒开始越爆越快。在烹饪的前30秒内，有20粒爆开，然后在接下来的30秒内，爆开的数量是之前的三倍。在接下来的30秒内，爆开的速率增加到最初的四倍，但在最后30秒内，爆开的速度减慢到前30秒的一半。加勒特将锅从热源上拿下后，最后30秒内爆开的玉米粒数量的四分之一也因残余热量而爆开。加勒特有多少爆米花可以吃？,"In the second 30 seconds of cooking, 3 * 20 = <<3*20=60>>60 kernels pop.
+In the third 30 seconds, 4 * 20 = <<4*20=80>>80 kernels pop.
+In the final 30 seconds, 80 / 2 = <<80/2=40>>40 kernels pop.
+After cooking, the residual heat makes 40 / 4 = <<40/4=10>>10 kernels pop.
+Thus, Garrett has 20 + 60 + 80 + 40 + 10 = <<20+60+80+40+10=210>>210 pieces of popcorn to eat.",210,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8558,8558,一只鳄鱼在4年内长了8英寸。按照这个速度，它在13年内会长多少英寸？,"Crocodile grows 8/4 = <<8/4=2>>2 inches a year.
+Crocodile grows 13*2 = <<13*2=26>>26 inches in 13 years.",26,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8459,8459,Katherine有5个吊篮需要填满。在每个篮子里她想加3朵牵牛花和2根甘薯藤。每朵牵牛花的成本是3.00美元，每根甘薯藤的成本是2.50美元。她填满所有5个吊篮需要花费多少钱？,"The petunia are $3.00 each and she wants 3 per basket so that's 3.00*3 = $<<3*3=9.00>>9.00
+The sweet potato vines are $2.50 each and she wants 2 per basket so that's 2.5*2 = $<<2.5*2=5.00>>5.00
+For 1 basket, the petunias will cost $9.00 and the sweet potato vines will cost $5.00 for a total of 9+5 = $<<9+5=14.00>>14.00
+Each basket will cost $14.00 to fill and she needs to fill 5 baskets for a total of 14*5 = $<<14*5=70.00>>70.00",70,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8541,8541,一个肉丸子三明治包含4个肉丸。西德尼点了比十个肉丸子三明治少3个的数量。然后马克吃掉了西德尼的4个肉丸子三明治。所以西德尼又另外点了三个三明治。剩下的三明治里有多少个肉丸？,"3 less than ten meatball sub sandwiches is 10-3=<<10-3=7>>7 sub sandwiches.
+After Mark ate 4 of Sidney's meatball sub sandwiches, 7-4=<<7-4=3>>3 remained.
+Finally, after Sidney ordered three more sub sandwiches, there were a total of 3+3=<<3+3=6>>6 sub sandwiches.
+If each sub sandwich has 4 meatballs, then the remaining sub sandwiches contain a total of 6*4=<<6*4=24>>24 meatballs.",24,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8736,8736,康纳住在海滩附近，喜欢每天去那里玩耍。在一个特定的星期，他在第一天发现海滩上有50人。第二天，海滩上的人数比第一天多了20人，到了第三天，人数增加到第二天的两倍。如果康纳在本周剩余的每天平均看到60人，计算康纳那周在海滩上看到的人数总和。,"There were 50 people at the beach on the first day. On the second day, the number of people at the beach increased to 50 people + 20 people = <<50+20=70>>70 people
+The third day, the total number of people at the beach was twice the number on the second day: thus, 2 * 70 people = <<70*2=140>>140 people
+For the remaining days of the week, Conor saw an average of 60 people per day, for a total of 60 people/day * 4 days = <<60*4=240>>240 people
+Conor saw a total of 240 people + 140 people + 70 people + 50 people = <<240+140+70+50=500>>500 people",500,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8702,8702,在十一月，一款玩具的价格是40美元。在十二月，价格上涨了80%。在一月，价格下降了50%。在一月打折后，这款玩具的价格是多少？,"In November, the toy's price was $<<40=40>>40.
+The 80% increment represents 40*0.8=$32
+In December, the toy's price was 40 + 32 = $<<40+32=72>>72.
+The 50% increment from January represents 72*0.5=<<72*0.5=36>>36
+In January, the toy's price is 72 - 36 = $<<72-36=36>>36.",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8103,8103,蒂芙尼正在测量有多少冲浪者能在不摔倒的情况下骑上大浪。她看到当一个超过30英尺的浪到来时，只有25%的冲浪者能保持直立。在这些冲浪者中，60%是女性。如果有100名冲浪者，有多少男性能在浪上保持直立？,"25 riders stayed upright because 100 x .25 = <<100*.25=25>>25
+Of these riders 10 were men because 25 x .4 = <<25*.4=10>>10",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7508,7508,迈克打了40分钟的乒乓球。在最初的20分钟里，他得了4分。在接下来的20分钟里，他得分增加了25%。他总共得了多少分？,"He scored 4*.25=<<4*.25=1>>1 point more in the second 20 minutes
+So he scored 4+1=<<4+1=5>>5 points in the second 20 minutes
+So in total, he scored 4+5=<<4+5=9>>9 points in the 40 minutes",9,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8598,8598,约翰买了3大袋M&M巧克力豆，每袋重10盎司。如果每盎司有30颗M&M巧克力豆，他如果每个小袋装10颗，他能做多少个小袋？,"He bought 3*10=<<3*10=30>>30 ounces of M&M
+That means he got 30*30=<<30*30=900>>900 M&Ms
+So he can make 900/10=<<900/10=90>>90 bags",90,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8689,8689,一辆公交车的容量是200人。当它离开成立市时，上面有20人。在第一站，有40人上了公交车。在第二站，有第一站上车人数的3/4上了公交车。如果在第三站公交车上的乘客人数翻倍，请计算填满公交车剩余空位所需的总人数。,"If the number of passengers increased by 3/4 times the number that entered the bus on the first station, 3/4 * 40 people = <<3/4*40=30>>30 people entered the bus on the second station.
+After the second station, the number of people on the bus was 20 people initially on the bus + 40 who entered at the first station + 30 who entered at the second station= <<20+40+30=90>>90 people.
+The number of people doubled at the third station, which is 90 people * 2 = <<90*2=180>>180 people.
+If the bus has a capacity of 200, the number of people required to fill the bus is 200 people - 180 people = <<200-180=20>>20 people",20,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7796,7796,Shannon通过冲泡热咖啡并加入冰块来制作冰咖啡。每个冰块可以使咖啡降低13度，但会使咖啡减弱12毫升。任何添加的液体也会减弱咖啡。当Shannon的冰咖啡降温65度并且她添加了15毫升奶油时，咖啡减弱了多少毫升？,"Shannon’s iced coffee has 65 / 13 = <<65/13=5>>5 ice cubes in it.
+The ice makes the coffee 5 * 12 = <<5*12=60>>60 milliliters weaker.
+After adding cream, Shannon’s iced coffee is 60 + 15 = <<60+15=75>>75 milliliters weaker.",75,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7776,7776,Elise已经卖了她爸爸收藏的250本书三年了。每本书的售价是20美元，她在第一年卖出的书是今年卖出的两倍。目前还有50本书未卖出，她今年的销售数量是45本。她在第二年总共赚了多少钱？,"If her sales in the current year are 45, she sold 45*2 = <<45*2=90>>90 books in the first year.
+The total number of books sold in the first and current year is 90+45 = <<90+45=135>>135.
+The total number of books sold in the second year is 250 of the original number of books - 135 sold books - 50 unsold books = <<250-135-50=65>>65 books.
+If each book sells at 20$, then she earned 20*65 = $<<20*65=1300>>1300 in the second year",1300,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7787,7787,一个橄榄球队有105名成员。进攻方的球员是防守方的两倍。特勤队的球员是防守方的一半。防守方有多少名球员？,"Let x represent the number of players on the defense
+Offense:2x
+Special Teams:(1/2)x
+Total:x+2x+(1/2)x=105
+(7/2)x=105
+x=105(2/7)=30 players",30,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7960,7960,本叔叔有四匹马。每匹马每餐可以消耗五磅燕麦。他一天喂马两次。如果一袋燕麦有50磅，那么他需要多少袋燕麦才能喂他的马五天？,"The four horses can consume 4 x 5 pounds = <<4*5=20>>20 pounds of oats per meal.
+Thus, they can consume 2 x 20 pounds = <<2*20=40>>40 pounds of oats a day.
+So, uncle Ben needs 5 x 40 pounds = <<5*40=200>>200 pounds of oats to fed his horses for five days.
+Therefore, uncle Ben needs 200/50 = <<200/50=4>>4 bags of oats.",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7683,7683,萨拉想给自己买一件新夹克和两双鞋。她想要的夹克价格是30美元，每双鞋的价格是20美元。萨拉四次照看邻居的孩子，每次照看他们赚5美元。她的父母每次给她割草时支付4美元。如果萨拉在开始照顾孩子之前已经存了10美元，那么在她能买得起夹克和鞋子之前，她必须割多少次草？,"Both pairs of shoes will cost a total of 2 * $20 = $<<2*20=40>>40.
+Sara will need to save a total of $30 + $40 = $<<30+40=70>>70 to buy everything that she wants.
+Sara has earned 4 * $5 = $<<4*5=20>>20 from babysitting.
+Between her savings and the babysitting, Sara has already saved $10 + $20 = $<<10+20=30>>30.
+Sara needs to earn an additional $70 - $30 = $<<70-30=40>>40 from mowing the lawn to afford her clothes.
+Sara must mow the lawn $40 / $4 = <<40/4=10>>10 times to afford to buy the jacket and shoes.",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7473,7473,珍妮特的鸭子每天下16个蛋。她每天早上吃三个作为早餐，还用四个给朋友们烤松饼。她每天将剩余的鸭蛋以每个2美元的价格在农贸市场上出售。她每天在农贸市场上赚多少美元？,"Janet sells 16 - 3 - 4 = <<16-3-4=9>>9 duck eggs a day.
+She makes 9 * 2 = $<<9*2=18>>18 every day at the farmer’s market.",18,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7753,7753,彼得购买了20个冰棍，每个0.25美元。他还购买了4个冰淇淋棒，每个0.50美元。他总共支付了多少美元？,"The popsicles cost 0.25*20=<<0.25*20=5>>5 dollars.
+The ice cream bars cost 0.5*4=<<0.5*4=2>>2 dollars.
+He paid 5+2=<<5+2=7>>7 dollars.",7,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8310,8310,Erika正在为一台新笔记本电脑存钱。她想要的笔记本电脑售价600美元。销售助理告诉她，如果她以旧换新，新电脑的价格可以减少200美元。她认为这是一个好交易，于是同意了。她钱包里已经有一些积蓄，这周她的兼职工作还赚了150美元。她妈妈同意给她80美元帮助她。如果Erika现在只需要额外50美元就能买到笔记本电脑，那么她钱包里有多少钱？,"Selling the old laptop reduced the cost of the new laptop to $600 – $200 = $<<600-200=400>>400 dollars.
+We know she doesn't have all the money yet, so she actually has $400 – $50 = $<<400-50=350>>350 dollars.
+Some of this money came from her mom, so the money she had herself was $350 – $80 = $<<350-80=270>>270.
+Subtracting her part-time wages shows that she had $270 – $150 = $<<270-150=120>>120 in her purse.",120,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8184,8184,冰淇淋店提供一个交易，买两勺冰淇淋，免费得到一勺。每勺的成本是1.50美元。如果艾琳有6.00美元，她应该买多少勺冰淇淋？,"Each scoop cost $1.50. If she buys 2, she gets one free. So it will cost her 2 * 1.50 = $<<2*1.50=3.00>>3.00 for thee scoops total.
+If you break it down, 3 scoops of ice cream cost $3.00 so 3/3 = $<<3/3=1.00>>1.00 per scoop
+Erin has $6.00 and each scoop ends up costing $1.00 each then 6/1 = <<6/1=6>>6 scoops total",6,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7605,7605,Pam和Fred去了一个嘉年华。Pam坐了2次过山车，而Fred坐了4次。之后，他们每人决定再坐2次雪橇。如果每次游乐设施需要6张票，那么他们那天一共用了多少张票？,"The total times that they ride the roller coaster is 2+4=<<2+4=6>>6 times.
+The total times that they ride the luge is 2+2=<<2+2=4>>4 times.
+The total times they ride that day is 6+4=<<6+4=10>>10 times.
+So, Pam and Fred used 10x6=<<10*6=60>>60 tickets that day.",60,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8280,8280,Milo正在用玻璃片制作马赛克。每平方英寸的马赛克需要12片玻璃片。一袋玻璃片里有72片。Milo希望他的马赛克高三英寸。如果他有两袋玻璃片，他能制作多长的马赛克（单位：英寸）？,"Milo has two bags of glass chips, so he has 72 * 2 = <<72*2=144>>144 chips.
+With those, he can make 144 / 12 = <<144/12=12>>12 square inches of mosaic.
+Thus, Milo can make his 3 inch tall mosaic 12 / 3 = <<12/3=4>>4 inches long.",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7528,7528,Jean有30个棒棒糖。Jean吃了2个棒棒糖。用剩下的棒棒糖，Jean想每袋装2个棒棒糖。Jean可以装满多少袋？,"Jean has 30 - 2 = <<30-2=28>>28 lollipops
+Jean can fill up 28 / 2 = <<28/2=14>>14 bags with lollipops",14,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7978,7978,Frederick正在制作冰棍来出售，并且为了节省资金，他正在自制冰棍棒。他可以从一块2 x 4的木头中获得200根棍子，从一块2 x 8的木头中获得400根棍子。他有24美元用来购买制作棍子的木材。一块2 x 4的木材售价为4美元，一块2 x 8的木材售价为6美元。如果他购买最便宜的木材，他能制作的冰棍棒最多是多少根？,"He can buy six 2 x 4's because 24 / 4 = <<24/4=6>>6
+He can make 1200 sticks with this wood because 6 x 200 = <<6*200=1200>>1200
+He can buy four 2 x 8's because 24 / 6 = <<24/6=4>>4
+He can make 1600 sticks from this because 4 x 400 = <<4*400=1600>>1600
+He can make 1600 sticks if he buys the cheapest lumber because 1600 > 1200",1600,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7646,7646,杰西卡正在试图计算出每个月需要支付多少债务。她的学生贷款最低还款额为每月300美元，信用卡的最低还款额为每月200美元，按揭贷款的最低还款额为每月500美元。如果杰西卡想支付比最低还款额多50%，那么她一年要支付多少钱？,"First find the total minimum payment each month: $300/month + $200/month + $500/month = $<<300+200+500=1000>>1000/month
+Then multiply that number by 50% to find how much extra Jessica pays each month: $1000/month * .5 = $<<1000*.5=500>>500/month
+Add that number to the total minimum payment to find how much Jessica pays per month: $1000/month + $500/month = $<<1000+500=1500>>1500/month
+Now multiply that number by the number of months in a year to find Jessica's annual payment: $1500/month * 12 months/year = $<<1500*12=18000>>18,000/year",18000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8657,8657,为了在冬天取暖，阿里订购了850公斤的煤炭。煤炭以每袋50公斤的形式交付，每袋的成本是18美元。他的订单总共花费多少钱？,"The number of bags Ali ordered is 850 kg/ 50 kg/bag = <<850/50=17>>17 bags
+The total order cost is 17 bags x $18/bag = $<<17*18=306>>306",306,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8094,8094,约翰伤到了他的背部，需要去做物理治疗。他进行了6周的物理治疗。每周他去两次，每次2小时。如果每小时的费用是125美元，那么物理治疗总共花费了多少钱？,"Each week he did 2*2=<<2*2=4>>4 hours of physical therapy
+So it cost 4*125=$<<4*125=500>>500 per week
+This means he spent 500*6=$<<500*6=3000>>3000",3000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8170,8170,琼斯曾祖母有三个孩子。她的每个孩子都有自己的三个孩子，这些孩子是琼斯曾祖母的孙子孙女。这些孙子孙女每个人又有自己的三个宝宝，这些宝宝是琼斯曾祖母的曾孙。如果所有家庭成员都出席家庭团聚，琼斯曾祖母有多少个曾孙宝宝可以亲吻？,"Three children each have three children, for a total of 3*3=<<3*3=9>>9 grandchildren.
+9 grandchildren each have 3 babies, for a total of 9*3=<<9*3=27>>27 great grand-babies",27,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7738,7738,克鲁兹夫人正在寻找一所不超过40万美元预算的房子。她看中了一处售价为35万美元的房产。除此之外，买家还必须支付销售价格5%的中介费，以及销售价格12%的过户费。房子的总价比克鲁兹夫人的预算多出多少钱？,"The brokerage fee is $350 000 x 5/100 = $<<350000*5/100=17500>>17500.
+The transfer fee is $350 000 x 12/100 = $<<350000*12/100=42000>>42000.
+The total price of the house is $350 000 + $17500 + $42000 = $409 500.
+So, it is $409 500 - $400 000 = $<<409500-400000=9500>>9500 more than Mrs. Cruz's budget.",9500,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8416,8416,James买了10张新CD。每张CD的价格是15美元。他以6折的价格买到它们。他决定他不喜欢其中的5张，于是以40美元的价格卖掉了它们。他总共花费了多少钱？,"He got a 15*.4=$<<15*.4=6>>6 discount on each CD
+That means each CD cost 15-6=$<<15-6=9>>9
+So he paid 10*9=$<<10*9=90>>90
+That means he was out 90-40=$<<90-40=50>>50",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7824,7824,April为当地一所学校的新花园捐赠植物盆。他们要求30个植物盆用于种植雏菊，玫瑰的植物盆是雏菊的两倍。在April知道她需要多少个植物盆之前，她已经从园艺中心买了100个植物盆。April还剩下多少个植物盆？,"For the roses, the school wants 30 * 2 = <<30*2=60>>60 plant pots.
+This means she is giving the school 60 plant pots for roses + 30 plant pots for daisies = <<60+30=90>>90 plant pots.
+So in total, Alice has 100 – 90 = <<100-90=10>>10 plant pots left over.",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7730,7730,每一段实心的10英尺红木树木重400磅。白蚁吃掉了这棵红木30%的木头。如果这棵红木高200英尺，它的重量是多少？,"First find how many 10-foot sections are in the redwood: 200 feet / 10 feet/section = <<200/10=20>>20 sections
+Then multiply the number of sections by the weight of each section to find the total weight of the redwood: 20 sections * 400 pounds/section = <<20*400=8000>>8000 pounds
+Then find the amount of the wood the termites ate: 8000 pounds * 30% = <<8000*30*.01=2400>>2400 pounds
+Then subtract that amount from the total weight of the wood: 8000 pounds - 2400 pounds = <<8000-2400=5600>>5600 pounds",5600,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7880,7880,"Elliott试图每天走10,000步。他在上学和放学的路上完成了一半的步数，并且和朋友短途散步又走了1,000步。他还围绕街区慢跑了一小圈，意识到慢跑完后他只剩下2,000步要走。Elliott在慢跑期间走了多少步？","Elliott took half of his steps on his school journey, which was 10,000 steps / 2 = <<10000/2=5000>>5,000 steps.
+Adding this to his short walk means he has taken 5,000 + 1,000 = <<6000=6000>>6,000 steps.
+He only has 2,000 steps left, which means that during the day, he has taken 10,000 goal steps – 2,000 remaining steps = <<10000-2000=8000>>8,000 steps.
+The difference between these is therefore the steps he took during his jog, which was 8,000 total steps – 6,000 steps on his school walks and short walks = <<8000-6000=2000>>2,000 steps.",2000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7793,7793,聚会开始时，有25名男士和15名女士。一个小时后，总人数的1/4离开了。如果有22名男士留在聚会上，那么还剩下多少名女士？,"There were a total of 25 men + 15 women = <<25+15=40>>40 people who attended the party.
+After an hour, 40 people / 4 = <<40/4=10>>10 people left the party.
+This means 40 people - 10 people = <<40-10=30>>30 people stayed.
+Out of the 30 who stayed, 30 people - 22 men = <<30-22=8>>8 were women.",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8248,8248,亨利需要组装一些玩具，具体来说是57辆汽车和73辆摩托车。亨利知道要组装所有的玩具，他每辆汽车需要4个轮子，每辆摩托车需要2个轮子。如果他有一个装有650个轮子的盒子，那么最后会剩下多少个轮子？,"The total number of wheels needed for all the cars is 57 cars x 4 wheels/car = <<57*4=228>>228 wheels
+The total number of wheels needed for all the motorcycles is 73 motorcycles x 2 wheels/motorcycle = <<73*2=146>>146 wheels
+Combining the number of wheels needed for the cars and motorcycles gives a total of 228 wheels + 146 wheels = <<228+146=374>>374 wheels
+The number of wheels left in the bag will be 650 wheels – 374 wheels = <<650-374=276>>276 wheels",276,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8353,8353,萨拉有一根20米长的绳子。她的朋友想以每米2美元的价格买这根绳子。萨拉计划用这笔利润去买一根新绳子，商店里的价格是每米1.5美元。她买了新绳子后还剩下多少钱？,"Her friend pays her $40 for the rope because 20 x 2 = <<20*2=40>>40
+She can buy the rope at the store for $30 because 20 x 1.5 = <<20*1.5=30>>30
+She has $10 left over because 40 - 30 = <<40-30=10>>10",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8583,8583,尽管Soledad在一个没有窗户的办公室工作，但她喜欢户外活动。她将在整个六月份休假，迫不及待想在那个月内徒步9300英里。她考虑一天走两次，每次覆盖125英里。Soledad每天还需要多走多少英里才能按时完成她的旅程？,"June has 30 days, so Soledad must hike 9,300 miles / 30 days = <<9300/30=310>>310 miles/day
+Initially, she wanted to hike 2 times/day * 125 miles/time = <<2*125=250>>250 miles/day
+To complete her journey, she must increase her hike by 310 miles/day - 250 miles/day = 60 miles/day",60,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7497,7497,凯尔以19.50美元买了去年最畅销的书。这是从原价打了25%的折扣。这本书的原价是多少？,"Let X be the original price of the book. The discounted price is X - X*25% = $19.50.
+Combining like terms, we get .75X = $19.50
+Dividing both sides by .75, we get X = $26.",26,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8475,8475,Lisa和Peter挨家挨户卖巧克力棒。Lisa卖了三箱半巧克力棒，Peter卖了四箱半。他们一共卖了64根巧克力棒。一箱里有多少根巧克力棒？,"Let B stand for the number of chocolate bars in a box.
+Lisa sold 3 1/2 * B bars.
+Peter sold 4 1/2 * B bars.
+Together, they sold 3 1/2 * B + 4 1/2 * B = 8B = 64 bars.
+Therefore, there are B = 64 / 8 = <<64/8=8>>8 chocolate bars in a box.",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7918,7918,迈克尔正在赛马，他注意到每跑一英里，他的马就要吃半捆干草。一捆干草的成本是3美元。如果他的马以每小时32英里的速度跑了30分钟，而迈克尔有六张5美元的钞票，那么他买完干草后还剩多少零钱？,"The horse runs 16 miles because 32 x (30/60) = <<32*(30/60)=16>>16
+The horse needs to eat 8 bails of hay because 16 x .5 = <<16*.5=8>>8
+The hay will cost $24 because 8 x $3 = <<8*3=24>>24
+Michael has $30 because 6 x $5 = <<6*5=30>>30
+Michael has $6 in change because $30 - $24 = $<<30-24=6>>6",6,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8187,8187,詹姆斯决定去摘一些蓝莓。摘蓝莓的费用是20美元，然后每磅另加1.5美元。他摘了30磅的蓝莓。与在商店以每磅2.5美元的价格购买相比，他节省了多少钱？,"He paid 30*1.5=$<<30*1.5=45>>45 for the blueberries he picked
+So after the entrance fee it was 45+20=$<<45+20=65>>65
+To buy them at the grocery store it would cost 30*2.5=$<<30*2.5=75>>75
+So he saved 75-65=$<<75-65=10>>10",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8761,8761,Charisma每天一醒来就冥想15分钟，睡前再冥想15分钟。她每周有5天会练习1小时瑜伽。在4周内，她总共花了多少时间在冥想/瑜伽练习上？,"She meditates for 15 minutes in the morning and 15 minutes at night for a total of 15+15 = <<15+15=30>>30 minutes
+She meditates 30 minutes daily so in 7 days/1 week she meditates 30*7 = <<30*7=210>>210 minutes
+She meditates 210 minutes in 1 week so in 4 weeks she meditates 210*4 = <<210*4=840>>840 minutes
+60 minutes are in an hour so she meditates for 840/60 = <<840/60=14>>14 hours
+She practices yoga for 1 hour 5 days a week so that's 1*5 = <<1*5=5>>5 hours
+Over 4 weeks she practices yoga for 4*5 = <<4*5=20>>20 hours
+She spends 14 hours meditating and 20 hours practicing yoga for a total of 14+20 = <<14+20=34>>34 hours",34,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7636,7636,在一个房间里，有各种各样的玩具：5辆红色的小汽车，3个动作人偶，还有一个娃娃。一个娃娃的价值相当于3个动作人偶和一辆红色小汽车的价值，一辆红色小汽车的价格是4美元。如果一个动作人偶的价格是5美元，那么所有玩具的总价值是多少？,"Three actions figures are worth 3 * 5 = $<<3*5=15>>15, as much as the doll.
+The red cars are worth 5 * 4 = $<<5*4=20>>20.
+So all toys are worth 20 + 15 + 15 = $<<20+15+15=50>>50.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8602,8602,阿诺德、玛德琳、卡姆登和莎拉一共涂了56个复活节彩蛋。阿诺德和玛德琳涂的彩蛋数量相同。卡姆登和莎拉总共涂了30个彩蛋，但卡姆登比莎拉多涂了12个。卡姆登比阿诺德多涂了多少个彩蛋？,"Arnold and Madeline painted 56 - 30 = <<56-30=26>>26 easter eggs.
+Arnold and Madeline each painted 26/2 = <<26/2=13>>13 easter eggs.
+Sarah painted (30 - 12)/2 = 18/2 = <<(30-12)/2=9>>9 easter eggs.
+Camden painted 9 + 12 = <<9+12=21>>21 easter eggs.
+Camden painted 21 - 13 = <<21-13=8>>8 eggs more than Arnold.",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7826,7826,约翰决定在度假时做几项活动。他花了6小时划船，游泳时间是划船的一半。他还观看了3场不同的演出，每场2小时。这占他所花时间的30%。他花了40%的时间观光。他花了多少时间观光？,"He spent 6/2=<<6/2=3>>3 hours swimming
+He spent 3*2=<<3*2=6>>6 hours watching shows
+So he spent 6+3+6=<<6+3+6=15>>15 hours on these activities
+That means he spent 15/.3=<<15/.3=50>>50 hours on activities
+So he spent 50*.4=<<50*.4=20>>20 hours sightseeing",20,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8137,8137,约翰决定参加一个烹饪课程。这个课程每周上4次，每次2小时，持续6周。如果他每上1.5小时的课就学会一个新食谱，他总共学会了多少个食谱？,"He is in class for 4*2=<<4*2=8>>8 hours per week
+So he takes classes for 8*6=<<8*6=48>>48 hours
+That means he learned 48/1.5=<<48/1.5=32>>32 recipes",32,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7571,7571,高速公路上排起了长队的汽车。有些汽车在交通堵塞的前15分钟内通过，然后在堵塞的剩余15分钟内又有20辆汽车通过。有5辆车从队伍中离开，以免不得不经历交通堵塞。如果最初高速公路上有30辆汽车，那么在前15分钟内有多少辆汽车通过了交通堵塞？,"The cars that exited do not need to be included so there were 30 original cars – 5 cars that exited = <<30-5=25>>25 cars that drove through the traffic jam.
+Most of the cars exited in the final 15 minutes so in the first 15 minutes, there must have been 25 total cars – 20 cars that drove through in the final 15 minutes = 5 cars that drove through the traffic jam.",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8709,8709,Madeline吃了6颗葡萄。她的哥哥想要做葡萄汁，用了Madeline用的5倍的葡萄才做了一整杯。他们的母亲随后用剩下的葡萄做了4个派。如果派的食谱每个需要12颗葡萄，那么一开始有多少颗葡萄？,"Madeline's brother used 6 x 5 = <<6*5=30>>30 grapes
+Their mother used 12 x 4 = <<12*4=48>>48 grapes
+There were 30 + 48 + 6 = <<30+48+6=84>>84 grapes at the beginning",84,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8424,8424,这本书印在纸上，叠起来每英寸有100页。每张纸的两面都印有内容，每面印有一书页。如果这本书厚1.5英寸，那么书里总共有多少页？,"There are 1.5*100=<<1.5*100=150>>150 pieces of paper.
+Then there are 150*2=<<150*2=300>>300 pages.",300,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7988,7988,塔拉买了8包，每包5个帆布袋，每个4美元。她给它们上了色，并在手工艺品展上每个卖8美元。她在她的袋子上赚了多少利润？,"The total number of bags is 8*5 = <<8*5=40>>40
+The cost of the 40 bags is 40*4 = <<40*4=160>>160
+Tara sold the 40 bags at 8 each earning her 40*8 = <<40*8=320>>320
+Her profit was 320-160 = <<320-160=160>>160",160,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8572,8572,Five Flags最大的水滑梯长300英尺，人们以每分钟60英尺的速度滑下。第二大的水滑梯长240英尺，但更陡峭，所以人们以每分钟80英尺的速度滑下。与第二大的水滑梯相比，滑下最大的水滑梯需要多长时间？,"First find the ride length of the biggest slide: 300 feet / 60 feet/minute = <<300/60=5>>5 minutes
+Then find the ride length of the second biggest slide: 240 feet / 80 feet/minute = <<240/80=3>>3 minutes
+Then subtract the ride length of the second longest slide from the longest slide to find the difference: 5 minutes - 3 minutes = <<5-3=2>>2 minutes",2,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7843,7843,市场上一卷手绘壁纸的成本是400美元。自己动手做可以在考虑材料成本后节省20%。如果伊桑自己制作手绘壁纸，总成本是多少？,"A DIY will saves 20% after considering the materials cost, meaning you will save 20/100*$400=$<<20/100*400=80>>80 if you make your own hand-painted wallpaper.
+The total cost of a hand-painted wallpaper made at home is $400-$80 = $<<400-80=320>>320",320,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8517,8517,开学的第一天，Ava看到她的朋友Cole和Xavier在暑假期间都长高了很多。Xavier原来有4英尺高，长了3英寸。Cole原来有50英寸高，在暑假期间又长了2英寸。现在Cole和Xavier的身高差是多少？,"First, we need to be sure we are comparing the same units, so let’s convert feet into inches. There are 12 inches in 1 foot. So Xavier was 12 x 4 = <<12*4=48>>48 inches tall.
+Xavier grew to be 48 + 3 = <<48+3=51>>51 inches.
+Cole grew to be 50 + 2 = <<50+2=52>>52 inches.
+The difference between Cole and Xavier’s height is now 52 – 51 = <<52-51=1>>1 inch.",1,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7728,7728,十个牛栏每个有20头牛。Sylas先生买了40头牛，并将它们平均分配，将新牛平均放入这二十个牛栏中的每一个。8个牛栏里共有多少头牛？,"When Mr. Sylas puts an equal number of the cows he bought into the stalls, each stall gets 40/10 = <<40/10=4>>4 new cows.
+Each of the stalls gets four cows, meaning a total of 8*4 = <<8*4=32>>32 cows are placed into eight of the stalls.
+Since each stall had 20 cows before Mr. Sylas added four into each of the stalls, the total number of cows in eight of the stalls was 8*20= <<8*20=160>>160 cows.
+There are 160+32 = <<160+32=192>>192 cows in eight stalls after Mr. Sylas adds four into each of the stalls.",192,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7941,7941,消防员弗兰克有200双鞋。如果他在周一得到5双鞋，在周三得到15双新鞋，在周五得到30双鞋，那么如果他在周六处理掉180双鞋，周日他将有多少双鞋？,"If Fireman Frank gets 5 pairs of shoes on Monday and 15 new pairs on Wednesday, he would have 5+15 = <<5+15=20>>20 new pairs of shoes.
+When he gets 30 pairs on Friday, the total number of new pairs of shoes he has is 20+30 = <<30+20=50>>50 pairs of shoes.
+Since a pair have 2 shoes, 50 pairs would be 2*50 = <<50*2=100>>100 shoes.
+The total number of shoes that Fireman Frank has by Saturday is 200+100 = <<200+100=300>>300
+On Sunday, after he gets rid of 180 shoes on Saturday, he remains with 300-180 = <<300-180=120>>120",120,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8758,8758,Mamou的国家最近发生的洪水使许多家庭失去了食物和住所。为了帮助他们，Mamou自愿分发1360份餐食给受影响的家庭。她在周五分发了64份餐食，在周六分发了30份，在周日分发了48份。她还剩多少份餐食需要分发？,"On Friday, Saturday and Sunday, Mamou distributed a total of 64 meals + 30 meals + 48 meals = <<64+30+48=142>>142 meals
+The remaining meals are 1,360 meals - 142 meals = <<1360-142=1218>>1,218 meals",1218,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7851,7851,林赛在洗衣服，她认为自己漏洗了一些袜子。有50只袜子需要洗。如果她洗了10双袜子和15只散袜子，那么林赛漏洗了多少只袜子？,"Splitting the pairs shows there were 10 pairs of socks * 2 socks/pair = <<10*2=20>>20 socks paired together.
+This means she has washed a total of 20 paired socks + 15 loose socks = <<20+15=35>>35 socks.
+She has therefore missed 50 socks – 35 socks = <<50-35=15>>15 socks.",15,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7722,7722,周一，Sue吃的饼干是她妹妹的4倍。周二，她吃的饼干是她妹妹的两倍。她妹妹周一吃了5块饼干，第二天吃了13块。如果1块饼干含有200卡路里，那么Sue比她妹妹多消耗了多少卡路里？,"Sue’s Monday cookie intake is 4*5 = <<4*5=20>>20.
+Sue’s Tuesday cookie intake is 2*13 = <<2*13=26>>26.
+Total cookies Sue consumed is 20+26 = <<20+26=46>>46.
+Sue’s sister ate a total of 5+13 = <<5+13=18>>18 cookies.
+Sue ate 46-18=<<46-18=28>>28 more cookies.
+Sue consumed 28*200=<<28*200=5600>>5,600 more calories.",5600,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8616,8616,蒂姆种了5棵树。每年他从每棵树上收集6个柠檬。他在十年内收集了多少个柠檬？,"He gets 5*6=<<5*6=30>>30 lemons per year
+So he gets 30*10=<<30*10=300>>300 lemons in a decade",300,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8639,8639,通常情况下，一棵5岁的鳄梨树能结出50个果子，6岁的树能结出初始数量的3倍，7岁的树能结出初始数量的7倍，而8岁的树比10岁的树少结200个果子。在第九年，鳄梨树不会结出任何果子，然后10岁的树能结出初始数量的20倍的果子。一棵鳄梨树在其10年的生命周期内总共能结出多少个果子？,"At 5 years it produces 50 fruits
+At 6 years it produces 50 * 3 = <<50*3=150>>150 fruits.
+At 7 years, it produces 50 * 7 = <<50*7=350>>350 fruits
+At 10 years, it produces 50 * 20 = <<50*20=1000>>1000 fruits
+At 8 years, it produces 200 fewer fruits than at 10 years, so it produces 1000 - 200 = 800 fruits
+During 10 years, an avocado tree can produce a total of 50 + 150 + 350 + 800 + 1000 = <<50+150+350+800+1000=2350>>2350 fruits",2350,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8116,8116,一个新闻网站每天平均发布20篇政治和天气新闻文章。它的姐妹公司每天平均发布10篇商业新闻文章。如果二月份有28天，计算这两个网站一起发布的文章总数。,"In February, with 28 days, the political and weather publishing news website produced a total of 28*20=<<28*20=560>>560 articles.
+The sister company publishing business news had 10*28=<<10*28=280>>280 articles in February.
+In total, the two companies published 280+560=<<280+560=840>>840 articles.",840,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7565,7565,艾米丽有四个孩子，名字叫艾米、杰克逊、科里和詹姆斯。艾米比杰克逊大5岁，比科里小2岁。如果詹姆斯10岁，比科里小1岁，那么杰克逊多大了？,"James is 10 and 1 year younger than Corey, so Corey is 10 + 1 = <<10+1=11>>11 years old
+Amy is 2 years younger than Corey so is 11 - 2 = 9 years old
+Amy is also 5 years older than Jackson, so Jackson is 9 - 5 = <<9-5=4>>4 years old",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7910,7910,Sitti和Juris分别买了34个和22个橘子。如果他们决定和其他6个朋友平均分配，每个人将得到多少个橘子？,"There are a total of 34 + 22 = <<34+22=56>>56 oranges.
+Sitti, Juris, and 6 other friends will divide them equally which means there are 2 + 6 = <<2+6=8>>8 of them sharing.
+So, each one will get 56 oranges / 8 people = <<56/8=7>>7 oranges/person",7,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7515,7515,琼斯奶奶为消防员的午餐会烤了5个苹果派。她把每个派切成8块，并把这五个派放在自助餐桌上供客人自助取用。到了晚上结束时，客人们已经取走并吃掉了他们的派块，还剩下14块派。客人们共取走了多少块派？,"To start the evening, there were 5 pies, each with 8 pieces, which is 5*8=<<5*8=40>>40 pieces of pie.
+If only 14 remained, then 40-14=<<40-14=26>>26 pieces of pie had been taken by guests.",26,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8231,8231,一个包包打5%的折扣。如果标价是140美元，折扣后你需要支付多少钱？,"The discount amounts to $140 x 5/100 = $<<140*5/100=7>>7.
+Hence, you will pay $140 - $7 = $<<140-7=133>>133 for the discounted bag.",133,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8247,8247,杰克决定去参观一个离家150英里的博物馆。他去那里和回来的速度都是每小时75英里。他在博物馆里待了6个小时。他离家多久了？,"He drove a total of 150+150=<<150+150=300>>300 miles
+So he drove for 300/75=<<300/75=4>>4 hours
+That means he was gone from home for 4+6=<<4+6=10>>10 hours",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7703,7703,"马克为他的公司购买了12辆车的车队。每辆车的售价为20,000美元。他对这些车支付了10%的税，然后每辆车又支付了1000美元的注册费。他总共支付了多少钱？","The cars cost 20000*12=$<<20000*12=240000>>240,000
+So the tax came out to 240,000*.1=$<<240000*.1=24000>>24,000
+So the cars cost 240,000+24,000=$<<240000+24000=264000>>264,000
+Registration cost another 12*1000=<<12*1000=12000>>12,000
+So his total cost is 264,000+12,000=$<<264000+12000=276000>>276,000",276000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8003,8003,乔什追踪了他8周的锻炼日程，发现除了某些情况外，他每周都锻炼了4小时。有一次，他连续两周每周锻炼了5小时。另一次，他在一周内锻炼了6小时。他在这8周内总共花了多少小时进行锻炼？,"For 2 weeks, he spent 5 hours each for a total of 5*2 = <<5*2=10>>10 hours
+In another week, he spent 6 hours; which gives a total of 10+6 = <<10+6=16>>16 hours
+2+1 = <<2+1=3>>3 weeks have been accounted for
+He tracked 8 weeks so there are 8-3 = <<8-3=5>>5 weeks left
+He spent 4 hours each week for 5 weeks for a total of 4*5 = <<4*5=20>>20 hours
+The total across the 8 weeks is: 16+20 = <<16+20=36>>36 hours",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7790,7790,约翰填满了一个6英尺乘4英尺、深5英尺的游泳池。每立方英尺的填充成本是0.1美元。填满需要多少钱？,"The pool has a base of 6*4=<<6*4=24>>24 square feet
+So its volume was 24*5=<<24*5=120>>120 cubic feet
+So it cost 120*.1=$<<120*.1=12>>12 to fill the pool",12,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8282,8282,Dale为了给学校的俱乐部筹款而卖奶油糖果。他还没有糖果，只是在接订单。他最初订购了100个想要销售的糖果，但最终卖出了150个奶油糖果。然后他又订购了100个。Dale还需要卖多少个糖果才能把他的糖果全部卖出去？,"Dale starts off selling 100 butterscotch candies that he ordered, but ends up selling 150, 100 - 150 = <<100-150=-50>>-50 candies.
+So Dale orders 100 more candies to make up for the deficit and to sell even more, -50 candies + 100 candies = <<100-50=50>>50 candies Dale has left and still needs to sell.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8432,8432,教练带了一个装满篮球的袋子来练习，并在练习开始前把它们全部倒在体育馆的地板上。练习结束后，他让乔丹、杰森和杰弗里把球捡起来并搬到袋子里。三个男孩一次性捡起并搬走了所有的球。乔丹搬的球是杰森的两倍，杰森搬的球是杰弗里的两倍。如果杰森捡起并搬运了2个球，教练带来练习的球总数是多少？,"Since Jordan carried twice as many balls as Jason, Jordan carried 2*2=<<2*2=4>>4 balls.
+Since Jason carried twice as many balls as Jeffrey, Jeffrey carried 2/2=<<2/2=1>>1 ball.
+In total, the three boys carried 4+2+1=<<4+2+1=7>>7 balls, which were all the balls the coach brought to practice.",7,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8760,8760,在一个家庭里，有2个兄弟和3个姐妹。所有姐妹的年龄都是16岁。其中一个兄弟12岁，是年长兄弟年龄的一半。这些兄弟姐妹的总年龄是多少？,"Three sisters are in total 3 * 16 = <<3*16=48>>48 years old.
+The younger brother is only half the age of the older one, which leads us to the older brother being 12 * 2 = <<12*2=24>>24 years old.
+So all family members in total are 48 + 12 + 24 = <<48+12+24=84>>84 years old.",84,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7517,7517,查理想要卖蜂蜡蜡烛。每磅蜂蜡，他可以制作10根锥形蜡烛。一磅蜂蜡和灯芯的材料成本是10美元。如果他每根蜡烛卖2美元，那么如果他制作并卖出20根蜡烛，他的净利润是多少？,"1 pound of beeswax and the wick make 10 candles and he wants to make 20 candles so he needs 20/10 = <<20/10=2>>2 pounds of beeswax
+1 pound of beeswax costs $10.00 and he needs 2 pounds so his supplies will cost 10*2 = $<<10*2=20.00>>20.00
+He wants to sell each candle for $2.00 each and he's selling 20 candles so that's 2*20 = $<<2*20=40.00>>40.00
+If he makes $40.00 selling candles and his supplies cost $20.00 then his net profit is 40-20 = $<<40-20=20.00>>20.00",20,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7850,7850,露西以每个4美元的价格出售她果园里的苹果。周一，她卖掉了所有摘的苹果。周二，她摘了12个苹果。到了周三，露西摘的苹果数量是前一天的两倍。如果露西在周一卖掉的苹果中赚了56美元，那么她在这三天里总共摘了多少个苹果？,"Since each apple costs $4, it means that on Monday, Lucy picked 56/4 = <<56/4=14>>14 apples
+Combining Monday and Tuesday, Lucy picked 14 + 12 = <<14+12=26>>26 apples
+On Wednesday, she picked 2 * 12 = <<2*12=24>>24 apples
+All together, Lucy picked 26 + 24 = <<26+24=50>>50 apples.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8778,8778,亚当斯一家忙着做饼干。到目前为止，他们已经做了7995个饼干。他们有2595个彩虹饼干，3075个燕麦饼干，还有一些巧克力碎片饼干。他们做了多少个巧克力碎片饼干？,"The total number of pieces of rainbow and oatmeal cookies is 2595 + 3075 = <<2595+3075=5670>>5670.
+Therefore, they made 7995 - 5670 = <<7995-5670=2325>>2325 chocolate chip cookies.",2325,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8211,8211,Alice比Steven多6本书。Clara的书是Steven的两倍。如果Clara有20本书，Clara比Alice多多少本书？,"Steven has 20/2 = <<20/2=10>>10 books
+Alice has 10+6 = <<10+6=16>>16 books
+Clara has 20-16 = <<20-16=4>>4 more books than Alice",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8267,8267,一个动物园管理员正在计算围栏里有多少只狮子。她数了12只雌狮，雄狮的数量是雌狮的一半，还有14只狮子幼崽。围栏里总共有多少只狮子？,"There are 12/2 = <<12/2=6>>6 male lions in the enclosure.
+So there is a total of 12 + 6 + 14 = <<12+6+14=32>>32 lions in the enclosure.",32,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8626,8626,卡洛斯、吉姆和凯莉在海滩上玩耍，他们决定收集一些贝壳。吉姆收集了27个贝壳，比卡洛斯多收集了5个。卡洛斯收集的是凯莉的两倍。他们把所有的贝壳收集起来，平均分给了自己。每个人分到了多少个？,"Jim collected 27 seashells, 5 more than what Carlos collected, which means Carlos collected 27-5 = <<27-5=22>>22 seashells
+Carlos collected twice as many as Carrey did, meaning Carrey collected 22/2 = <<22/2=11>>11 seashells
+In total, they collected 27+22+11 = <<27+22+11=60>>60 seashells
+They divided them into three equal group, getting 60/3 = <<60/3=20>>20 each",20,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8395,8395,Martha自从5岁生日那天起就开始收集贝壳，每个月她都会收集一枚贝壳。到她10岁生日时，Martha总共会收集了多少枚贝壳？,"In 12 months of the year, Martha collects 12 * 1 = <<12*1=12>>12 shells.
+From her 5th to her 10th birthday, 10 - 5 = <<10-5=5>>5 years have passed.
+During the 5 years that have passed, Martha has collected 12 * 5 = <<12*5=60>>60 shells.",60,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7899,7899,亚历山德拉去餐厅吃晚餐。她点了一些汤、一个百吉饼和一块蛋糕。百吉饼的价格是4美元，汤的价格比百吉饼贵25%。蛋糕的价格只有百吉饼的一半。亚历山德拉需要为她点的晚餐支付多少钱？,"The soup cost 4 * 25/100 = $<<4*25/100=1>>1 more than the bagel.
+So the soup cost is 4 + 1 = $<<4+1=5>>5.
+The cake is half the price of the bagel, so it is 4 * 0.5 = $<<4*0.5=2>>2.
+Aleksandra needed to pay 4 + 5 + 2 = $<<4+5+2=11>>11 for dinner.",11,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7888,7888,当乔安妮在她家的果园里采摘苹果时，她的妹妹出来帮忙。乔安妮从最高的树上采摘了30个苹果，从最矮的树上采摘了这个数量的一半，还从中等高度的树上采摘了更多的苹果。与乔安妮相比，她的妹妹从最高的树上采摘了两倍的苹果，从最矮的树上采摘了三倍的苹果。她没有从中等高度的树上采摘任何苹果。如果姐妹俩总共采摘了500个苹果，那么乔安妮从中等高度的树上采摘了多少个苹果？,"Joanna gathered 30 apples / 2 = <<30/2=15>>15 apples from the shortest trees.
+Her sister gathered 30 apples * 2 = <<30*2=60>>60 apples from the tallest trees.
+Her sister also gathered 15 apples * 3 = <<15*3=45>>45 apples from the shortest trees.
+In total, her sister gathered 60 + 45 = <<60+45=105>>105 apples.
+From the tallest and shortest trees, Joanna gathered 30 + 15 = <<30+15=45>>45 apples.
+So far, the sisters have a combined total of 105 + 45 = <<105+45=150>>150 apples.
+Therefore, Joanna must have gathered 500 total apples – 150 apples so far = <<500-150=350>>350 apples from the average trees.",350,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8156,8156,克里斯有一台两档速度的割草机。他可以用“乌龟”模式在1小时内割完整个草坪，或者用“兔子”模式在40分钟内割完。今天，他尝试用乌龟模式割一半，兔子模式割另一半。他割完草坪花了多少分钟？,"He spends 60/2=<<60/2=30>>30 minutes in turtle mode
+He spends 40/2=<<40/2=20>>20 minutes in rabbit mode
+He took 30+20=<<30+20=50>>50 minutes to mow the lawn.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8433,8433,一群海盗在地图上标记为X的岛上挖掘埋藏的宝藏。他们第一天挖了十个洞，第二天挖了十三个洞，第三天挖了八个洞。第三天他们提早停止挖掘，填补了两个海盗们不断跌入的洞。到了第四天挖掘时，他们发现了一个装满金子、珠宝和一顶陈旧帽子的宝箱。那时岛上的洞是第一天结束时的四倍。海盗们在找到宝藏之前第四天挖了多少个洞？,"Let X mark the number of holes they dug on the fourth day.
+The island had 4 * 10 = <<4*10=40>>40 holes when they found the treasure.
+They dug 10 + 13 + 8 = <<10+13+8=31>>31 holes the first three days.
+After filling in 2 holes, they had 31 - 2 = <<31-2=29>>29 holes dug.
+When they found the treasure, they had 29 + X = 40 holes dug.
+Thus, the pirates dug 40 - 29 = <<40-29=11>>11 holes on the fourth day.",11,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8543,8543,Dennis每做一打羊角面包就要用1磅黄油。他需要做6打羊角面包。杂货店目前有买一磅黄油半价优惠。如果黄油每磅4美元，那么他购买6磅黄油需要花费多少钱？,"1 pound of butter makes 1 dozen croissants and he needs to make 6 dozen so he needs 1*6 = <<1*6=6>>6 pounds of butter
+The butter is $4.00 a pound and currently on sale for buy one get one half off so every unit of 2 pounds of butter will cost 4*1.5 = $<<4*1.5=6.00>>6.00
+He needs 6 pounds of butter and the current promotion is for a unit of 2 pounds of butter so he needs to buy 6/2 = <<6/2=3>>3 units worth of butter
+The sale price is $6.00 per 2 pounds of butter and he needs to buy 3 units of butter so 6*3 = $<<6*3=18.00>>18.00 worth of butter",18,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8526,8526,艾莉森获得了跑步队的一个名额，所以她去购买了一些运动装备。她买了一件10美元的背心，一条比背心贵5美元的跑步短裤，还有一双原价48美元但打半价出售的网球鞋。她还有一张优惠券，可以在她购买的8美元运动袜套餐上减免2美元。她在运动装备上总共花了多少钱？,"The shorts were $5 more than the tank top, so they cost $5 + $10 = $<<5+10=15>>15.
+Her tennis shoes were half the original $68 price, so they cost $48 / 2 = $24.
+With her coupon, the socks were $8 - $2 = $<<8-2=6>>6.
+The shirt, shorts, shoes, and socks together cost $10 + $15 + $24 + $6 = $<<10+15+24+6=55>>55.",55,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8773,8773,Josh经营一家汽车店，每天服务3辆车。他每周除了星期天和星期三都开门营业。他每辆车收费4美元。他两周能赚多少钱？,"He runs 7-2=<<7-2=5>>5 days a week
+That means he serves 5*3=<<5*3=15>>15 cars a week
+So he makes 15*4=$<<15*4=60>>60 a week
+So he makes 60*2=$<<60*2=120>>120 in 2 weeks",120,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8575,8575,Sheila用她的信用卡购买了价值85美元的商品。她最终退回了一个价值15美元的商品。退货后，她买了一个打折20%的20美元的煎锅和一个打折10%的30美元的毛巾套装。她将这两次购买都放在了她的信用卡上。她的信用卡新余额是多少？,"She charged $85.00 on her card and just returned a $15.00 purchase so right now, her credit card has 85-15 = $<<85-15=70.00>>70.00 balance
+The frying pan is 20% off of $20.00 so .20*20.00 = $<<20*.01*20=4.00>>4.00
+The frying pan costs $20.00 and the discount price is $4.00 so the new price is 20-4=$<<20-4=16.00>>16.00
+The towel set is 10% off of $30.00 so .10*30 = $<<10*.01*30=3.00>>3.00
+The towel set costs $30.00 and the discount price is $3.00 so the new price is 30-3= $<<30-3=27.00>>27.00
+Her new purchases total 16+27 = $$<<16+27=43.00>>43.00
+After the return, her card balance was $70.00 and she just added $43.00 in purchases so her new balance is 70+43 = $<<70+43=113.00>>113.00",113,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7545,7545,汤米通过每片3美元的价格卖布朗尼和每片4美元的价格卖芝士蛋糕为他的慈善机构筹款。如果汤米卖了43片布朗尼和23片芝士蛋糕，汤米总共筹集了多少钱？,"Tommy raised 43 brownies x $3/brownie = $<<43*3=129>>129 by selling brownies.
+Tommy raised 23 slices x $4 = $<<23*4=92>>92 by selling cheesecakes.
+In total Tommy has raised $129 + $92 = $<<129+92=221>>221",221,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7513,7513,Brandon的iPhone是Ben的iPhone的四倍年龄。Ben的iPhone比Suzy的iPhone年龄大两倍。如果Suzy的iPhone有1年的历史，那么Brandon的iPhone有多大年纪？,"Ben’s iPhone is 1*2 = <<1*2=2>>2 years old.
+Brandon’s iPhone is 4*2 = <<4*2=8>>8 years old.",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7908,7908,Ray有25个棒棒糖。他自己留了5个棒棒糖，剩下的平均分给了他的四个朋友。他的每个朋友收到了多少个棒棒糖？,"Ray shared a total of 25 - 5 = <<25-5=20>>20 lollipops.
+Therefore, each of his friends received 20/4 = <<20/4=5>>5 lollipops.",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7975,7975,Cherrie想为她的5个朋友买圣诞礼物。她的2个朋友想要5个礼物，另外3个朋友想要2个礼物。Cherrie继续购买，并决定再买10个随机礼物来给他们一个惊喜。Cherrie总共买了多少个礼物？,"Two of Cherries friends in total want 2*5=<<2*5=10>>10 gifts.
+Her other three friends will get 3*2=<<3*2=6>>6 gifts in total between them.
+Cherrie buys more gifts, leaving a total of 10+6+10=<<10+6+10=26>>26 gifts.",26,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8688,8688,蒂姆参加了一个比赛，他要尝试猜测罐子里有多少颗红色的果冻豆。这个罐子有一个正方形的底部，长宽各为6英寸，高15英寸。他知道一个果冻豆的体积是0.15立方英寸。他还知道他们的装填效率大约是80%。他估计30%的果冻豆是红色的。容器中真正的红色果冻豆数量是900颗。他的猜测偏差了多少？,"The volume of the container is 6*6*15=<<6*6*15=540>>540 cubic inches
+That means it can fit 540/.15=<<540/.15=3600>>3600 jelly beans
+With 80% packing efficiency, you can fit 3600*.8=<<3600*.8=2880>>2880 jelly beans in there
+So that means he guesses 2880*.3=<<2880*.3=864>>864 are red
+So his guess is off by 900-864=<<900-864=36>>36",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8180,8180,科罗拉多城使用科罗拉多河的40%的水。如果这些水中有80%用于工业用途，那么这个城市用于非工业用途的河流总水量的百分比是多少？,"First find the percentage of water used for non-industrial purposes: 100% - 80% = 20%
+Then multiply that percentage by the percentage of water taken from the river: 20% * 40% = 8%",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7845,7845,Hallie在周二练习舞蹈1小时，在周四练习2小时。在周六，她的舞蹈练习时间是周二晚上课程的两倍。她一周有多少小时的舞蹈练习？,"She had practice for 1 hour on Tuesday and 2 hours on Thursday so she practiced for 1+2 = <<1+2=3>>3 hours
+Saturday's class was twice as long as Tuesday's so she danced 2*1 = <<2*1=2>>2 hours on Saturday
+In one week she danced 3 hours on the weekdays and 2 hours on the weekend for a total of 3+2 = <<3+2=5>>5 hours",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8077,8077,霍华德周一在游戏厅花了8美元。周二，他在游戏厅的花费是周一的两倍。周三，他在游戏厅的花费是周二的四倍。如果他原本有100美元，那么他还剩下多少钱？,"On Tuesday, he spends $8 * 2 = $<<8*2=16>>16.
+On Wednesday, he spends $16 * 4 = $<<16*4=64>>64.
+In total he spent $8 + $16 + $64 = $<<8+16+64=88>>88 at the arcade.
+He has $100 - $88 = $<<100-88=12>>12 left.",12,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7486,7486,梅拉妮是一名挨家挨户的推销员。她在绿色的房子卖出了她的吸尘器的三分之一，在红色的房子又卖出了2个，然后在橙色的房子卖出了剩下的一半。如果梅拉妮还剩下5个吸尘器，那么她一开始有多少个吸尘器？,"First multiply the five remaining vacuum cleaners by two to find out how many Melanie had before she visited the orange house: 5 * 2 = <<5*2=10>>10
+Then add two to figure out how many vacuum cleaners she had before visiting the red house: 10 + 2 = <<10+2=12>>12
+Now we know that 2/3 * x = 12, where x is the number of vacuum cleaners Melanie started with. We can find x by dividing each side of the equation by 2/3, which produces x = 18",18,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8579,8579,Marty有100厘米的丝带，他必须将其切成4个相等的部分。每个切割部分必须再分成5个相等的部分。每个最终切割的长度将是多少？,"The 100-centimeter ribbon is cut into 4 equal parts in pieces of 100 / 4 = <<100/4=25>>25 cm
+From each piece of 25 cm, he gets 5 equal parts of 25 / 5 = <<25/5=5>>5 cm each.",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8482,8482,Brook Hills高中目前有3000名学生入学。这些学生中有一半超过16岁，而超过16岁的学生中有四分之一是男生。剩下的一半学生年龄在16岁以下，而16岁以下的学生中有一半是男生。总共有多少名女学生在这所学校入学？,"3000-1500=<<3000-1500=1500>>1500 students are over 16 years old.
+1500*0.25=<<1500*0.25=375>>375 students of this age are male.
+1500/2=<<1500/2=750>>750 students under 16 years of age are male.
+In total there are 750+375=<<750+375=1125>>1125 male students enrolled.
+So, there are 3000-1125=<<3000-1125=1875>>1875 female students enrolled.",1875,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8146,8146,简妮的书比萨莉的多两倍还多3本。如果简妮有21本书，萨莉有多少本书？,"Let x be the number of books that Sally has
+Janey has 3+2x books
+3+2x=21
+2x=18
+x=<<9=9>>9",9,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8342,8342,一个电子产品卖家以每部700美元的价格买了5部手机，并给了卖家4000美元的纸币。卖家会找回多少零钱？,"The seller bought the 5 phones for $700 * 5 = $<<700*5=3500>>3500.
+So the seller gives back $4000-$3500 = $<<4000-3500=500>>500.",500,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8457,8457,Pat有一个长111英尺的花坛。Pat想用植物填满她的花坛。Pat的花长12英寸宽，所以她需要在每株植物之间留1.5英尺的空间。Pat已经有17株花。商店里每株开花植物的成本是6美元，Pat在商店里花多少钱才能填满她的花坛？,"Pat's flower bed is 111 feet / 1.5 feet per plant = <<111/1.5=74>>74 plants needed.
+Pat needs to buy 74 plants - 17 plants = <<74-17=57>>57 plants needed to purchase.
+Pat will spend 57 plants * $6 = $<<57*6=342>>342.",342,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8002,8002,汤姆买了一张CD，花了4美元，还买了一个耳机套装。总共他付了48美元。如果他决定不买耳机套装，汤姆还能买多少张CD？,"The headphone set cost was 48 - 4 = $<<48-4=44>>44.
+That means, for that money Tom would be able to buy 44 / 4 = <<44/4=11>>11 more CDs.",11,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8417,8417,Jen计划出售她的根茎类作物。她有6个山药，每个可以卖1.5美元，10个红薯，每个2美元，以及4个胡萝卜，每个1.25美元。如果她全部卖出，她将赚多少钱？,"Jen can earn $1.5 x 6 = $<<1.5*6=9>>9 for the yams.
+She can earn $2 x 10 = $<<2*10=20>>20 for the sweet potatoes.
+And she can earn $1.25 x 4 = $<<1.25*4=5>>5 for the carrots.
+Therefore, she will earn $9 + $20 + $5 = $<<9+20+5=34>>34 if she sells everything.",34,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8300,8300,Milly需要退回一本她觉得非常无聊的书。这本书重4磅，售价32美元，需要退回到20英里外的配送中心。如果运输公司按每磅0.35美元加上每英里0.08美元收费，而亚马逊只会退还书籍购买价格的75%，Milly会损失多少钱？,"Milly will get back from Amazon $32 * .75 = $<<32*.75=24>>24 once the book is returned.
+She will lose $32 - 24 = $<<32-24=8>>8 when the book is returned.
+The first part of the shipping cost is $0.35 per pound * 4 pounds = $<<0.35*4=1.40>>1.40
+The second part of the shipping cost is $0.08 per mile * 20 miles = $<<0.08*20=1.60>>1.60
+Milly loses $8 + $1.40 + $1.60 = $<<8+1.4+1.6=11>>11",11,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8491,8491,詹姆斯睡觉前需要10分钟阅读他书本的3页。他读了18页书后决定去睡觉。詹姆斯花了多少时间阅读（单位：分钟）？,"James would take 18 ÷ 3 = <<18/3=6>>6 times longer if he read all 18 pages.
+This means James would spend 6 × 10 = <<6*10=60>>60 minutes reading.",60,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8013,8013,18美元在三个男孩之间分配。最大的男孩在他的份额中加了5美元，并在第二天又加了10美元。后来他需要一些钱，从迄今为止的总额中花了8美元。在再次存了一些钱之后，他能够将花掉8美元后剩下的金额翻三倍。他现在有多少钱？,"Each boy gets $18/3 = $<<18/3=6>>6.
+The eldest had $5+$6=$<<5+6=11>>11 after adding $5 to his share.
+He added another $10 so he had $11+$10=$<<11+10=21>>21.
+Then he had $21-$8=$<<21-8=13>>13 after spending $8.
+So, he now has $13*3=$<<13*3=39>>39.",39,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7854,7854,Cho每小时徒步14公里，共徒步了8小时。Chloe每小时徒步9公里，5小时后停下来。Cho徒步的距离比Chloe多了多少公里？,"Cho = 14 * 8 = <<14*8=112>>112 km
+Chloe = 9 * 5 = <<9*5=45>>45 km
+112 - 45 = <<112-45=67>>67 km
+Cho hiked 67 kilometers farther than Chloe.",67,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8118,8118,一袋面粉被分成了8份，每份2公斤。在被分成份额之前，三袋面粉总共有多少公斤？,"A bag of flour has 8 x 2 = <<8*2=16>>16 kilograms.
+So, there are 16 x 3 = <<16*3=48>>48 kilograms of flour in 3 bags.",48,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7675,7675,Josie在她的10英亩农场种植葡萄。每英亩每年产出5吨葡萄，每吨葡萄可以酿造2桶葡萄酒。她的农场每年能生产多少桶葡萄酒？,"If each acre produces 5 tons of grapes per year, then her ten-acre farm produces 10*5=<<10*5=50>>50 tons of grapes per year.
+If each ton of grapes makes 2 barrels of wine, then 50 tons makes 2*50=<<50*2=100>>100 barrels of wine per year.",100,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7875,7875,马克正在制作四倍份量的布朗尼。正常食谱需要3杯面粉和1杯牛奶。如果面粉是2杯一袋卖的，牛奶是2杯一瓶卖的，马克需要买多少袋面粉比瓶牛奶多？,"To make 4 brownies, Mark needs: 3 cups * 4 = <<3*4=12>>12 cups of flour.
+To get 12 cups of flour, Mark needs to buy: 12 cups / 2 cups per bag = <<12/2=6>>6 bags
+To make 4 brownies, Mark needs: 1 cup * 4 = <<1*4=4>>4 cups of milk
+To get 4 cups of milk, Mark needs to buy: 4 cups / 2 cups/bottle = <<4/2=2>>2 bottles of milk
+Finally, subtract the number of bottles of milk from the number of bags of flour to find the difference: 6 - 2 = <<6-2=4>>4",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8691,8691,Cedar Falls中学有四年级到七年级的学生，每年他们都被挑战尽可能多地获得加速阅读（Accelerated Reader）积分。每个年级积分最多的10名学生可以尝试由老师设置的逃脱室。每次只有8名学生可以尝试逃脱室。他们有45分钟的时间尝试逃脱。如果每组都使用了全部的45分钟，那么每个人尝试逃脱室需要多长时间？,"There are 4 grades in the middle school x 10 students = <<4*10=40>>40 students who get to try the escape room.
+There will be 40 students / 8 students in a group = <<40/8=5>>5 groups who get to try the escape room.
+It will take 5 groups x 45 minutes = <<5*45=225>>225 minutes.",225,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8172,8172,盒子里有空间放20支铅笔。如果盒子里少了4支铅笔，那么盒子里有多少对铅笔？,"In the box there are 20 pencils - 4 pencils = <<20-4=16>>16 pencils.
+Dividing into pairs we have 16 pencils / 2 pencils/pair = 8 pairs of pencils",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7817,7817,在一家餐厅，果汁盒A是4美元。果汁盒B比果汁盒A贵5美元。果汁盒C比果汁盒A贵7美元。果汁盒C比果汁盒B贵多少钱？,"Juice Box B is 4+5 = <<4+5=9>>9 dollars.
+Juice box C is 4+7 = <<4+7=11>>11 dollars.
+Juice box C is 11-9 = <<11-9=2>>2 dollars more than Juice box B.",2,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7909,7909,Rory制作了一个重20盎司的蛋糕。她把它切成8块。Rory和她妈妈各吃了一块。剩下的蛋糕还有多重？,"Each piece of Rory’s cake weighs 20 ounces / 8 pieces = <<20/8=2.5>>2.5 ounces.
+If Rory and her mom each have a slice, they will have eaten 2.5 ounces + 2.5 ounces = <<2.5+2.5=5>>5 ounces.
+The rest of the cake weighs 20 ounces – 5 ounces = <<20-5=15>>15 ounces.",15,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7839,7839,为了晋升到下一个学年，Jane需要参加3次测试，总分至少要达到42分。在第一次测试中，Jane得了15分，在第二次测试中得了18分。她在第三次测试中至少需要得多少分才能通过？,"Adding the points obtained in the first two tests, Jane scored 15 + 18 = <<15+18=33>>33 points.
+To pass, Jane must score 42 - 33 = <<42-33=9>>9 points.",9,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8015,8015,Verna非常喜欢吃水果。她买了三个苹果，每个1.50美元，五个橙子，每个0.80美元，以及六个桃子，每个0.75美元。如果她给了20美元，她收到了多少零钱？,"Three apples cost 3 x $1.50 = $<<3*1.5=4.50>>4.50.
+Five oranges cost 5 x $0.80 = $<<5*0.8=4>>4.
+Four peaches cost 6 x $0.75 = $<<6*0.75=4.50>>4.50.
+Thus, Verna paid a total of $4.50 +$4+ $4.50 = $<<4.5+4+4.5=13>>13.
+Therefore, Verna received $20 - $13 = $<<20-13=7>>7.",7,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8244,8244,Bennet是一名农民。他以每个3美元的价格卖出了20个茄子。他还有25个玉米可以卖。如果Bennet想总共赚135美元，他应该以多少钱卖每个玉米？,"From his eggplants, Bennet makes 20 * $3 = $<<20*3=60>>60
+Bennet needs to make $135 - $60 = $<<135-60=75>>75 from the sale of his corn
+Bennet should sell each ear of corn for $75 / 25 = $<<75/25=3>>3",3,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8402,8402,一辆公交车以每小时60英里的速度行驶了5小时。一辆汽车以每小时30英里的速度行驶了8小时。公交车比汽车多行驶了多少英里？,"The bus traveled 60 miles per hour * 5 hours = <<60*5=300>>300 miles.
+The car traveled 30 miles per hour * 8 hours = <<30*8=240>>240 miles.
+So, the bus went 300 - 240 = <<300-240=60>>60 miles farther than the car.",60,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8243,8243,一家香水公司正在尝试创造新的香味。他们已经有4种香草香味和8种水果香味可供选择，他们需要决定哪种香味作为重点。他们决定关注销量最高的香味，并将销售数量作为研究的一部分进行监控。到了一天结束时，他们每种香草香味卖出了5瓶，每种水果香味卖出了2瓶。与水果香味相比，香草香味卖出了多少瓶？,"The store sold 4 types of vanilla scents * 5 sales each = <<4*5=20>>20 of the vanilla scents.
+The store sold 8 types of fruity scents * 2 sales each = <<8*2=16>>16 of the fruity scents.
+This means that the store sold 20 vanilla – 16 fruity = <<20-16=4>>4 more vanilla scents.",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7559,7559,格雷格设置了一个闹钟，每天响三次作为提醒。当闹钟响起时，它会持续响起直到格雷格关掉它。今天第一次响起时，它响了四次。第二次响起时，它响的时间是第一次的三倍。第三次，它响的时间是第二次的一半。闹钟总共响了多少次？,"The second time Greg’s alarm went off, it rang three times as long as the first, so it rang 3 * 4 = <<3*4=12>>12 times the second time.
+The third time it went off, it rang half as long as the second, so it rang 12 / 2 = <<12/2=6>>6 times the third time.
+In all, Greg’s alarm rang 4 + 12 + 6 = <<4+12+6=22>>22 times.",22,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8742,8742,Elvis从他的房子出发向西行驶了5小时。然后他掉头向东行驶了8小时。如果他在旅途的两个部分都以平均速度18英里每小时行驶，那么他现在离家有多远？,"During the first part of the journey he travels west for 5 hours at a speed of 18mph so he covered a distance of 5*18 = <<5*18=90>>90 miles
+Then he travels east at the same speed for 8 hours so he covered a distance of 8*18 = <<8*18=144>>144 miles
+His distance from his house now is the difference between his east and west movements which is 144-90 = <<144-90=54>>54 miles",54,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8349,8349,艾米正在参加一场历史考试。她正确回答了80%的选择题，90%的判断题，以及60%的简答题。选择题和判断题每题1分，简答题每题5分。如果有10道选择题，20道判断题和5道简答题，艾米得了多少分？,"First find the number of multiple-choice questions Amy gets right: 80% * 10 questions = <<80*.01*10=8>>8 questions
+Then find the number of true/false questions she gets right: 90% * 20 questions = <<90*.01*20=18>>18 questions
+Now add those two numbers to find the number of 1-point questions she answered correctly: 8 questions + 18 questions = <<8+18=26>>26 questions. This is also the number of points she got, since each question is worth 1 point.
+Now find the number of 5-point questions Amy answered correctly: 5 questions * 60% = <<5*60*.01=3>>3 questions
+Now multiply that number by the number of points per question: 3 questions * 5 points/question = <<3*5=15>>15 points
+Now add the points from the 1-point and 5-point questions: 26 points + 15 points = <<26+15=41>>41 points",41,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_7757,7757,Alani的家庭决定孩子们应该编写任何类型的故事。然后他们要求在周末结束时，把他们写的所有故事朗读给家人听。Alani在第一周写了20个故事，她的哥哥Braylen写了40个故事，她的妹妹Margot写了60个故事。如果他们在第二周将第一周写的故事数量翻倍，请计算他们总共写了多少个故事。,"In the first week, Alani wrote 20 stories, and if she doubled the number in the second week, the total number of stories in the second week is 20*2 = <<20*2=40>>40.
+In total, Alani had written 40+20 = <<40+20=60>>60 stories in the two weeks.
+Braylen also wrote 40 stories in the first week, and on doubling that number in the second week the number became 2*40 =<<40*2=80>>80
+His total number of stories in the two weeks is 80+40 = <<80+40=120>>120
+Together, Alani and her brother Braylen had written 120+60 = <<120+60=180>>180 stories.
+When Margot doubled the number of stories she wrote in the first week in the second week, she wrote 2*60 = <<2*60=120>>120 stories in the second week.
+In total, she wrote 60+120= <<60+120=180>>180 stories.
+Altogether, the three siblings wrote 180+180 = <<180+180=360>>360 stories in the two weeks.",360,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8043,8043,彼得有70美元，希望在一周内每天花费相同的金额。从周日到周三，他把钱花在了每个5美元的木制动作人偶上。在本周剩余的时间里，他将购买每个2美元的塑料动作人偶。到本周末，他总共会有多少个动作人偶？,"There are 7 days in a week so if he wishes to spend an equal amount of $70 each day that would be $70/7 = $<<70/7=10>>10
+For four days (Sunday through Wednesday) he will spend 4*$10 = $<<4*10=40>>40
+He will spend $40 on wooden action figures of $5 each which gives $40/$5 = <<40/5=8>>8 wooden action figures
+For the remaining 3 days he will spend 3*$10 = $<<3*10=30>>30
+He will spend $30 on plastic action figures of $2 each which gives $30/$2 = <<30/2=15>>15 plastic action figures
+Altogether, he will have 8+15 = <<8+15=23>>23 action figures.",23,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
+GSM8K_zh_8588,8588,Anna正在尝试为她的当地图书馆购买书籍。她有16美元的预算，她已经花了4美元。她今天还买了两本书，两本书的花费是相同的。如果Anna的预算还剩下2美元，那么每本书的费用是多少？,"Anna had already spent some money, so she started the day with $16 – $4 = $<<16-4=12>>12.
+She has money left in the budget, so she spent a total of $12 – $2 = $<<12-2=10>>10 on the books.
+Therefore each book cost her $10 / 2 = $<<10/2=5>>5.",5,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261208
