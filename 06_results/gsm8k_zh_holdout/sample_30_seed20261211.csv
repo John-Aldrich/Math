@@ -1,0 +1,105 @@
+﻿qid,source_index,question,gold_solution,gold_answer,D_actual,N_actual,B,annotator,annotation_notes,dataset_sha256,sample_seed
+GSM8K_zh_8519,8519,一个由4名画家组成的团队每天工作3/8天，连续工作了3周。每位画家投入了多少小时的工作？,"There are 24 hours in a day so 3/8ths of a day is (3/8)*24 = <<3/8*24=9>>9 hours
+One week has 7 days so 3 weeks have 7*3 = <<7*3=21>>21 days
+Each painter put in 9*21 = <<9*21=189>>189 hours of work",189,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7803,7803,顾客在一家商店的忠诚卡可以让他们在每消费20美元时，下次购物享受1美元的折扣。他们上一次购物花费了80美元。这次购物，他们花费了43美元，使用了他们的奖励，并且使用了一张优惠券，该优惠券的折扣是奖励金额的两倍。这次购物顾客支付了多少美元？,"The customer had 80 / 20 = $<<80/20=4>>4 in rewards.
+Their coupon was worth 4 * 2 = $<<4*2=8>>8.
+Thus, they paid 43 - 4 - 8 = $<<43-4-8=31>>31 on this shopping trip.",31,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7707,7707,Steve决定开始多吃番茄，并决定自己种樱桃番茄。他吃的量是他女朋友的两倍。他每天吃6个。如果一株藤一周可以产生3个番茄，他需要多少株藤？,"His girlfriend eats 6/2=<<6/2=3>>3 tomatoes per day
+So together they eat 6+3=<<6+3=9>>9 tomatoes a day
+That means they eat 9*7=<<9*7=63>>63 tomatoes a day
+So he needs 63/3=<<63/3=21>>21 tomato vines",21,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8103,8103,蒂芙尼正在测量有多少冲浪者能在不摔倒的情况下骑上大浪。她看到当一个超过30英尺的浪到来时，只有25%的冲浪者能保持直立。在这些冲浪者中，60%是女性。如果有100名冲浪者，有多少男性能在浪上保持直立？,"25 riders stayed upright because 100 x .25 = <<100*.25=25>>25
+Of these riders 10 were men because 25 x .4 = <<25*.4=10>>10",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8108,8108,Manny报名参加了60美元的空手道课程。他的父母告诉他，如果他的课程费用超过每节课10美元，那么他们就不会再给他报名了。如果总共有10节课，他可以缺席多少节课，之后他们就不会再给他报名？,"He must attend at least six classes, because 60 / 6 = <<60/6=10>>10
+He can skip 4 class because 10 - 4 = <<10-4=6>>6",4,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8345,8345,七瓶苏打水的成本是21美元，而四瓶水的成本是8美元。如果大卫想买三瓶苏打水和两瓶水，那么需要花费多少钱？,"One bottle of soda costs $21.00/7 = $<<21/7=3.00>>3.00.
+Three bottles of soda cost $3.00 x 3 = $<<3*3=9.00>>9.00.
+One bottle of water costs $8.00/4 = $<<8/4=2.00>>2.00.
+Two bottles of water cost $2.00x 2 = $<<2*2=4.00>>4.00.
+Therefore, 3 bottles of soda and 2 bottles of water cost $9.00 + $4.00 = $13.00.",13,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8365,8365,艾伦正在节食。她每天吃两根胡萝卜、一个沙拉和一个酸奶。沙拉花了她6美元，而酸奶的价格是沙拉的一半。当她总共支付11美元购买这些食品时，艾伦每天为一根胡萝卜支付多少钱？,"Ellen's yogurt cost is half the price of the salad, so it's $6 / 2 = $<<6/2=3>>3.
+For the two carrots Ellen needs to pay $11 - $6 - $3 = $<<11-6-3=2>>2.
+So one carrot costs $2 / $2 = $<<2/2=1>>1.",1,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7756,7756,Katerina制作设计师珠宝。她的专长是托帕石项链。她每条项链使用8颗托帕石宝石，并用纯银珠子填充宝石之间的空间。如果每颗托帕石宝石长一英寸，每颗纯银珠子长四分之一英寸，每条项链制作成总长25英寸，那么Katerina每条项链使用多少颗纯银珠子？,"8 topaz gemstones, at 1 inch per gemstone, contribute a total of 8*1=<<8*1=8>>8 inches to each necklace.
+Since each necklace is 25 inches in length, then there are 25-8=<<25-8=17>>17 inches of space between gemstones.
+Since Katerina uses one-quarter inch sterling silver beads to fill space between gemstones, then she will require 17*4=<<17*4=68>>68 sterling silver beads per necklace.",68,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7941,7941,消防员弗兰克有200双鞋。如果他在周一得到5双鞋，在周三得到15双新鞋，在周五得到30双鞋，那么如果他在周六处理掉180双鞋，周日他将有多少双鞋？,"If Fireman Frank gets 5 pairs of shoes on Monday and 15 new pairs on Wednesday, he would have 5+15 = <<5+15=20>>20 new pairs of shoes.
+When he gets 30 pairs on Friday, the total number of new pairs of shoes he has is 20+30 = <<30+20=50>>50 pairs of shoes.
+Since a pair have 2 shoes, 50 pairs would be 2*50 = <<50*2=100>>100 shoes.
+The total number of shoes that Fireman Frank has by Saturday is 200+100 = <<200+100=300>>300
+On Sunday, after he gets rid of 180 shoes on Saturday, he remains with 300-180 = <<300-180=120>>120",120,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8407,8407,Zoey和Sydney正在进行西瓜籽吐距离比赛。谁吐出的籽总距离最远就赢了。她们每人得到一个西瓜。Zoey的西瓜有40颗籽，她每颗吐出10英尺。Sydney的西瓜有35颗，她每颗吐出12英尺。平均总吐距是多少？,"Zoey spits a total distance of 400 feet because 40 x 10 = <<40*10=400>>400
+Sydney spits a total distance of 420 feet because 35 x 12 = <<35*12=420>>420
+This totals to 820 feet because 400 + 420 = <<400+420=820>>820
+The average total distance is 410 because 820 / 2 = <<820/2=410>>410",410,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8766,8766,一家公司生产巧克力条。一天，它可以生产5000条巧克力。公司以每条2美元的价格卖出所有生产的巧克力条。公司在两周内卖出生产的巧克力条将收到多少钱？,"During two weeks the company can produce 14 * 5000 = <<14*5000=70000>>70000.
+If the price of 1 bar is $2, the company will be able to make 70000 * 2 = $<<70000*2=140000>>140000 from the sales.",140000,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7928,7928,鲍勃需要购买盆栽土壤来填充他菜园里的高架床。他有10个高架床，每个床宽2英尺，长8英尺，高2英尺。每袋盆栽土壤可以容纳2立方英尺的土壤，每袋价格为12美元。盆栽土壤将花费他多少钱？,"Each bed is 2 feet wide by 8 feet long by 2 feet high, so they each hold 2 * 8 * 2 = <<2*8*2=32>>32 cubic feet of dirt.
+He has 10 beds, so he will need 10 * 32 = <<10*32=320>>320 cubic feet of dirt.
+Each bag of soil is 0.75 cubic feet, so Bob will need 320 / 2 = <<320/2=160>>160 bags of soil.
+Each bag is $12, so all the soil will cost him $12 * 160 = $<<12*160=1920>>1920.",1920,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8517,8517,开学的第一天，Ava看到她的朋友Cole和Xavier在暑假期间都长高了很多。Xavier原来有4英尺高，长了3英寸。Cole原来有50英寸高，在暑假期间又长了2英寸。现在Cole和Xavier的身高差是多少？,"First, we need to be sure we are comparing the same units, so let’s convert feet into inches. There are 12 inches in 1 foot. So Xavier was 12 x 4 = <<12*4=48>>48 inches tall.
+Xavier grew to be 48 + 3 = <<48+3=51>>51 inches.
+Cole grew to be 50 + 2 = <<50+2=52>>52 inches.
+The difference between Cole and Xavier’s height is now 52 – 51 = <<52-51=1>>1 inch.",1,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7948,7948,要走240分钟才能穿磨新鞋。Jason想在三周后尝试加入田径队。如果他可以一周走4天来穿磨新鞋，那么他每天需要花多少时间走路？,"First find how many days Jason has to prepare for the tryouts: 3 weeks * 4 days/week = <<3*4=12>>12 days
+Then divide the time it takes to break the shoes in by the time Jason can spend each day to find how long he needs to walk each day: 240 minutes / 12 days = <<240/12=20>>20 minutes/day",20,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8208,8208,在学生会选举中，候选人A得到了20%的选票，而候选人B得到的选票比候选人A多50%。其余的选票都给了候选人C。如果有100名选民，候选人C得到了多少票？,"Candidate A got 100 x 20/100 = <<100*20/100=20>>20 votes.
+Candidate B got 20 x 50/100 = <<20*50/100=10>>10 more votes than candidate A.
+Thus, candidate B got 20 + 10 = <<20+10=30>>30 votes.
+Candidate A and B have 20 + 30 = <<20+30=50>>50 votes together.
+Therefore, candidate C got 100 - 50 = <<100-50=50>>50 votes.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7793,7793,聚会开始时，有25名男士和15名女士。一个小时后，总人数的1/4离开了。如果有22名男士留在聚会上，那么还剩下多少名女士？,"There were a total of 25 men + 15 women = <<25+15=40>>40 people who attended the party.
+After an hour, 40 people / 4 = <<40/4=10>>10 people left the party.
+This means 40 people - 10 people = <<40-10=30>>30 people stayed.
+Out of the 30 who stayed, 30 people - 22 men = <<30-22=8>>8 were women.",8,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8541,8541,一个肉丸子三明治包含4个肉丸。西德尼点了比十个肉丸子三明治少3个的数量。然后马克吃掉了西德尼的4个肉丸子三明治。所以西德尼又另外点了三个三明治。剩下的三明治里有多少个肉丸？,"3 less than ten meatball sub sandwiches is 10-3=<<10-3=7>>7 sub sandwiches.
+After Mark ate 4 of Sidney's meatball sub sandwiches, 7-4=<<7-4=3>>3 remained.
+Finally, after Sidney ordered three more sub sandwiches, there were a total of 3+3=<<3+3=6>>6 sub sandwiches.
+If each sub sandwich has 4 meatballs, then the remaining sub sandwiches contain a total of 6*4=<<6*4=24>>24 meatballs.",24,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8248,8248,亨利需要组装一些玩具，具体来说是57辆汽车和73辆摩托车。亨利知道要组装所有的玩具，他每辆汽车需要4个轮子，每辆摩托车需要2个轮子。如果他有一个装有650个轮子的盒子，那么最后会剩下多少个轮子？,"The total number of wheels needed for all the cars is 57 cars x 4 wheels/car = <<57*4=228>>228 wheels
+The total number of wheels needed for all the motorcycles is 73 motorcycles x 2 wheels/motorcycle = <<73*2=146>>146 wheels
+Combining the number of wheels needed for the cars and motorcycles gives a total of 228 wheels + 146 wheels = <<228+146=374>>374 wheels
+The number of wheels left in the bag will be 650 wheels – 374 wheels = <<650-374=276>>276 wheels",276,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7794,7794,一本杂志的价格是一本书的一半。这本书的价格是4美元。一支笔的价格比一本杂志便宜1美元。这支笔多少钱？,"The cost of a magazine is $4/2 = $<<4/2=2>>2.
+The cost of a pen is $2 - $1 = $<<2-1=1>>1.",1,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7642,7642,潘乔每天走20英里。但周末他只走10英里。他一周走了多少英里？,"He walks 100 miles during the weekdays because 5 x 20 = <<5*20=100>>100
+He walks 20 miles on the weekend because 2 x 10 = <<2*10=20>>20
+He walks 120 miles total because 100 + 20 = <<100+20=120>>120",120,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8131,8131,芬莉去杂货店买了米、豆和猪肉用于家中。她煮猪肉比煮米多花了20分钟，而豆子的烹饪时间是猪肉和米的烹饪时间的一半。如果她煮米花了30分钟，那么煮所有食物共花了多少分钟？,"If rice took thirty minutes to cook, pork took 20+30 = <<20+30=50>>50 minutes.
+The total cooking time for pork and rice is 50+30 = <<50+30=80>>80 minutes.
+The beans cooked 1/2*80 = <<80*1/2=40>>40 minutes to cook.
+The total amount of time taken to cook all the food is 40+50+30 = <<40+50+30=120>>120 minutes.",120,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8049,8049,迈克尔正在更换他卧室的地毯。他选择的新地毯每平方英尺12美元，加上每平方英尺2美元的垫底。他的承包商收取每平方英尺4美元的费用来移除旧地毯，以及每平方英尺34美元的费用来安装新地毯。他的卧室尺寸是18英尺乘以12英尺。迈克尔更换地毯需要花费多少钱？,"The room measures 18 * 12 = <<18*12=216>>216 square feet.
+The new carpet costs $12 * 216 = $<<12*216=2592>>2,592.
+The new carpet padding costs $2 * 216 = $<<2*216=432>>432.
+To remove the old carpet, the contractor will charge $4 * 216 = $<<4*216=864>>864.
+To install the new carpet, the contractor will charge $34 * 216 = $<<34*216=7344>>7,344.
+The total cost will be $864 + $2,592 + $432 + $7,344 = $11,232.",11232,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8247,8247,杰克决定去参观一个离家150英里的博物馆。他去那里和回来的速度都是每小时75英里。他在博物馆里待了6个小时。他离家多久了？,"He drove a total of 150+150=<<150+150=300>>300 miles
+So he drove for 300/75=<<300/75=4>>4 hours
+That means he was gone from home for 4+6=<<4+6=10>>10 hours",10,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8107,8107,汤米比达伦多抓了3条鱼，而达伦比娜奥米少抓了6条。如果娜奥米抓了17条鱼，汤米抓了多少条鱼？,"Darren caught 17 - 6 = <<17-6=11>>11 fish
+Tommy caught 11 + 3 = <<11+3=14>>14 fish",14,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7581,7581,亨利正在为当地的烘焙比赛制作饼干。他想做的比去年多两倍。当他完成烘焙后，他意识到他实际上比他打算的多烤了15块饼干。当他把它们拿出来冷却时，他掉了5块饼干，现在总共有110块饼干。亨利去年烤了多少块饼干？,"Adding the cookies Henry dropped shows he baked 110 + 5 = <<110+5=115>>115 cookies this year.
+He had cooked too many, so he must have needed 115 – 15 = <<115-15=100>>100 cookies to double last year’s amount.
+Therefore, he must have cooked 100 / 2 = <<100/2=50>>50 cookies last year.",50,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8233,8233,50人中有20%的人认为2号马将赢得大赛。剩余人数中有60%的人认为7号马将赢。其余的人认为12号马将赢得大赛。有多少人认为12号马将赢？,"20% of 50 people are pulling for horse #2 so that's .20*50 = <<.20*50=10>>10 people
+10 out of 50 people think horse #2 will win which leaves 50-10 = <<50-10=40>>40 people
+60% of 40 people think horse #7 will win so that's .60*40 = <<60*.01*40=24>>24 people
+That leaves 40-24 = <<40-24=16>>16 people that think horse #12 will win",16,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8041,8041,三个青少年在周末踢足球。第一个青少年Richie比Mark多进了20个球，比Anna多进了45个球。如果Richie进了80个球，那么这三个青少年总共进了多少球？,"If Richie scored 80 goals, which is 20 more goals than Mark, Mark scored 80-20 = <<80-20=60>>60 goals.
+The combined number of goals scored by Richie and Mark is 60+80 = <<60+80=140>>140
+Richie also scored 45 more goals than Anna, which means Anna scored 80-45 = <<80-45=35>>35 goals.
+All three teenagers scored 140+35 = <<140+35=175>>175 goals.",175,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_8109,8109,朱莉操作收银机的速度是她经验较少的同事朱尔的两倍。朱尔每天处理50位顾客。如果他们一周七天都工作，两人一周的总处理顾客数是多少？,"While Jewel is processing 50 orders in a day, Julie processes 50 orders/day * 2 = <<50*2=100>>100 orders/day.
+In a day, they process 100 orders/day + 50 orders/day = <<100+50=150>>150 orders together.
+The total number of orders the two processes in a week is 150 orders/day * 7 days/week = <<150*7=1050>>1050 orders",1050,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7860,7860,橡皮擦一个2美元，铅笔一个3美元。6个橡皮擦和8支铅笔一共多少钱？,"Six erasers cost $2/eraser x 6 erasers = $<<2*6=12>>12.
+Eight pencils cost $3/pencil x 8 pencils = $<<3*8=24>>24.
+So, 6 erasers and 8 pencils cost $12 + $24 = $36.",36,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
+GSM8K_zh_7792,7792,在某个社区连接和供应电力所需的电杆和电线的比例是1:3。如果连接社区电力所需的电线总数是45根，计算电力公司为供应社区电力所需的电杆总数。,"The total ratio representing the number of electric poles and wires is 1+3=<<1+3=4>>4
+The fraction representing the number of wires required to connect the neighborhood's electricity is <<3/4=3/4>>3/4
+If 3/4 represents 45, the number of wires required for the connections, then the total fraction which is 4/4, representing the poles and wires needed, represents 4/4*45*4/3=60
+Since the total number of wires and poles required is 60, and the number of electric wires to be used is 45, the number of poles required is 60-45=<<60-45=15>>15",15,,,,,,b145a64d64c5a8a593232ed62d709dab637a827215f0febc17b448bbbfe890e1,20261211
