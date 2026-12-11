@@ -24,12 +24,17 @@ OLD_BANKS = (Path("07_rdag/D_B复核表_60题_已填.csv"), Path("04_templates/�
 HISTORICAL_UIDS = {7634, 7768}  # both versions of P052
 DATA_COUNT = 1319
 MODEL = "deepseek-flash"
-DEFAULT_BASE_URL = "https://api.deepseek.com/v1"
+DEFAULT_BASE_URL = "https://api.deepseek.com"
 SYSTEM_PROMPT = "你是一名严谨的数学解题助手。请一步一步推理，最后单独一行输出「答案：<数值>」。"
 TEMPERATURE = 0.0
 MAX_TOKENS = 2048
+THINKING = {"type": "enabled"}
+HIST_RAW = Path("06_results/raw_real60.csv")
+HIST_BANK = Path("04_templates/题库_候选60题.csv")
+HIST_LABELS = Path("07_rdag/D_B复核表_60题_已填.csv")
+EXCLUDED_HIST_QIDS = {"P052"}
 OUT_DIR = Path("06_results/gsm8k_zh_holdout")
-DEFAULT_SAMPLE = OUT_DIR / "sample_200_seed20261208.csv"
+DEFAULT_SAMPLE = OUT_DIR / "sample_30_seed20261211.csv"
 DEFAULT_DATA = Path("02_datasets/gsm8k_zh/GSM8K_zh.json")
 
 # Frozen coefficients from the project's 59-question same-batch primary analysis.
@@ -44,7 +49,7 @@ MODEL_SPECS = {
     "M5": (1.508, {"D_actual": 0.578, "B": 0.0004, "L": 0.710}),
     "M6": (1.613, {"N_actual": 0.291, "D_actual": 0.333, "B": -0.153, "L": 0.676}),
     "M7": (1.662, {"D_actual": 0.535, "N_actual": 0.048, "L": 0.670}),
-    "M8": (1.506, {"D_actual": 0.579, "L": 0.711}),
+    "M8": (1.505517925221274, {"D_actual": 0.5785295383471153, "L": 0.7109741108712894}),
 }
 MODEL_M8_ONLY = ("M0", "M3", "M8")
 
@@ -77,6 +82,15 @@ def read_csv(path):
 def write_csv_new(path, rows, fields):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+
+def write_csv_replace(path, rows, fields):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
@@ -276,6 +290,115 @@ def validate_command(args):
     print("Warnings:", len(warnings))
 
 
+
+def fit_line(x, y):
+    mx, my = statistics.mean(x), statistics.mean(y)
+    sxx = sum((v - mx) ** 2 for v in x)
+    if sxx <= 0:
+        raise SystemExit("Historical question character counts have no variation.")
+    slope = sum((x[i] - mx) * (y[i] - my) for i in range(len(x))) / sxx
+    return my - slope * mx, slope
+
+
+def historical_calibration(root):
+    raw_path, bank_path, labels_path = root / HIST_RAW, root / HIST_BANK, root / HIST_LABELS
+    for path in (raw_path, bank_path, labels_path):
+        if not path.is_file():
+            raise SystemExit("Missing historical calibration file: " + str(path))
+    raw, bank, labels = read_csv(raw_path), read_csv(bank_path), read_csv(labels_path)
+    model_labels = sorted({str(r.get("model", "")).strip() for r in raw if str(r.get("model", "")).strip()})
+    qtext = {r["题号"]: r["题目文本"] for r in bank if r.get("题号") and r.get("题目文本")}
+    label_map = {}
+    for r in labels:
+        qid = r.get("题号", "")
+        if not qid or qid in EXCLUDED_HIST_QIDS:
+            continue
+        label_map[qid] = {
+            "D_actual": positive_int(r, "人工深度D"),
+            "N_actual": positive_int(r, "人工步数N"),
+            "B": positive_int(r, "人工宽度B"),
+        }
+    grouped = {}
+    for r in raw:
+        qid = r.get("题号", "")
+        if not qid or qid in EXCLUDED_HIST_QIDS or r.get("finish_reason") != "stop":
+            continue
+        try:
+            pt, ct = int(r["prompt_tokens"]), int(r["completion_tokens"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if pt > 0 and ct > 0:
+            grouped.setdefault(qid, []).append((pt, ct))
+    hist = []
+    for qid, calls in grouped.items():
+        if qid not in qtext or qid not in label_map:
+            continue
+        if len(calls) != 3:
+            raise SystemExit("Historical " + qid + " has " + str(len(calls)) + " valid calls; expected 3.")
+        hist.append({
+            "qid": qid, "chars": len(qtext[qid]),
+            "L": statistics.mean(x[0] for x in calls),
+            "T": statistics.mean(x[1] for x in calls),
+            **label_map[qid],
+        })
+    hist.sort(key=lambda r: r["qid"])
+    if len(hist) != 59:
+        raise SystemExit("Expected 59 matched historical questions excluding P052; found " + str(len(hist)))
+
+    x, y = [float(r["chars"]) for r in hist], [float(r["L"]) for r in hist]
+    intercept, slope = fit_line(x, y)
+    cv_errors = []
+    for i in range(len(hist)):
+        train_x, train_y = x[:i] + x[i + 1:], y[:i] + y[i + 1:]
+        a, b = fit_line(train_x, train_y)
+        cv_errors.append(a + b * x[i] - y[i])
+    ybar = statistics.mean(y)
+    sst = sum((v - ybar) ** 2 for v in y)
+    l_cal = {
+        "intercept": intercept,
+        "slope_per_character": slope,
+        "n_historical_questions": len(hist),
+        "loocv_mae_tokens": statistics.mean(abs(e) for e in cv_errors),
+        "loocv_rmse_tokens": math.sqrt(statistics.mean(e * e for e in cv_errors)),
+        "loocv_mape_percent": 100 * statistics.mean(abs(cv_errors[i]) / y[i] for i in range(len(y))),
+        "loocv_r2": 1 - sum(e * e for e in cv_errors) / sst if sst else None,
+    }
+    smear = {}
+    for name, (a, betas) in MODEL_SPECS.items():
+        residuals = []
+        for r in hist:
+            values = {"L": r["L"], "D_actual": r["D_actual"], "N_actual": r["N_actual"], "B": r["B"]}
+            eta = a + sum(beta * math.log(float(values[key])) for key, beta in betas.items())
+            residuals.append(math.log(r["T"]) - eta)
+        smear[name] = statistics.mean(math.exp(e) for e in residuals)
+    hashes = {
+        "raw_real60_sha256": sha256_file(raw_path),
+        "real60_bank_sha256": sha256_file(bank_path),
+        "manual_DB_sha256": sha256_file(labels_path),
+    }
+    return l_cal, smear, hashes, model_labels
+
+
+def build_pre_call_predictions(rows, l_cal, smear, m8_only):
+    names = MODEL_M8_ONLY if m8_only else tuple(MODEL_SPECS.keys())
+    output = []
+    for row in rows:
+        d = positive_int(row, "D_actual")
+        n = positive_int(row, "N_actual", not m8_only)
+        b = positive_int(row, "B", not m8_only)
+        chars = len(row["question"])
+        l_hat = max(1.0, l_cal["intercept"] + l_cal["slope_per_character"] * chars)
+        values = {"D_actual": d, "N_actual": n, "B": b, "L": l_hat}
+        item = {"qid": row["qid"], "question_chars": chars, "D_actual": d,
+                "L_estimated_before_call": l_hat}
+        for name in names:
+            a, betas = MODEL_SPECS[name]
+            eta = a + sum(beta * math.log(float(values[key])) for key, beta in betas.items())
+            item[name + "_pred_tokens_pre_call"] = smear[name] * math.exp(eta)
+        output.append(item)
+    return output
+
+
 def run(args):
     root = args.root.resolve()
     sample_path = resolve(root, args.sample_file, DEFAULT_SAMPLE)
@@ -284,6 +407,7 @@ def run(args):
     rows = read_csv(sample_path)
     check_sample_source(root, rows, args.dataset_file)
     validate_annotations(rows, args.m8_only)
+    l_cal, smear, hist_hashes, hist_model_labels = historical_calibration(root)
     if args.repeats < 1:
         raise SystemExit("repeats must be >= 1")
     key = os.environ.get("LLM_API_KEY")
@@ -305,14 +429,27 @@ def run(args):
             ],
             "temperature": TEMPERATURE,
             "max_tokens": MAX_TOKENS,
+            "thinking": THINKING,
         }
         payload_hash = sha256_bytes(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8"))
         plan.append({"qid": row["qid"], "rep": rep, "payload": payload, "payload_sha256": payload_hash})
+    sample_hash = sha256_file(sample_path)
+    pre_rows = build_pre_call_predictions(rows, l_cal, smear, args.m8_only)
+    pre_path = root / OUT_DIR / ("gsm8k_pre_call_predictions_" + str(len(rows)) + "_seed" + str(args.seed) + "_" + sample_hash[:8] + ".csv")
+    write_csv_replace(pre_path, pre_rows, list(pre_rows[0].keys()))
+    pre_hash = sha256_file(pre_path)
     config = {
         "dataset_sha256": rows[0].get("dataset_sha256", ""),
         "dataset_source": DATA_SOURCE,
         "frozen_models_sha256": sha256_bytes(json.dumps(MODEL_SPECS, sort_keys=True).encode()),
-        "sample_sha256": sha256_file(sample_path),
+        "sample_sha256": sample_hash,
+        "pre_call_predictions_path": pre_path.relative_to(root).as_posix(),
+        "pre_call_predictions_sha256": pre_hash,
+        "l_calibration": l_cal,
+        "smearing_factors": smear,
+        "historical_hashes": hist_hashes,
+        "historical_model_field_values": hist_model_labels,
+        "thinking": THINKING,
         "request_model": MODEL,
         "expected_response_model": MODEL,
         "endpoint": base,
@@ -328,11 +465,15 @@ def run(args):
         ).encode("utf-8")),
     }
     print("Request model:", MODEL, "| expected API response model:", MODEL)
+    print("L_hat = %.5f + %.5f × question_chars" % (l_cal["intercept"], l_cal["slope_per_character"]))
+    print("Historical L-estimator LOOCV MAE=%.2f tokens, RMSE=%.2f tokens, MAPE=%.2f%%" % (l_cal["loocv_mae_tokens"], l_cal["loocv_rmse_tokens"], l_cal["loocv_mape_percent"]))
+    print("M8 smearing factor:", "%.6f" % smear["M8"])
+    print("Pre-call prediction CSV:", pre_path)
     print("Questions:", len(rows), "| repeats:", args.repeats, "| planned calls:", len(plan))
     print("Output:", output_path)
     print("Plan SHA256:", config["plan_sha256"])
     if not args.execute:
-        print("DRY RUN: no API request sent and no result file written. Add --execute only after reviewing the plan and budget.")
+        print("DRY RUN: no API request sent. The pre-call prediction CSV has been written; add --execute only after reviewing it and the call budget.")
         return
 
     done = set()
@@ -438,7 +579,32 @@ def read_jsonl(path):
     return rows
 
 
-def metric_values(actual_log, pred_log):
+
+def metric_values(actual_log, pred_log, smear=1.0):
+    residuals = [a - p for a, p in zip(actual_log, pred_log)]
+    rmse_log = math.sqrt(sum(x * x for x in residuals) / len(residuals))
+    mae_log = sum(abs(x) for x in residuals) / len(residuals)
+    bias_log = sum(residuals) / len(residuals)
+    mean_y = sum(actual_log) / len(actual_log)
+    sst = sum((x - mean_y) ** 2 for x in actual_log)
+    sse = sum(x * x for x in residuals)
+    r2 = None if sst == 0 else 1.0 - sse / sst
+    actual_tokens = [math.exp(x) for x in actual_log]
+    pred_tokens = [smear * math.exp(x) for x in pred_log]
+    rmse_tokens = math.sqrt(sum((a - p) ** 2 for a, p in zip(actual_tokens, pred_tokens)) / len(actual_tokens))
+    mae_tokens = sum(abs(a - p) for a, p in zip(actual_tokens, pred_tokens)) / len(actual_tokens)
+    mape = 100 * sum(abs(a - p) / a for a, p in zip(actual_tokens, pred_tokens)) / len(actual_tokens)
+    return {
+        "n": len(actual_log), "log_RMSE": rmse_log, "log_MAE": mae_log,
+        "log_bias_actual_minus_pred": bias_log, "external_R2_log": r2,
+        "smearing_RMSE_tokens": rmse_tokens, "smearing_MAE_tokens": mae_tokens,
+        "smearing_MAPE_percent": mape, "actual_total_tokens": sum(actual_tokens),
+        "pred_total_tokens": sum(pred_tokens),
+        "total_relative_error_percent": 100 * (sum(pred_tokens) / sum(actual_tokens) - 1),
+    }
+
+
+def analyze(args):
     residuals = [a - p for a, p in zip(actual_log, pred_log)]
     rmse_log = math.sqrt(sum(x * x for x in residuals) / len(residuals))
     mae_log = sum(abs(x) for x in residuals) / len(residuals)
@@ -468,12 +634,14 @@ def metric_values(actual_log, pred_log):
 def analyze(args):
     root = args.root.resolve()
     sample_path = resolve(root, args.sample_file, DEFAULT_SAMPLE)
-    input_default = OUT_DIR / "gsm8k_deepseek_flash_test200_rep3.jsonl"
+    if not sample_path.is_file():
+        raise SystemExit("Sample CSV missing. Run prepare first.")
+    sample_rows = read_csv(sample_path)
+    input_default = OUT_DIR / ("gsm8k_deepseek_flash_test" + str(len(sample_rows)) + "_rep" + str(args.repeats) + ".jsonl")
     input_path = resolve(root, args.input, input_default)
     output_dir = resolve(root, args.output_dir, OUT_DIR)
-    if not sample_path.is_file() or not input_path.is_file():
-        raise SystemExit("Sample CSV or result JSONL missing. Run prepare, annotate, then run --execute.")
-    sample_rows = read_csv(sample_path)
+    if not input_path.is_file():
+        raise SystemExit("Result JSONL missing. Run prepare, annotate, then run --execute.")
     check_sample_source(root, sample_rows, args.dataset_file)
     result_rows = read_jsonl(input_path)
     if not result_rows:
@@ -485,6 +653,16 @@ def analyze(args):
         raise SystemExit("This analysis expects the frozen deepseek-flash model.")
     if config.get("frozen_models_sha256") != sha256_bytes(json.dumps(MODEL_SPECS, sort_keys=True).encode()):
         raise SystemExit("Frozen model coefficients differ from run configuration.")
+    l_cal, smear, hist_hashes, hist_model_labels = historical_calibration(root)
+    if config.get("l_calibration") != l_cal or config.get("smearing_factors") != smear or config.get("historical_hashes") != hist_hashes:
+        raise SystemExit("Historical calibration files or coefficients changed after the run.")
+    if config.get("historical_model_field_values") != hist_model_labels or config.get("thinking") != THINKING:
+        raise SystemExit("Historical model labels or Thinking mode differ from the run configuration.")
+    pre_path = resolve(root, config.get("pre_call_predictions_path"), OUT_DIR / "missing_pre_call_predictions.csv")
+    if not pre_path.is_file() or sha256_file(pre_path) != config.get("pre_call_predictions_sha256"):
+        raise SystemExit("Frozen pre-call prediction file is missing or has changed.")
+    pre_rows = read_csv(pre_path)
+    pre_by_qid = {r["qid"]: r for r in pre_rows}
     repeats = int(config.get("repeats", 0))
     if repeats < 1:
         raise SystemExit("Invalid repeats in batch config.")
@@ -499,7 +677,9 @@ def analyze(args):
         sample = next((s for s in sample_rows if s["qid"] == r["qid"]), None)
         if sample is None:
             raise SystemExit("Unexpected qid in result.")
-        expected_payload = {"model": MODEL, "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": sample["question"]}], "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS}
+        if r["qid"] not in pre_by_qid:
+            raise SystemExit("Missing frozen pre-call prediction for " + r["qid"])
+        expected_payload = {"model": MODEL, "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": sample["question"]}], "temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "thinking": THINKING}
         if r.get("payload") != expected_payload or r.get("payload_sha256") != sha256_bytes(json.dumps(expected_payload, ensure_ascii=False, sort_keys=True).encode()):
             raise SystemExit("Payload mismatch: " + r["qid"])
         usage = r["response"].get("usage") or {}
@@ -541,6 +721,8 @@ def analyze(args):
             "D_actual": d,
             "N_actual": "" if n is None else n,
             "B": "" if b is None else b,
+            "question_chars": len(row["question"]),
+            "L_estimated_before_call": float(pre_by_qid[qid]["L_estimated_before_call"]),
             "L_prompt_tokens_mean": statistics.mean(prompt_values),
             "L_prompt_tokens_all_repeats_equal": len(set(prompt_values)) == 1,
             "T_completion_tokens_mean": statistics.mean(completion_values),
@@ -555,8 +737,11 @@ def analyze(args):
     for p in predictions:
         for model_name in models_to_run:
             a, betas = MODEL_SPECS[model_name]
-            value = a + sum(beta * math.log(float(p["L_prompt_tokens_mean"] if v == "L" else p[v])) for v, beta in betas.items())
-            p[model_name + "_pred_tokens"] = math.exp(value)
+            value_pre = a + sum(beta * math.log(float(p["L_estimated_before_call"] if v == "L" else p[v])) for v, beta in betas.items())
+            p[model_name + "_pred_tokens_pre_call"] = smear[model_name] * math.exp(value_pre)
+            if "L" in betas:
+                value_oracle = a + sum(beta * math.log(float(p["L_prompt_tokens_mean"] if v == "L" else p[v])) for v, beta in betas.items())
+                p[model_name + "_pred_tokens_oracle_L"] = smear[model_name] * math.exp(value_oracle)
     metric_rows = []
     for subset_name, subset in [
         ("all_questions", predictions),
@@ -567,20 +752,27 @@ def analyze(args):
         actual_log = [math.log(p["T_completion_tokens_mean"]) for p in subset]
         for model_name in models_to_run:
             intercept, betas = MODEL_SPECS[model_name]
-            missing = [v for v in betas if v != "L" and not all(str(p.get(v, "")).strip() for p in subset)]
-            if missing:
-                continue
-            pred_log = []
+            pred_pre = []
             for p in subset:
                 value = intercept
                 for variable, beta in betas.items():
-                    x = float(p[variable]) if variable != "L" else float(p["L_prompt_tokens_mean"])
+                    x = float(p["L_estimated_before_call"] if variable == "L" else p[variable])
                     if x <= 0:
                         raise SystemExit("Non-positive predictor " + variable + " for " + p["qid"])
                     value += beta * math.log(x)
-                pred_log.append(value)
-            result = metric_values(actual_log, pred_log)
-            metric_rows.append({"subset": subset_name, "model": model_name, **result})
+                pred_pre.append(value)
+            result = metric_values(actual_log, pred_pre, smear[model_name])
+            metric_rows.append({"subset": subset_name, "model": model_name, "L_mode": "estimated_before_call", **result})
+            if "L" in betas:
+                pred_oracle = []
+                for p in subset:
+                    value = intercept
+                    for variable, beta in betas.items():
+                        x = float(p["L_prompt_tokens_mean"] if variable == "L" else p[variable])
+                        value += beta * math.log(x)
+                    pred_oracle.append(value)
+                result = metric_values(actual_log, pred_oracle, smear[model_name])
+                metric_rows.append({"subset": subset_name, "model": model_name, "L_mode": "observed_after_call_diagnostic", **result})
 
     if not metric_rows:
         raise SystemExit("No metrics calculated; check annotation columns.")
@@ -628,30 +820,36 @@ def analyze(args):
         "",
         "## 冻结模型外部预测表现",
         "",
-        "所有误差均在题级平均 completion_tokens 上计算；log 指标在自然对数尺度。external_R2_log 可能为负。Token 尺度指标使用直接指数反变换，未作 Duan smearing 校正。",
+        "Log 指标在自然对数尺度计算；token 尺度 RMSE/MAE/MAPE 与题组总量误差使用历史 Duan smearing 校正。",
         "",
-        "| 子集 | 模型 | n | Log RMSE | Log MAE | Log Bias | External R²(log) | Token RMSE* | Token MAE* |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "调用前 L 估计：L_hat = " + format(l_cal["intercept"], ".5f") + " + " + format(l_cal["slope_per_character"], ".5f") + " × 题面字符数。",
+        "历史 59 题留一验证：L 估计 MAE=" + format(l_cal["loocv_mae_tokens"], ".2f") + " token，RMSE=" + format(l_cal["loocv_rmse_tokens"], ".2f") + " token，MAPE=" + format(l_cal["loocv_mape_percent"], ".2f") + "%。",
+        "M8 历史 smearing factor=" + format(smear["M8"], ".6f") + "；历史 raw_real60.csv 的 model 字段值=" + ", ".join(hist_model_labels) + "（历史文件未保存 response.model）。",
+        "预调用预测文件：" + str(pre_path) + "；SHA256=" + str(config.get("pre_call_predictions_sha256")) + "。",
+        "",
+        "| 子集 | 模型 | L 口径 | n | Log RMSE | Log MAE | Log Bias | External R²(log) | Token MAE | Token MAPE | 总量相对误差 |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in metric_rows:
         r2 = "NA" if m["external_R2_log"] is None else format(m["external_R2_log"], ".4f")
         lines.append(
-            "| " + m["subset"] + " | " + m["model"] + " | " + str(m["n"])
+            "| " + m["subset"] + " | " + m["model"] + " | " + m["L_mode"] + " | " + str(m["n"])
             + " | " + format(m["log_RMSE"], ".4f")
             + " | " + format(m["log_MAE"], ".4f")
             + " | " + format(m["log_bias_actual_minus_pred"], ".4f")
             + " | " + r2
-            + " | " + format(m["direct_exp_RMSE_tokens"], ".2f")
-            + " | " + format(m["direct_exp_MAE_tokens"], ".2f") + " |"
+            + " | " + format(m["smearing_MAE_tokens"], ".2f")
+            + " | " + format(m["smearing_MAPE_percent"], ".2f") + "%"
+            + " | " + format(m["total_relative_error_percent"], "+.2f") + "% |"
         )
     lines += [
         "",
-        "*Token 尺度指标为直接指数反变换误差，不是经过偏差校正的条件均值预测误差。",
+        "*Token 尺度指标使用历史残差 smearing 校正；Log 指标不加该乘数。",
         "",
         "## 解释限制",
         "",
         "1. 这是同源独立新题的冻结系数检验（holdout），并非跨数据集验证；没有重新拟合系数。若要调整参数，必须另设训练集并保留新的独立测试集。",
-        "2. L 使用 API 返回的 prompt_tokens。该值在调用后获得，因此本实验验证的是基于实际输入 Token 数的外部预测关系，尚不是完全调用前的部署预测。要证明调用前可用，需要另行验证本地 tokenizer 对 deepseek-flash 的计数精度。",
+        "2. 主要结果使用调用前由历史 59 题校准得到的 L_hat；API 返回的 prompt_tokens 仅用于 oracle-L 诊断，不作为主要预测输入。",
         "3. D_actual、N_actual、B 必须由标注者按照项目既有 DAG 代码本人工标注；不得用模型输出的解题步骤数直接替代，也不得根据 Token 结果反向调整标注。",
         "4. 原始真实题也来自 GSM8K_zh。已排除历史60题、P052两个UID及已知标准化文本重复；仍不能保证不存在语义近重复。不得声称跨数据源或跨模型泛化。",
         "5. API 返回模型必须为 deepseek-flash。若返回字段不一致，脚本会停止，防止混合不同模型。",
@@ -660,6 +858,7 @@ def analyze(args):
         "## 输出文件",
         "",
         "- " + pred_path.name + "：逐题预测与实际消耗。",
+        "- " + pre_path.name + "：API 调用前冻结的题级预测值。",
         "- " + metric_path.name + "：模型留出验证指标（含总量相对偏差，未做均值校正）。",
         "- " + report_path.name + "：本报告。",
         "",
@@ -687,8 +886,8 @@ def main():
     p.add_argument("--root", type=Path, default=Path.cwd())
     p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
-    p.add_argument("--sample-size", type=int, default=200)
-    p.add_argument("--seed", type=int, default=20261208)
+    p.add_argument("--sample-size", type=int, default=30)
+    p.add_argument("--seed", type=int, default=20261211)
     p.set_defaults(func=prepare)
 
     p = sub.add_parser("validate", help="Check manual DAG annotations")
@@ -704,8 +903,8 @@ def main():
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--output", type=Path, default=None)
     p.add_argument("--repeats", type=int, default=3)
-    p.add_argument("--seed", type=int, default=20261208)
-    p.add_argument("--pause-seconds", type=float, default=0.15)
+    p.add_argument("--seed", type=int, default=20261211)
+    p.add_argument("--pause-seconds", type=float, default=0.2)
     p.add_argument("--m8-only", action="store_true")
     p.add_argument("--execute", action="store_true")
     p.set_defaults(func=run)
@@ -716,6 +915,7 @@ def main():
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--input", type=Path, default=None)
     p.add_argument("--output-dir", type=Path, default=None)
+    p.add_argument("--repeats", type=int, default=3)
     p.set_defaults(func=analyze)
 
     args = parser.parse_args()
