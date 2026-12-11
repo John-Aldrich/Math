@@ -605,33 +605,6 @@ def metric_values(actual_log, pred_log, smear=1.0):
 
 
 def analyze(args):
-    residuals = [a - p for a, p in zip(actual_log, pred_log)]
-    rmse_log = math.sqrt(sum(x * x for x in residuals) / len(residuals))
-    mae_log = sum(abs(x) for x in residuals) / len(residuals)
-    bias_log = sum(residuals) / len(residuals)
-    mean_y = sum(actual_log) / len(actual_log)
-    sst = sum((x - mean_y) ** 2 for x in actual_log)
-    sse = sum(x * x for x in residuals)
-    r2 = None if sst == 0 else 1.0 - sse / sst
-    actual_tokens = [math.exp(x) for x in actual_log]
-    pred_tokens = [math.exp(x) for x in pred_log]
-    rmse_tokens = math.sqrt(sum((a - p) ** 2 for a, p in zip(actual_tokens, pred_tokens)) / len(actual_tokens))
-    mae_tokens = sum(abs(a - p) for a, p in zip(actual_tokens, pred_tokens)) / len(actual_tokens)
-    return {
-        "n": len(actual_log),
-        "log_RMSE": rmse_log,
-        "log_MAE": mae_log,
-        "log_bias_actual_minus_pred": bias_log,
-        "external_R2_log": r2,
-        "direct_exp_RMSE_tokens": rmse_tokens,
-        "direct_exp_MAE_tokens": mae_tokens,
-        "actual_total_tokens": sum(actual_tokens),
-        "pred_total_tokens": sum(pred_tokens),
-        "total_relative_error": sum(pred_tokens) / sum(actual_tokens) - 1,
-    }
-
-
-def analyze(args):
     root = args.root.resolve()
     sample_path = resolve(root, args.sample_file, DEFAULT_SAMPLE)
     if not sample_path.is_file():
@@ -776,16 +749,15 @@ def analyze(args):
 
     if not metric_rows:
         raise SystemExit("No metrics calculated; check annotation columns.")
-    # The original geometric point predictions are not smearing-corrected mean estimates.
-    # Batch totals are therefore exploratory, not calibrated budgets.
+    # Token-scale predictions and batch totals use historical smearing corrections.
     output_dir.mkdir(parents=True, exist_ok=True)
     pred_fields = list(predictions[0].keys())
     pred_path = output_dir / "gsm8k_external_predictions.csv"
     metric_path = output_dir / "gsm8k_external_metrics.csv"
     report_path = output_dir / "gsm8k_external_validation_report.md"
-    write_csv_new(pred_path, predictions, pred_fields)
+    write_csv_replace(pred_path, predictions, pred_fields)
     metric_fields = list(metric_rows[0].keys())
-    write_csv_new(metric_path, metric_rows, metric_fields)
+    write_csv_replace(metric_path, metric_rows, metric_fields)
 
     total_calls = len(result_rows)
     parsed = [r for r in result_rows if r.get("is_correct") is not None]
@@ -859,7 +831,7 @@ def analyze(args):
         "",
         "- " + pred_path.name + "：逐题预测与实际消耗。",
         "- " + pre_path.name + "：API 调用前冻结的题级预测值。",
-        "- " + metric_path.name + "：模型留出验证指标（含总量相对偏差，未做均值校正）。",
+        "- " + metric_path.name + "：模型留出验证指标（token 尺度已作历史 smearing 校正）。",
         "- " + report_path.name + "：本报告。",
         "",
         "## 数据集引用",
@@ -868,7 +840,7 @@ def analyze(args):
         "官方数据仓库：https://github.com/openai/grade-school-math",
         "",
     ]
-    with report_path.open("x", encoding="utf-8") as f:
+    with report_path.open("w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print("Analysis complete.")
     print("Calls:", total_calls, "| correct:", len(correct), "| unparsed:", unparsed)
