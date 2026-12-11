@@ -36,6 +36,7 @@ EXCLUDED_HIST_QIDS = {"P052"}
 OUT_DIR = Path("06_results/gsm8k_zh_holdout")
 DEFAULT_SAMPLE = OUT_DIR / "sample_30_seed20261211.csv"
 DEFAULT_DATA = Path("02_datasets/gsm8k_zh/GSM8K_zh.json")
+DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 
 # Frozen coefficients from the project's 59-question same-batch primary analysis.
 # Each model is ln(T_hat) = intercept + sum(beta_j * ln(x_j)).
@@ -131,6 +132,8 @@ def normalize(text):
                    if c.isalnum())
 
 def load_dataset(root, dataset_path):
+    if not dataset_path.is_file():
+        raise SystemExit(f"Dataset not found: {dataset_path}\nRun from a complete checkout of the Math repository, or supply --dataset-file.")
     raw = dataset_path.read_bytes()
     data = json.loads(raw.decode("utf-8-sig"))
     if not isinstance(data, list):
@@ -209,6 +212,16 @@ def prepare(args):
     root = args.root.resolve()
     dataset_path = resolve(root, args.dataset_file, DEFAULT_DATA)
     sample_path = resolve(root, args.sample_file, DEFAULT_SAMPLE)
+    print(f"Preparing holdout | repository root: {root}", flush=True)
+    print(f"Dataset: {dataset_path}", flush=True)
+    print(f"Sample output: {sample_path}", flush=True)
+    if sample_path.is_file():
+        rows = read_csv(sample_path)
+        if len(rows) != args.sample_size or any(str(r.get("sample_seed")) != str(args.seed) for r in rows):
+            raise SystemExit("Existing sample has a different size/seed. Use matching parameters or a new --sample-file.")
+        check_sample_source(root, rows, dataset_path)
+        print(f"Existing sample verified: {sample_path} | {len(rows)} questions. Preserved existing annotations.")
+        return
     rows = sample_rows_for(root, dataset_path, args.sample_size, args.seed)
     write_csv_new(sample_path, rows, list(rows[0]))
     print("Sample:", sample_path, "| questions:", len(rows), "| seed:", args.seed)
@@ -230,8 +243,15 @@ def check_sample_source(root, sample_rows, dataset_file=None):
     by_id = {r["qid"]: r for r in expected}
     if len({r["qid"] for r in sample_rows}) != len(sample_rows) or set(by_id) != {r["qid"] for r in sample_rows}:
         raise SystemExit("Sample differs from the seeded holdout. Do not substitute or delete questions.")
+    # Git on Windows may alter CRLF/LF on checkout. Accept only exact byte hashes
+    # of the same JSON with alternative newline encodings, not altered data.
+    raw = resolve(root, dataset_file, DEFAULT_DATA).read_bytes()
+    lf = raw.replace(b"\r\n", b"\n")
+    valid_hashes = {sha256_bytes(raw), sha256_bytes(lf), sha256_bytes(lf.replace(b"\n", b"\r\n"))}
     for r in sample_rows:
-        for k in ("source_index", "question", "gold_solution", "gold_answer", "dataset_sha256"):
+        if r.get("dataset_sha256") not in valid_hashes:
+            raise SystemExit(f"Dataset SHA256 mismatch: {r['qid']}; use the original dataset version.")
+        for k in ("source_index", "question", "gold_solution", "gold_answer"):
             if str(r[k]) != str(by_id[r["qid"]][k]):
                 raise SystemExit(f"Sample source mismatch {r['qid']}: {k}")
     return True
@@ -855,7 +875,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("prepare", help="Sample unseen Chinese test questions from the existing repository dataset")
-    p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--sample-size", type=int, default=30)
@@ -863,14 +883,14 @@ def main():
     p.set_defaults(func=prepare)
 
     p = sub.add_parser("validate", help="Check manual DAG annotations")
-    p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--m8-only", action="store_true")
     p.set_defaults(func=validate_command)
 
     p = sub.add_parser("run", help="Run DeepSeek Flash; paid API calls require --execute")
-    p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--output", type=Path, default=None)
@@ -882,7 +902,7 @@ def main():
     p.set_defaults(func=run)
 
     p = sub.add_parser("analyze", help="Evaluate frozen models on completed GSM8K calls")
-    p.add_argument("--root", type=Path, default=Path.cwd())
+    p.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     p.add_argument("--dataset-file", type=Path, default=None)
     p.add_argument("--sample-file", type=Path, default=None)
     p.add_argument("--input", type=Path, default=None)
